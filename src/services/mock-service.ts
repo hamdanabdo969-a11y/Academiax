@@ -1,0 +1,359 @@
+import { mockUsers } from "@/mocks/data/users";
+import { mockOrganizations } from "@/mocks/data/organizations";
+import { mockCourses } from "@/mocks/data/courses";
+import { mockExams } from "@/mocks/data/exams";
+import { mockQuestions } from "@/mocks/data/questions";
+import { mockSubmissions } from "@/mocks/data/submissions";
+import { mockAnalyticsData } from "@/mocks/data/analytics";
+import { mockNotifications } from "@/mocks/data/notifications";
+import { mockCertificates } from "@/mocks/data/certificates";
+import { mockTickets } from "@/mocks/data/support";
+import { mockAuditLogs } from "@/mocks/data/audit-logs";
+import { mockPayments } from "@/mocks/data/payments";
+import { User, UserRole, Organization, Course, Exam, Question, ExamSubmission, Notification, Certificate, AnalyticsData, SupportTicket, AuditLog, Payment, PaginationState } from "@/types";
+
+function delay(ms = 300): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function paginate<T>(data: T[], page: number, pageSize: number): { data: T[]; total: number; totalPages: number } {
+  const total = data.length;
+  const totalPages = Math.ceil(total / pageSize);
+  const start = (page - 1) * pageSize;
+  const items = data.slice(start, start + pageSize);
+  return { data: items, total, totalPages };
+}
+
+function filterBySearch<T extends Record<string, any>>(data: T[], search: string, fields: (keyof T)[]): T[] {
+  if (!search) return data;
+  const q = search.toLowerCase();
+  return data.filter((item) => fields.some((f) => String(item[f] || "").toLowerCase().includes(q)));
+}
+
+// ===================== AUTH =====================
+export const authService = {
+  login: async (email: string, password: string): Promise<User | null> => {
+    await delay(500);
+    return mockUsers.find((u) => u.email === email) || null;
+  },
+
+  register: async (data: { name: string; email: string; password: string; role?: UserRole }): Promise<User> => {
+    await delay(500);
+    const newUser: User = {
+      id: `user-${Date.now()}`,
+      email: data.email,
+      name: data.name,
+      role: data.role || UserRole.STUDENT,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      isActive: true,
+    };
+    return newUser;
+  },
+
+  getCurrentUser: async (): Promise<User | null> => {
+    await delay(200);
+    return mockUsers[0];
+  },
+
+  forgotPassword: async (email: string): Promise<boolean> => {
+    await delay(500);
+    return true;
+  },
+
+  resetPassword: async (token: string, password: string): Promise<boolean> => {
+    await delay(500);
+    return true;
+  },
+};
+
+// ===================== USERS =====================
+export const userService = {
+  getUsers: async (params?: { page?: number; pageSize?: number; search?: string; role?: string }): Promise<{ data: User[]; pagination: PaginationState }> => {
+    await delay();
+    let filtered = [...mockUsers];
+    if (params?.search) {
+      filtered = filterBySearch(filtered, params.search, ["name", "email"]);
+    }
+    if (params?.role) {
+      filtered = filtered.filter((u) => u.role === params.role);
+    }
+    const page = params?.page || 1;
+    const pageSize = params?.pageSize || 10;
+    const { data, total, totalPages } = paginate(filtered, page, pageSize);
+    return { data, pagination: { page, pageSize, total } };
+  },
+
+  getUserById: async (id: string): Promise<User | undefined> => {
+    await delay();
+    return mockUsers.find((u) => u.id === id);
+  },
+
+  getInstructors: async (): Promise<User[]> => {
+    await delay();
+    return mockUsers.filter((u) => u.role === UserRole.INSTRUCTOR || u.role === UserRole.ASSISTANT_INSTRUCTOR);
+  },
+
+  getStudents: async (): Promise<User[]> => {
+    await delay();
+    return mockUsers.filter((u) => u.role === UserRole.STUDENT);
+  },
+};
+
+// ===================== ORGANIZATIONS =====================
+export const organizationService = {
+  getOrganizations: async (params?: { page?: number; pageSize?: number; search?: string }): Promise<{ data: Organization[]; pagination: PaginationState }> => {
+    await delay();
+    let filtered = [...mockOrganizations];
+    if (params?.search) {
+      filtered = filterBySearch(filtered, params.search, ["name", "slug"]);
+    }
+    const page = params?.page || 1;
+    const pageSize = params?.pageSize || 10;
+    const { data, total, totalPages } = paginate(filtered, page, pageSize);
+    return { data, pagination: { page, pageSize, total } };
+  },
+
+  getOrganizationById: async (id: string): Promise<Organization | undefined> => {
+    await delay();
+    return mockOrganizations.find((o) => o.id === id);
+  },
+};
+
+// ===================== COURSES =====================
+export const courseService = {
+  getCourses: async (params?: { page?: number; pageSize?: number; search?: string; instructorId?: string; organizationId?: string }): Promise<{ data: Course[]; pagination: PaginationState }> => {
+    await delay();
+    let filtered = [...mockCourses];
+    if (params?.search) filtered = filterBySearch(filtered, params.search, ["title", "code", "description"]);
+    if (params?.instructorId) filtered = filtered.filter((c) => c.instructorId === params.instructorId);
+    if (params?.organizationId) filtered = filtered.filter((c) => c.organizationId === params.organizationId);
+    const page = params?.page || 1;
+    const pageSize = params?.pageSize || 10;
+    const { data, total, totalPages } = paginate(filtered, page, pageSize);
+    return { data, pagination: { page, pageSize, total } };
+  },
+
+  getCourseById: async (id: string): Promise<Course | undefined> => {
+    await delay();
+    return mockCourses.find((c) => c.id === id);
+  },
+
+  getStudentCourses: async (studentId: string): Promise<Course[]> => {
+    await delay();
+    return mockCourses.filter((c) => c.status === "published").slice(0, 4);
+  },
+};
+
+// ===================== EXAMS =====================
+export const examService = {
+  getExams: async (params?: { page?: number; pageSize?: number; search?: string; courseId?: string; instructorId?: string; status?: string }): Promise<{ data: Exam[]; pagination: PaginationState }> => {
+    await delay();
+    let filtered = [...mockExams];
+    if (params?.search) filtered = filterBySearch(filtered, params.search, ["title", "description"]);
+    if (params?.courseId) filtered = filtered.filter((e) => e.courseId === params.courseId);
+    if (params?.instructorId) filtered = filtered.filter((e) => e.instructorId === params.instructorId);
+    if (params?.status) filtered = filtered.filter((e) => e.status === params.status);
+    const page = params?.page || 1;
+    const pageSize = params?.pageSize || 10;
+    const { data, total, totalPages } = paginate(filtered, page, pageSize);
+    return { data, pagination: { page, pageSize, total } };
+  },
+
+  getExamById: async (id: string): Promise<Exam | undefined> => {
+    await delay();
+    const exam = mockExams.find((e) => e.id === id);
+    if (exam) {
+      return { ...exam, questions: mockQuestions.slice(0, 5) };
+    }
+    return undefined;
+  },
+
+  getStudentExams: async (studentId: string): Promise<Exam[]> => {
+    await delay();
+    return mockExams.filter((e) => e.status === "ACTIVE" || e.status === "SCHEDULED").slice(0, 3);
+  },
+
+  createExam: async (data: Partial<Exam>): Promise<Exam> => {
+    await delay(500);
+    const newExam: Exam = {
+      id: `exam-${Date.now()}`,
+      title: data.title || "",
+      description: data.description || "",
+      courseId: data.courseId || "",
+      courseName: data.courseName || "",
+      instructorId: data.instructorId || "",
+      instructorName: data.instructorName || "",
+      status: "DRAFT" as any,
+      duration: data.duration || 60,
+      passingScore: data.passingScore || 60,
+      maxAttempts: data.maxAttempts || 1,
+      questions: data.questions || [],
+      totalPoints: data.totalPoints || 0,
+      shuffleQuestions: data.shuffleQuestions || false,
+      showResults: data.showResults || true,
+      restrictToStudents: data.restrictToStudents || [],
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      submissions: 0,
+    };
+    return newExam;
+  },
+};
+
+// ===================== QUESTIONS =====================
+export const questionService = {
+  getQuestions: async (params?: { page?: number; pageSize?: number; search?: string; type?: string }): Promise<{ data: Question[]; pagination: PaginationState }> => {
+    await delay();
+    let filtered = [...mockQuestions];
+    if (params?.search) filtered = filterBySearch(filtered, params.search, ["title", "description", "tags"]);
+    if (params?.type) filtered = filtered.filter((q) => q.type === params.type);
+    const page = params?.page || 1;
+    const pageSize = params?.pageSize || 10;
+    const { data, total, totalPages } = paginate(filtered, page, pageSize);
+    return { data, pagination: { page, pageSize, total } };
+  },
+};
+
+// ===================== SUBMISSIONS =====================
+export const submissionService = {
+  getSubmissions: async (params?: { page?: number; pageSize?: number; examId?: string; studentId?: string; status?: string }): Promise<{ data: ExamSubmission[]; pagination: PaginationState }> => {
+    await delay();
+    let filtered = [...mockSubmissions];
+    if (params?.examId) filtered = filtered.filter((s) => s.examId === params.examId);
+    if (params?.studentId) filtered = filtered.filter((s) => s.studentId === params.studentId);
+    if (params?.status) filtered = filtered.filter((s) => s.status === params.status);
+    const page = params?.page || 1;
+    const pageSize = params?.pageSize || 10;
+    const { data, total, totalPages } = paginate(filtered, page, pageSize);
+    return { data, pagination: { page, pageSize, total } };
+  },
+
+  getSubmissionById: async (id: string): Promise<ExamSubmission | undefined> => {
+    await delay();
+    return mockSubmissions.find((s) => s.id === id);
+  },
+
+  submitExam: async (data: Partial<ExamSubmission>): Promise<ExamSubmission> => {
+    await delay(800);
+    const newSubmission: ExamSubmission = {
+      id: `sub-${Date.now()}`,
+      examId: data.examId || "",
+      examTitle: data.examTitle || "",
+      studentId: data.studentId || "",
+      studentName: data.studentName || "",
+      courseId: data.courseId || "",
+      courseName: data.courseName || "",
+      startedAt: data.startedAt || new Date(),
+      submittedAt: new Date(),
+      status: "SUBMITTED" as any,
+      answers: data.answers || [],
+      timeSpent: data.timeSpent || 0,
+      flaggedQuestions: data.flaggedQuestions || [],
+    };
+    return newSubmission;
+  },
+};
+
+// ===================== ANALYTICS =====================
+export const analyticsService = {
+  getDashboardAnalytics: async (): Promise<AnalyticsData> => {
+    await delay(500);
+    return mockAnalyticsData;
+  },
+
+  getStudentPerformance: async (studentId: string): Promise<any> => {
+    await delay(300);
+    return {
+      totalExams: 5,
+      completedExams: 4,
+      averageScore: 78.5,
+      bestScore: 92,
+      worstScore: 65,
+      recentScores: [
+        { exam: "CS101 Midterm", score: 78, date: "2024-05-15" },
+        { exam: "Shakespeare Quiz", score: 80, date: "2024-06-01" },
+        { exam: "HTML/CSS Assessment", score: 85, date: "2024-06-16" },
+      ],
+    };
+  },
+
+  getCoursePerformance: async (courseId: string): Promise<any> => {
+    await delay(300);
+    return {
+      totalStudents: 45,
+      averageScore: 74.2,
+      passRate: 82,
+      completionRate: 78,
+      examBreakdown: [
+        { exam: "Midterm", averageScore: 72.5, submissions: 45 },
+        { exam: "Final", averageScore: 78.3, submissions: 40 },
+        { exam: "Quiz 1", averageScore: 81.2, submissions: 42 },
+      ],
+    };
+  },
+};
+
+// ===================== NOTIFICATIONS =====================
+export const notificationService = {
+  getNotifications: async (userId: string): Promise<Notification[]> => {
+    await delay();
+    return mockNotifications.filter((n) => n.userId === userId);
+  },
+
+  markAsRead: async (id: string): Promise<void> => {
+    await delay(200);
+  },
+
+  markAllAsRead: async (userId: string): Promise<void> => {
+    await delay(300);
+  },
+};
+
+// ===================== CERTIFICATES =====================
+export const certificateService = {
+  getCertificates: async (params?: { page?: number; pageSize?: number; studentId?: string }): Promise<{ data: Certificate[]; pagination: PaginationState }> => {
+    await delay();
+    let filtered = [...mockCertificates];
+    if (params?.studentId) filtered = filtered.filter((c) => c.studentId === params.studentId);
+    const page = params?.page || 1;
+    const pageSize = params?.pageSize || 10;
+    const { data, total, totalPages } = paginate(filtered, page, pageSize);
+    return { data, pagination: { page, pageSize, total } };
+  },
+};
+
+// ===================== SUPPORT =====================
+export const supportService = {
+  getTickets: async (params?: { page?: number; pageSize?: number; status?: string }): Promise<{ data: SupportTicket[]; pagination: PaginationState }> => {
+    await delay();
+    let filtered = [...mockTickets];
+    if (params?.status) filtered = filtered.filter((t) => t.status === params.status);
+    const page = params?.page || 1;
+    const pageSize = params?.pageSize || 10;
+    const { data, total, totalPages } = paginate(filtered, page, pageSize);
+    return { data, pagination: { page, pageSize, total } };
+  },
+};
+
+// ===================== AUDIT LOGS =====================
+export const auditService = {
+  getLogs: async (params?: { page?: number; pageSize?: number }): Promise<{ data: AuditLog[]; pagination: PaginationState }> => {
+    await delay();
+    const page = params?.page || 1;
+    const pageSize = params?.pageSize || 10;
+    const { data, total, totalPages } = paginate(mockAuditLogs, page, pageSize);
+    return { data, pagination: { page, pageSize, total } };
+  },
+};
+
+// ===================== PAYMENTS =====================
+export const paymentService = {
+  getPayments: async (params?: { page?: number; pageSize?: number }): Promise<{ data: Payment[]; pagination: PaginationState }> => {
+    await delay();
+    const page = params?.page || 1;
+    const pageSize = params?.pageSize || 10;
+    const { data, total, totalPages } = paginate(mockPayments, page, pageSize);
+    return { data, pagination: { page, pageSize, total } };
+  },
+};

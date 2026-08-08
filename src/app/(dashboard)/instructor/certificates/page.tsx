@@ -1,0 +1,37 @@
+"use client"
+
+import { PageHeader } from "@/components/shared/page-header"
+import { DataTable } from "@/components/ui/data-table"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Download, Eye } from "lucide-react"
+import { mockCertificates } from "@/mocks/data/certificates"
+import { Certificate } from "@/types"
+import { useTranslation } from "@/hooks/use-translation"
+
+export default function InstructorCertificatesPage() {
+  const { t } = useTranslation()
+  return (
+    <div>
+      <PageHeader title={t("dashboard.instructor.certificatesList.title")} description={t("dashboard.instructor.certificatesList.description")} />
+
+      <DataTable
+        columns={[
+          { id: "student", header: t("dashboard.instructor.certificatesList.studentColumn"), accessorKey: "studentName" },
+          { id: "course", header: t("dashboard.instructor.certificatesList.examColumn"), accessorKey: "courseName" },
+          { id: "exam", header: t("dashboard.instructor.certificatesList.examColumn"), accessorKey: "examTitle" },
+          { id: "grade", header: t("dashboard.instructor.certificatesList.gradeColumn"), cell: (c: Certificate) => <Badge variant={c.grade.startsWith("A") ? "success" : c.grade.startsWith("B") ? "info" : "warning"}>{c.grade}</Badge> },
+          { id: "score", header: t("dashboard.instructor.certificatesList.gradeColumn"), cell: (c: Certificate) => `${c.score}%` },
+          { id: "issued", header: t("dashboard.instructor.certificatesList.issuedColumn"), cell: (c: Certificate) => c.issuedAt.toLocaleDateString() },
+          { id: "actions", header: t("dashboard.instructor.certificatesList.actionsColumn"), cell: () => (
+            <div className="flex gap-1">
+              <Button variant="ghost" size="icon" className="h-8 w-8"><Eye className="h-4 w-4" /></Button>
+              <Button variant="ghost" size="icon" className="h-8 w-8"><Download className="h-4 w-4" /></Button>
+            </div>
+          )},
+        ]}
+        data={mockCertificates}
+      />
+    </div>
+  )
+}

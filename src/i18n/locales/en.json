@@ -1,0 +1,879 @@
+{
+  "common": {
+    "appName": "ExamFlow",
+    "appDescription": "Modern online examination and assessment management platform",
+    "loading": "Loading...",
+    "viewAll": "View All",
+    "getStarted": "Get Started",
+    "getStartedFree": "Get Started Free",
+    "bookDemo": "Book a Demo",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "logIn": "Log in",
+    "logOut": "Log out",
+    "profile": "Profile",
+    "settings": "Settings",
+    "create": "Create",
+    "createAccount": "Create Account",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "search": "Search",
+    "noResults": "No results found",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "submit": "Submit",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "or": "or",
+    "demoAccounts": "Demo Accounts",
+    "forgotPassword": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "invalidCredentials": "Invalid email or password",
+    "welcomeBack": "Welcome back",
+    "signInSubtitle": "Sign in to your account to continue.",
+    "createAccountTitle": "Create an account",
+    "createAccountSubtitle": "Get started with ExamFlow today.",
+    "allRightsReserved": "All rights reserved.",
+    "themeToggle": "Toggle theme",
+    "language": "Language",
+    "changeAvatar": "Change Avatar",
+    "fullName": "Full Name",
+    "saveChanges": "Save Changes",
+    "emailNotifications": "Email Notifications",
+    "emailNotificationsDesc": "Receive exam reminders and results",
+    "darkMode": "Dark Mode",
+    "darkModeDesc": "Use dark theme",
+    "minutes": "minutes",
+    "points": "points",
+    "correct": "Correct",
+    "incorrect": "Incorrect",
+    "answered": "Answered",
+    "unanswered": "Unanswered",
+    "flagged": "Flagged",
+    "startExam": "Start Exam",
+    "submitExam": "Submit Exam",
+    "goBack": "Go Back",
+    "viewDetails": "View Details",
+    "download": "Download",
+    "view": "View",
+    "sendMessage": "Send Message",
+    "send": "Send",
+    "filter": "Filter",
+    "addNew": "Add New",
+    "edit": "Edit",
+    "title": "Title",
+    "description": "Description",
+    "status": "Status",
+    "actions": "Actions",
+    "all": "All",
+    "modules": "modules",
+    "exams": "exams",
+    "students": "students",
+    "courses": "Courses",
+    "difficulty": "Difficulty",
+    "questions": "Questions",
+    "duration": "Duration",
+    "passingScore": "Passing Score",
+    "totalQuestions": "Total Questions",
+    "totalPoints": "Total Points",
+    "submissions": "Submissions",
+    "submitted": "Submitted",
+    "score": "Score",
+    "averageScore": "Avg. Score",
+    "completion": "Completion",
+    "passRate": "Pass Rate",
+    "issuingDate": "Issued",
+    "certificateNumber": "Certificate #",
+    "noNotifications": "No notifications yet",
+    "markAllRead": "Mark All Read",
+    "viewResults": "View Results",
+    "viewExams": "View Exams",
+    "newExam": "New Exam",
+    "newCourse": "New Course",
+    "newQuestion": "New Question",
+    "addStudent": "Add Student",
+    "addOrganization": "Add Organization",
+    "details": "Details",
+    "studentName": "Student",
+    "examName": "Exam",
+    "courseName": "Course",
+    "planName": "Plan",
+    "amount": "Amount",
+    "date": "Date",
+    "organization": "Organization",
+    "lastActive": "Last Active",
+    "active": "Active",
+    "role": "Role"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "myCourses": "My Courses",
+    "courses": "Courses",
+    "myExams": "My Exams",
+    "exams": "Exams",
+    "certificates": "Certificates",
+    "notifications": "Notifications",
+    "students": "Students",
+    "questionBank": "Question Bank",
+    "results": "Results",
+    "analytics": "Analytics",
+    "organizations": "Organizations",
+    "users": "Users",
+    "subscriptions": "Subscriptions",
+    "payments": "Payments",
+    "auditLogs": "Audit Logs",
+    "supportTickets": "Support Tickets"
+  },
+  "marketing": {
+    "hero": {
+      "badge": "Trusted by 500+ educational institutions",
+      "title": "Modern Online",
+      "titleHighlight": "Examination",
+      "titleEnd": "Platform",
+      "description": "Create, manage, and grade exams with ease. ExamFlow provides everything you need for online assessments, from question banks to detailed analytics.",
+      "noCreditCard": "No credit card",
+      "freeForever": "Free forever plan",
+      "cancelAnytime": "Cancel anytime"
+    },
+    "features": {
+      "title": "Everything you need for online exams",
+      "subtitle": "Powerful features designed for educators and students alike.",
+      "items": [
+        {
+          "title": "Course Management",
+          "description": "Create and manage courses with ease. Organize your curriculum and track student progress."
+        },
+        {
+          "title": "Exam Builder",
+          "description": "Build exams with multiple question types. Include images, code snippets, and rich text."
+        },
+        {
+          "title": "Anti-Cheating",
+          "description": "Advanced proctoring features including browser lock, question shuffling, and time limits."
+        },
+        {
+          "title": "Analytics",
+          "description": "Detailed analytics on student performance, exam statistics, and course effectiveness."
+        },
+        {
+          "title": "Role Management",
+          "description": "Multi-role support for administrators, instructors, and students with granular permissions."
+        },
+        {
+          "title": "Certificates",
+          "description": "Automatically generate and issue certificates for completed courses and exams."
+        }
+      ]
+    },
+    "featuresDetail": {
+      "title": "Features",
+      "subtitle": "Everything you need to create, manage, and grade online exams.",
+      "items": [
+        {
+          "title": "Exam Builder",
+          "description": "Create exams with 10+ question types. Add images, code, and rich text formatting."
+        },
+        {
+          "title": "Course Management",
+          "description": "Organize exams into courses. Track student enrollment and progress."
+        },
+        {
+          "title": "Auto-Grading",
+          "description": "Automatically grade multiple choice, true/false, and fill-in-the-blank questions."
+        },
+        {
+          "title": "Anti-Cheating",
+          "description": "Browser locking, question shuffling, copy/paste prevention, and time limits."
+        },
+        {
+          "title": "Analytics",
+          "description": "Comprehensive analytics with charts, reports, and performance insights."
+        },
+        {
+          "title": "Role-Based Access",
+          "description": "Granular permissions for admins, instructors, assistants, and students."
+        },
+        {
+          "title": "Timed Exams",
+          "description": "Set time limits with automatic submission. Pause/resume functionality."
+        },
+        {
+          "title": "Multi-Language",
+          "description": "Support for multiple languages. Localize your exam content."
+        },
+        {
+          "title": "Secure & Compliant",
+          "description": "Enterprise-grade security. GDPR and FERPA compliant."
+        },
+        {
+          "title": "Certificates",
+          "description": "Auto-generate certificates with custom branding for completed exams."
+        },
+        {
+          "title": "Leaderboards",
+          "description": "Create leaderboards to gamify learning and encourage competition."
+        },
+        {
+          "title": "Feedback System",
+          "description": "Provide detailed feedback on essay and coding questions."
+        }
+      ]
+    },
+    "stats": {
+      "examsCreated": "Exams Created",
+      "studentsServed": "Students Served",
+      "institutions": "Institutions",
+      "uptime": "Uptime"
+    },
+    "pricing": {
+      "title": "Simple, transparent pricing",
+      "subtitle": "Choose the plan that fits your needs.",
+      "mostPopular": "Most Popular",
+      "monthly": "monthly",
+      "getStarted": "Get Started",
+      "free": "Free",
+      "starter": "Starter",
+      "professional": "Professional",
+      "enterprise": "Enterprise",
+      "features": {
+        "free": [
+          "Up to 50 students",
+          "Up to 3 courses",
+          "Basic analytics",
+          "Email support"
+        ],
+        "starter": [
+          "Up to 200 students",
+          "Up to 10 courses",
+          "Advanced analytics",
+          "Question bank",
+          "Priority email support"
+        ],
+        "professional": [
+          "Up to 1000 students",
+          "Unlimited courses",
+          "Advanced analytics & reports",
+          "Question bank with AI",
+          "Custom branding",
+          "API access",
+          "Phone & email support"
+        ],
+        "enterprise": [
+          "Unlimited students",
+          "Unlimited courses",
+          "Everything in Professional",
+          "Dedicated server",
+          "SSO & SAML",
+          "Custom integrations",
+          "24/7 dedicated support",
+          "SLA guarantee"
+        ]
+      }
+    },
+    "cta": {
+      "title": "Ready to transform your exams?",
+      "description": "Join thousands of educators who use ExamFlow to create better assessments.",
+      "button": "Get Started Free"
+    },
+    "footer": {
+      "product": "Product",
+      "features": "Features",
+      "pricing": "Pricing",
+      "documentation": "Documentation",
+      "support": "Support",
+      "helpCenter": "Help Center",
+      "contact": "Contact",
+      "faq": "FAQ",
+      "legal": "Legal",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "about": "About",
+      "blog": "Blog",
+      "careers": "Careers"
+    },
+    "blog": {
+      "title": "Blog",
+      "subtitle": "Insights, tips, and best practices for online assessment.",
+      "categories": {
+        "bestPractices": "Best Practices",
+        "industryInsights": "Industry Insights",
+        "security": "Security",
+        "teaching": "Teaching",
+        "analytics": "Analytics",
+        "tutorial": "Tutorial"
+      },
+      "posts": [
+        {
+          "title": "10 Tips for Creating Effective Online Exams",
+          "category": "Best Practices",
+          "date": "June 15, 2024",
+          "readTime": "5 min",
+          "excerpt": "Learn how to create engaging and effective online assessments that accurately measure student knowledge."
+        },
+        {
+          "title": "The Future of Online Assessment",
+          "category": "Industry Insights",
+          "date": "June 10, 2024",
+          "readTime": "8 min",
+          "excerpt": "Explore the latest trends and technologies shaping the future of online examination systems."
+        },
+        {
+          "title": "How to Prevent Cheating in Online Exams",
+          "category": "Security",
+          "date": "June 5, 2024",
+          "readTime": "6 min",
+          "excerpt": "Discover effective strategies and tools to maintain academic integrity in remote testing environments."
+        },
+        {
+          "title": "Grading Strategies for Large Classes",
+          "category": "Teaching",
+          "date": "May 28, 2024",
+          "readTime": "4 min",
+          "excerpt": "Efficient grading techniques and tools that save time while providing quality feedback to students."
+        },
+        {
+          "title": "Using Analytics to Improve Student Performance",
+          "category": "Analytics",
+          "date": "May 20, 2024",
+          "readTime": "7 min",
+          "excerpt": "How to leverage exam analytics data to identify learning gaps and improve course outcomes."
+        },
+        {
+          "title": "Getting Started with ExamFlow",
+          "category": "Tutorial",
+          "date": "May 15, 2024",
+          "readTime": "10 min",
+          "excerpt": "A comprehensive guide to setting up your first exam on the ExamFlow platform."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact Us",
+      "subtitle": "Have questions? We'd love to hear from you.",
+      "formTitle": "Send us a message",
+      "name": "Name",
+      "namePlaceholder": "John Doe",
+      "emailPlaceholder": "john@example.com",
+      "subject": "Subject",
+      "subjectPlaceholder": "How can we help?",
+      "message": "Message",
+      "messagePlaceholder": "Tell us more about your inquiry...",
+      "sendMessage": "Send Message",
+      "infoTitle": "Contact Information",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "hours": "Hours",
+      "emailValue": "hello@examflow.com",
+      "phoneValue": "+1 (555) 123-4567",
+      "addressValue": "123 Education St, San Francisco, CA 94105",
+      "hoursValue": "Mon-Fri, 9AM-6PM EST"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "subtitle": "Find answers to common questions about ExamFlow.",
+      "items": [
+        {
+          "q": "What is ExamFlow?",
+          "a": "ExamFlow is a comprehensive online examination and assessment management platform designed for educational institutions and training organizations."
+        },
+        {
+          "q": "Is there a free plan?",
+          "a": "Yes! We offer a free plan that includes up to 50 students, 3 courses, and basic analytics. No credit card required."
+        },
+        {
+          "q": "Can I import questions from other platforms?",
+          "a": "Yes, we support importing questions from CSV, Excel, and other formats. Contact our support team for assistance."
+        },
+        {
+          "q": "How does anti-cheating work?",
+          "a": "We offer browser locking, question shuffling, copy/paste prevention, time limits, and IP tracking to ensure exam integrity."
+        },
+        {
+          "q": "Can I customize certificates?",
+          "a": "Yes, you can add your institution's logo, customize the design, and include custom text on certificates."
+        },
+        {
+          "q": "Is my data secure?",
+          "a": "Absolutely. We use enterprise-grade encryption, regular security audits, and are GDPR and FERPA compliant."
+        },
+        {
+          "q": "What question types are supported?",
+          "a": "We support 10+ question types including multiple choice, true/false, essay, coding, matching, ordering, and more."
+        },
+        {
+          "q": "Can I integrate with my LMS?",
+          "a": "Yes, we offer API access on Professional and Enterprise plans for seamless integration with your existing LMS."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "lastUpdated": "Last updated: June 1, 2024",
+      "sections": [
+        {
+          "heading": "1. Introduction",
+          "content": "ExamFlow (\"we,\" \"our,\" or \"us\") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our platform."
+        },
+        {
+          "heading": "2. Information We Collect",
+          "content": "We collect information you provide directly to us, including name, email address, and account credentials. We also collect usage data such as exam submissions, course progress, and platform interactions."
+        },
+        {
+          "heading": "3. How We Use Your Information",
+          "content": "We use the information we collect to provide, maintain, and improve our services, process your transactions, send you technical notices and support messages, and respond to your comments and questions."
+        },
+        {
+          "heading": "4. Data Security",
+          "content": "We implement appropriate technical and organizational security measures to protect your personal information. However, no electronic transmission over the internet or information storage technology can be guaranteed to be 100% secure."
+        },
+        {
+          "heading": "5. Contact Us",
+          "content": "If you have questions about this Privacy Policy, please contact us at privacy@examflow.com."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "lastUpdated": "Last updated: June 1, 2024",
+      "sections": [
+        {
+          "heading": "1. Acceptance of Terms",
+          "content": "By accessing and using ExamFlow, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, you may not use our services."
+        },
+        {
+          "heading": "2. User Responsibilities",
+          "content": "You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account. You agree to notify us immediately of any unauthorized use of your account."
+        },
+        {
+          "heading": "3. Intellectual Property",
+          "content": "The platform and its original content, features, and functionality are owned by ExamFlow and are protected by international copyright, trademark, and other intellectual property laws."
+        },
+        {
+          "heading": "4. Limitation of Liability",
+          "content": "ExamFlow shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or relating to your use of the platform."
+        },
+        {
+          "heading": "5. Termination",
+          "content": "We reserve the right to terminate or suspend your account at any time, without prior notice, for conduct that we believe violates these Terms of Service or is harmful to other users, us, or third parties."
+        }
+      ]
+    }
+  },
+  "auth": {
+    "welcomeTitle": "Welcome to",
+    "welcomeDescription": "The modern examination and assessment management platform designed for educators and students.",
+    "demoAccounts": "Demo Accounts",
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Sign in to your account to continue.",
+    "registerTitle": "Create an account",
+    "registerSubtitle": "Get started with ExamFlow today.",
+    "forgotPasswordTitle": "Forgot your password?",
+    "forgotPasswordSubtitle": "Enter your email and we'll send you a reset link.",
+    "resetPasswordTitle": "Reset your password",
+    "resetPasswordSubtitle": "Enter your new password below."
+  },
+  "dashboard": {
+    "student": {
+      "dashboard": {
+        "welcome": "Welcome back,",
+        "description": "Here's an overview of your learning progress.",
+        "enrolledCourses": "Enrolled Courses",
+        "upcomingExams": "Upcoming Exams",
+        "recentActivity": "Recent Activity"
+      },
+      "courses": {
+        "title": "My Courses",
+        "description": "Browse and access your enrolled courses.",
+        "searchPlaceholder": "Search courses...",
+        "viewExams": "View Exams"
+      },
+      "exams": {
+        "title": "My Exams",
+        "description": "View and take your assigned exams.",
+        "availableExams": "Available Exams",
+        "completedExams": "Completed Exams",
+        "completed": "Completed",
+        "startExam": "Start Exam",
+        "viewResults": "View Results"
+      },
+      "certificates": {
+        "title": "Certificates",
+        "description": "Download your course completion certificates.",
+        "noCertificatesTitle": "No certificates yet",
+        "noCertificatesDescription": "Complete exams to earn certificates.",
+        "download": "Download",
+        "view": "View",
+        "issued": "Issued"
+      },
+      "notifications": {
+        "title": "Notifications",
+        "description": "Stay updated with your activity.",
+        "noNotifications": "No notifications yet",
+        "markAllRead": "Mark All Read",
+        "viewDetails": "View Details"
+      },
+      "profile": {
+        "title": "Profile",
+        "description": "Your personal information and statistics.",
+        "joined": "Joined",
+        "recentActivity": "Recent Activity",
+        "courses": "Courses",
+        "certificates": "Certificates"
+      },
+      "settings": {
+        "title": "Settings",
+        "description": "Manage your account settings.",
+        "profileSection": "Profile",
+        "preferencesSection": "Preferences",
+        "changeAvatar": "Change Avatar",
+        "fullName": "Full Name",
+        "email": "Email",
+        "saveChanges": "Save Changes",
+        "emailNotifications": "Email Notifications",
+        "emailNotificationsDesc": "Receive exam reminders and results",
+        "darkMode": "Dark Mode",
+        "darkModeDesc": "Use dark theme"
+      }
+    },
+    "instructor": {
+      "dashboard": {
+        "welcome": "Welcome,",
+        "description": "Manage your courses, exams, and students.",
+        "createExam": "Create Exam",
+        "activeCourses": "Active Courses",
+        "totalStudents": "Total Students",
+        "examsCreatedTitle": "Exams Created",
+        "avgScore": "Avg. Score",
+        "recentExams": "Recent Exams",
+        "recentActivity": "Recent Activity"
+      },
+      "examsList": {
+        "title": "Exams",
+        "description": "Create and manage exams.",
+        "newExam": "New Exam",
+        "titleColumn": "Title",
+        "courseColumn": "Course",
+        "questionsColumn": "Questions",
+        "durationColumn": "Duration",
+        "submissionsColumn": "Submissions",
+        "statusColumn": "Status"
+      },
+      "examsNew": {
+        "title": "Create New Exam",
+        "description": "Follow the steps to create your exam.",
+        "stepBasic": "Basic Details",
+        "stepQuestions": "Questions",
+        "stepSettings": "Settings",
+        "stepReview": "Review",
+        "basicInfo": "Basic Information",
+        "examTitle": "Exam Title",
+        "examTitlePlaceholder": "e.g., CS101 Midterm Examination",
+        "descriptionPlaceholder": "Describe the exam purpose and scope...",
+        "course": "Course",
+        "durationMinutes": "Duration (minutes)",
+        "durationPlaceholder": "120",
+        "passingScore": "Passing Score (%)",
+        "passingScorePlaceholder": "60",
+        "maxAttempts": "Max Attempts",
+        "maxAttemptsPlaceholder": "1",
+        "questionsTitle": "Questions",
+        "addQuestion": "Add question...",
+        "noQuestions": "No questions added yet. Click the dropdown above to add your first question.",
+        "questionTypes": {
+          "MULTIPLE_CHOICE": "Multiple Choice",
+          "SINGLE_CHOICE": "Single Choice",
+          "TRUE_FALSE": "True/False",
+          "ESSAY": "Essay",
+          "SHORT_ANSWER": "Short Answer",
+          "MATCHING": "Matching",
+          "ORDERING": "Ordering",
+          "FILL_IN_BLANK": "Fill in the Blank",
+          "CODING": "Coding"
+        },
+        "examSettings": "Exam Settings",
+        "shuffleQuestions": "Shuffle Questions",
+        "shuffleQuestionsDesc": "Randomize question order for each student",
+        "showResultsImmediately": "Show Results Immediately",
+        "showResultsImmediatelyDesc": "Students can see their score right after submission",
+        "restrictToSpecificStudents": "Restrict to Specific Students",
+        "restrictToSpecificStudentsDesc": "Only allow certain students to take this exam",
+        "schedule": "Schedule (Optional)",
+        "startDate": "Start Date",
+        "endDate": "End Date",
+        "reviewTitle": "Review Exam",
+        "titleLabel": "Title",
+        "durationLabel": "Duration",
+        "questionsLabel": "Questions",
+        "totalPointsLabel": "Total Points",
+        "minutesSuffix": "minutes",
+        "questionsSuffix": "questions",
+        "previous": "Previous",
+        "next": "Next",
+        "createExam": "Create Exam"
+      },
+      "coursesList": {
+        "title": "Courses",
+        "description": "Manage your courses and curriculum.",
+        "newCourse": "New Course",
+        "codeColumn": "Code",
+        "titleColumn": "Title",
+        "studentsColumn": "Students",
+        "examsColumn": "Exams",
+        "difficultyColumn": "Difficulty",
+        "statusColumn": "Status"
+      },
+      "studentsList": {
+        "title": "Students",
+        "description": "View and manage enrolled students.",
+        "addStudent": "Add Student",
+        "nameColumn": "Name",
+        "emailColumn": "Email",
+        "statusColumn": "Status",
+        "lastActiveColumn": "Last Active",
+        "active": "Active",
+        "never": "Never"
+      },
+      "resultsList": {
+        "title": "Results",
+        "description": "Review and grade student submissions.",
+        "studentColumn": "Student",
+        "examColumn": "Exam",
+        "scoreColumn": "Score",
+        "statusColumn": "Status",
+        "submittedColumn": "Submitted"
+      },
+      "questionBank": {
+        "title": "Question Bank",
+        "description": "Browse and manage your question library.",
+        "filter": "Filter",
+        "newQuestion": "New Question",
+        "questionColumn": "Question",
+        "typeColumn": "Type",
+        "pointsColumn": "Points",
+        "difficultyColumn": "Difficulty",
+        "tagsColumn": "Tags"
+      },
+      "analyticsPage": {
+        "title": "Analytics",
+        "description": "Track performance and engagement metrics.",
+        "totalStudents": "Total Students",
+        "courses": "Courses",
+        "avgScore": "Avg Score",
+        "passRate": "Pass Rate",
+        "completion": "Completion",
+        "dailySubmissions": "Daily Submissions",
+        "scoreDistribution": "Score Distribution",
+        "examPerformance": "Exam Performance",
+        "last7days": "Last 7 days",
+        "last30days": "Last 30 days",
+        "last90days": "Last 90 days"
+      },
+      "notificationsPage": {
+        "title": "Notifications",
+        "description": "Stay updated with your activity.",
+        "markAllRead": "Mark All Read",
+        "noNotifications": "No notifications yet",
+        "view": "View"
+      },
+      "settingsPage": {
+        "title": "Settings",
+        "description": "Manage your account settings and preferences.",
+        "profileSection": "Profile",
+        "preferencesSection": "Preferences",
+        "changeAvatar": "Change Avatar",
+        "fullName": "Full Name",
+        "email": "Email",
+        "saveChanges": "Save Changes",
+        "emailNotifications": "Email Notifications",
+        "emailNotificationsDesc": "Receive exam reminders and results",
+        "darkMode": "Dark Mode",
+        "darkModeDesc": "Use dark theme"
+      },
+      "certificatesList": {
+        "title": "Certificates",
+        "description": "Manage issued certificates.",
+        "studentColumn": "Student",
+        "examColumn": "Exam",
+        "gradeColumn": "Grade",
+        "issuedColumn": "Issued",
+        "actionsColumn": "Actions"
+      }
+    },
+    "admin": {
+      "dashboard": {
+        "title": "Admin Dashboard",
+        "description": "System overview and platform metrics.",
+        "organizations": "Organizations",
+        "totalUsers": "Total Users",
+        "activeSubs": "Active Subs",
+        "revenue": "Revenue",
+        "openTickets": "Open Tickets",
+        "recentOrganizations": "Recent Organizations",
+        "recentActivity": "Recent Activity"
+      },
+      "organizations": {
+        "title": "Organizations",
+        "description": "Manage registered organizations.",
+        "addOrganization": "Add Organization",
+        "nameColumn": "Name",
+        "ownerColumn": "Owner",
+        "planColumn": "Plan",
+        "statusColumn": "Status",
+        "studentsColumn": "Students",
+        "createdColumn": "Created",
+        "active": "Active",
+        "suspended": "Suspended"
+      },
+      "users": {
+        "title": "Users",
+        "description": "Manage all platform users.",
+        "nameColumn": "Name",
+        "emailColumn": "Email",
+        "roleColumn": "Role",
+        "statusColumn": "Status",
+        "lastActiveColumn": "Last Active",
+        "actionsColumn": "Actions"
+      },
+      "subscriptions": {
+        "title": "Subscriptions",
+        "description": "Manage subscription plans and billing.",
+        "currentPlans": "Current Plans",
+        "organizationColumn": "Organization",
+        "planColumn": "Plan",
+        "statusColumn": "Status",
+        "amountColumn": "Amount",
+        "startedColumn": "Started",
+        "expiresColumn": "Expires",
+        "active": "Active",
+        "expired": "Expired",
+        "cancelled": "Cancelled"
+      },
+      "payments": {
+        "title": "Payments",
+        "description": "View payment history and transactions.",
+        "transactionColumn": "Transaction",
+        "organizationColumn": "Organization",
+        "planColumn": "Plan",
+        "amountColumn": "Amount",
+        "statusColumn": "Status",
+        "dateColumn": "Date",
+        "completed": "Completed",
+        "pending": "Pending",
+        "failed": "Failed",
+        "refunded": "Refunded"
+      },
+      "supportTickets": {
+        "title": "Support Tickets",
+        "description": "Manage and respond to support requests.",
+        "subjectColumn": "Subject",
+        "organizationColumn": "Organization",
+        "priorityColumn": "Priority",
+        "statusColumn": "Status",
+        "assignedToColumn": "Assigned To",
+        "lastUpdatedColumn": "Last Updated",
+        "open": "Open",
+        "inProgress": "In Progress",
+        "resolved": "Resolved",
+        "closed": "Closed",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "urgent": "Urgent"
+      },
+      "auditLogs": {
+        "title": "Audit Logs",
+        "description": "View system audit trail.",
+        "timestampColumn": "Timestamp",
+        "userColumn": "User",
+        "actionColumn": "Action",
+        "resourceColumn": "Resource",
+        "detailsColumn": "Details",
+        "ipAddressColumn": "IP Address"
+      },
+      "settingsPage": {
+        "title": "System Settings",
+        "description": "Configure global platform settings.",
+        "generalSection": "General Settings",
+        "securitySection": "Security",
+        "emailSection": "Email Configuration",
+        "siteName": "Site Name",
+        "siteNamePlaceholder": "ExamFlow",
+        "supportEmail": "Support Email",
+        "supportEmailPlaceholder": "support@examflow.com",
+        "maxUploadSize": "Max Upload Size (MB)",
+        "maxUploadSizePlaceholder": "50",
+        "allowRegistration": "Allow Registration",
+        "allowRegistrationDesc": "Allow new users to create accounts",
+        "requireEmailVerification": "Require Email Verification",
+        "requireEmailVerificationDesc": "New users must verify their email address",
+        "enableTwoFactor": "Enable Two-Factor Auth",
+        "enableTwoFactorDesc": "Allow users to enable two-factor authentication",
+        "smtpHost": "SMTP Host",
+        "smtpPort": "SMTP Port",
+        "smtpUser": "SMTP Username",
+        "smtpPass": "SMTP Password",
+        "saveChanges": "Save Changes"
+      }
+    }
+  },
+  "examTaking": {
+    "start": {
+      "examNotFound": "Exam not found",
+      "goBack": "Go Back",
+      "startExam": "Start Exam",
+      "duration": "Duration",
+      "totalQuestions": "Total Questions",
+      "totalPoints": "Total Points",
+      "passingScore": "Passing Score"
+    },
+    "taking": {
+      "questionOf": "Question {current} of {total}",
+      "submit": "Submit",
+      "previous": "Previous",
+      "next": "Next",
+      "reviewAndSubmit": "Review & Submit",
+      "questionNavigator": "Question Navigator",
+      "answered": "Answered",
+      "unanswered": "Unanswered",
+      "flagged": "Flagged",
+      "essayPlaceholder": "Write your answer here...",
+      "shortAnswerPlaceholder": "Type your answer...",
+      "points": "points"
+    },
+    "submission": {
+      "title": "Review Your Exam",
+      "subtitle": "Please review before submitting.",
+      "answered": "Answered",
+      "unanswered": "Unanswered",
+      "flaggedWarning": "{count} question(s) are flagged for review",
+      "unansweredWarning": "You have {count} unanswered question(s)",
+      "goBack": "Go Back",
+      "submitExam": "Submit Exam"
+    },
+    "results": {
+      "congratulations": "Congratulations!",
+      "betterLuck": "Better luck next time",
+      "passed": "You have passed the exam.",
+      "failed": "Unfortunately, you did not pass.",
+      "passingScore": "Passing score: {score}%",
+      "correct": "Correct",
+      "incorrect": "Incorrect",
+      "downloadCertificate": "Download Certificate",
+      "dashboard": "Dashboard",
+      "viewDetails": "View Details"
+    }
+  },
+  "sidebar": {
+    "user": "User",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "switchLanguage": "Switch language"
+  }
+}
