@@ -1,9 +1,13 @@
 import type {
   AnalyticsData,
+  AnswerValue,
   AuditLog,
   Certificate,
   Course,
   Exam,
+  ExamForTaking,
+  ExamResult,
+  ExamSession,
   ExamSubmission,
   Notification,
   Organization,
@@ -90,6 +94,35 @@ export interface ExamService {
   createExam(data: Partial<Exam>): Promise<Exam>;
 }
 
+/**
+ * Sitting an exam. The server owns the clock, the stored answers and the
+ * score; the browser only displays them. Methods reject with `ServiceError`.
+ */
+export interface ExamSessionService {
+  /** The exam as a student may see it: questions and options, never answer keys. */
+  getExamForTaking(examId: string): Promise<ExamForTaking | null>;
+  /** The caller's unfinished session for this exam, if one is still open. */
+  getActiveSession(examId: string): Promise<ExamSession | null>;
+  /**
+   * Starts a session, or returns the one already in progress. The server sets
+   * `startedAt` and `deadlineAt`; the countdown is computed from `deadlineAt`.
+   */
+  startSession(examId: string): Promise<ExamSession>;
+  /** Answers saved so far, keyed by question id, for restoring after a reload. */
+  getAnswers(sessionId: string): Promise<Record<string, AnswerValue>>;
+  /** Idempotent upsert of one answer. Rejects with SESSION_CLOSED after the deadline. */
+  saveAnswer(sessionId: string, questionId: string, value: AnswerValue): Promise<void>;
+  /** Closes the session and scores it on the server. Safe to call twice. */
+  submitSession(sessionId: string): Promise<ExamResult>;
+}
+
+export interface ResultService {
+  /** Null while the session is still open or does not belong to the caller. */
+  getResult(sessionId: string): Promise<ExamResult | null>;
+  /** The caller's most recent submitted session for an exam. */
+  getLatestResult(examId: string): Promise<ExamResult | null>;
+}
+
 export interface QuestionService {
   getQuestions(params?: PageParams & { search?: string; type?: string }): Promise<Paginated<Question>>;
 }
@@ -154,6 +187,8 @@ export interface Services {
   organizationService: OrganizationService;
   courseService: CourseService;
   examService: ExamService;
+  examSessionService: ExamSessionService;
+  resultService: ResultService;
   questionService: QuestionService;
   submissionService: SubmissionService;
   analyticsService: AnalyticsService;

@@ -1,36 +1,54 @@
 import { create } from "zustand";
-import { Exam, ExamSubmission, Question } from "@/types";
+import { clockOffsetMs } from "@/lib/exam-time";
+import type { AnswerValue, ExamForTaking, ExamResult, ExamSession } from "@/types";
 
+/**
+ * What the exam screens share while a student moves between the question,
+ * review and result pages. It is a cache of server state, not the source of
+ * it: after a reload it starts empty and is rebuilt from the session service.
+ * It holds no timer value -- remaining time is derived from `session.deadlineAt`.
+ */
 interface ExamState {
-  currentExam: Exam | null;
-  currentSubmission: ExamSubmission | null;
+  exam: ExamForTaking | null;
+  session: ExamSession | null;
+  /** Add to Date.now() to get server time. */
+  clockOffsetMs: number;
   currentQuestionIndex: number;
-  answers: Record<string, unknown>;
+  answers: Record<string, AnswerValue>;
   flaggedQuestions: string[];
-  timeRemaining: number;
-  isFullscreen: boolean;
+  result: ExamResult | null;
 
-  setCurrentExam: (exam: Exam | null) => void;
-  setCurrentSubmission: (submission: ExamSubmission | null) => void;
+  /** Loads an exam with its session and the answers already saved for it. */
+  begin: (exam: ExamForTaking, session: ExamSession, savedAnswers?: Record<string, AnswerValue>) => void;
   setCurrentQuestionIndex: (index: number) => void;
-  setAnswer: (questionId: string, value: unknown) => void;
+  setAnswer: (questionId: string, value: AnswerValue) => void;
   toggleFlagQuestion: (questionId: string) => void;
-  setTimeRemaining: (time: number) => void;
-  setIsFullscreen: (fullscreen: boolean) => void;
+  /** Records the server's result and ends the session locally. */
+  finish: (result: ExamResult) => void;
   resetExam: () => void;
 }
 
-export const useExamStore = create<ExamState>()((set) => ({
-  currentExam: null,
-  currentSubmission: null,
+const initialState = {
+  exam: null,
+  session: null,
+  clockOffsetMs: 0,
   currentQuestionIndex: 0,
   answers: {},
   flaggedQuestions: [],
-  timeRemaining: 0,
-  isFullscreen: false,
+  result: null,
+};
 
-  setCurrentExam: (exam) => set({ currentExam: exam }),
-  setCurrentSubmission: (submission) => set({ currentSubmission: submission }),
+export const useExamStore = create<ExamState>()((set) => ({
+  ...initialState,
+
+  begin: (exam, session, savedAnswers = {}) =>
+    set({
+      ...initialState,
+      exam,
+      session,
+      clockOffsetMs: clockOffsetMs(session.serverNow),
+      answers: { ...savedAnswers },
+    }),
 
   setCurrentQuestionIndex: (index) => set({ currentQuestionIndex: index }),
 
@@ -46,17 +64,13 @@ export const useExamStore = create<ExamState>()((set) => ({
         : [...state.flaggedQuestions, questionId],
     })),
 
-  setTimeRemaining: (time) => set({ timeRemaining: time }),
-  setIsFullscreen: (fullscreen) => set({ isFullscreen: fullscreen }),
+  finish: (result) => set({ ...initialState, result }),
 
-  resetExam: () =>
-    set({
-      currentExam: null,
-      currentSubmission: null,
-      currentQuestionIndex: 0,
-      answers: {},
-      flaggedQuestions: [],
-      timeRemaining: 0,
-      isFullscreen: false,
-    }),
+  resetExam: () => set({ ...initialState }),
 }));
+
+/** An answer counts as given when it is a non-empty string or a non-empty list. */
+export function isAnswered(value: AnswerValue | undefined): boolean {
+  if (Array.isArray(value)) return value.length > 0;
+  return typeof value === "string" && value.trim().length > 0;
+}

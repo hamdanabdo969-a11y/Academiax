@@ -155,8 +155,8 @@
           "description": "Créez des examens avec plus de 10 types de questions, du choix multiple aux extraits de code. Réutilisez votre banque de questions et ajoutez images et texte enrichi."
         },
         {
-          "title": "Surveillance sécurisée",
-          "description": "Garantissez des résultats fiables grâce au verrouillage du navigateur, au mélange des questions, au blocage du copier-coller et aux sessions chronométrées à soumission automatique."
+          "title": "Intégrité des examens",
+          "description": "Les corrigés ne quittent jamais le serveur, la notation se fait côté serveur, et les sessions chronométrées suivent l'horloge du serveur et sont envoyées automatiquement."
         },
         {
           "title": "Correction automatique instantanée",
@@ -193,8 +193,8 @@
           "description": "Corrigez automatiquement les questions à choix multiples, vrai/faux et à remplir."
         },
         {
-          "title": "Anti-triche",
-          "description": "Verrouillage du navigateur, mélange des questions, prévention copier/coller et limites de temps."
+          "title": "Intégrité des examens",
+          "description": "Chronométrage et notation côté serveur ; les corrigés ne sont jamais envoyés au navigateur."
         },
         {
           "title": "Analytiques",
@@ -397,8 +397,8 @@
           "a": "Oui, nous prenons en charge l'importation de questions depuis CSV, Excel et d'autres formats. Contactez notre équipe de support pour obtenir de l'aide."
         },
         {
-          "q": "Comment fonctionne l'anti-triche ?",
-          "a": "Nous proposons le verrouillage du navigateur, le mélange des questions, la prévention du copier/coller, les limites de temps et le suivi IP pour garantir l'intégrité des examens."
+          "q": "Comment protégez-vous l'intégrité des examens ?",
+          "a": "Les corrigés restent sur le serveur, les examens sont notés côté serveur, et chaque session a une limite de temps imposée par le serveur avec envoi automatique. Le verrouillage du navigateur et la surveillance en direct ne sont pas proposés actuellement."
         },
         {
           "q": "Puis-je personnaliser les certificats ?",
@@ -679,7 +679,7 @@
           "title": "Sécurité et conformité",
           "description": "Comment l'intégrité des examens et les données étudiantes sont protégées.",
           "articles": [
-            "Contrôles anti-fraude",
+            "Contrôles d'intégrité des examens",
             "Rôles et permissions",
             "Conservation et suppression des données",
             "Conformité en accessibilité"
@@ -740,7 +740,7 @@
           "title": "Intégrité et sécurité",
           "description": "Garder des évaluations fiables.",
           "articles": [
-            "Configurer les paramètres anti-fraude",
+            "Fonctionnement du chronométrage et de la notation",
             "Examiner une activité suspecte",
             "Restreindre un examen à un lieu",
             "Signaler une faille de sécurité"
@@ -1272,7 +1272,12 @@
       "duration": "Durée",
       "totalQuestions": "Total des questions",
       "totalPoints": "Total des points",
-      "passingScore": "Score de réussite"
+      "passingScore": "Score de réussite",
+      "loadFailed": "Impossible de charger cet examen.",
+      "retry": "Réessayer",
+      "starting": "Démarrage…",
+      "closed": "Cet examen ne vous est pas ouvert pour le moment, ou vous n'avez plus de tentative.",
+      "startFailed": "L'examen n'a pas pu démarrer. Vérifiez votre connexion et réessayez."
     },
     "taking": {
       "questionOf": "Question {current} sur {total}",
@@ -1287,7 +1292,16 @@
       "essayPlaceholder": "Écrivez votre réponse ici...",
       "shortAnswerPlaceholder": "Tapez votre réponse...",
       "points": "points",
-      "jumpToQuestion": "Aller à une question"
+      "jumpToQuestion": "Aller à une question",
+      "saving": "Enregistrement…",
+      "saved": "Toutes les réponses sont enregistrées",
+      "saveFailed": "Certaines réponses ne sont pas enregistrées",
+      "retrySave": "Réessayer",
+      "offline": "Vous êtes hors ligne. Vos réponses seront enregistrées au retour de la connexion.",
+      "timeUp": "Le temps est écoulé. Envoi de votre examen…",
+      "flag": "Marquer pour révision",
+      "sessionClosed": "Cette session d'examen est terminée. Vos dernières modifications n'ont peut-être pas été enregistrées.",
+      "timeRemaining": "Temps restant"
     },
     "submission": {
       "title": "Réviser votre examen",
@@ -1297,7 +1311,10 @@
       "flaggedWarning": "{count} question(s) signalée(s) pour révision",
       "unansweredWarning": "Vous avez {count} question(s) sans réponse",
       "goBack": "Retour",
-      "submitExam": "Soumettre l'examen"
+      "submitExam": "Soumettre l'examen",
+      "submitting": "Envoi…",
+      "submitFailed": "Votre examen n'a pas été envoyé. Vérifiez votre connexion et réessayez.",
+      "offline": "Vous êtes hors ligne. Reconnectez-vous pour envoyer votre examen."
     },
     "results": {
       "congratulations": "Félicitations !",
@@ -1309,7 +1326,24 @@
       "incorrect": "Incorrect",
       "downloadCertificate": "Télécharger le certificat",
       "dashboard": "Tableau de bord",
-      "viewDetails": "Voir les détails"
+      "viewDetails": "Voir les détails",
+      "loading": "Chargement de votre résultat…",
+      "notAvailable": "Il n'y a pas encore de résultat pour cet examen.",
+      "loadFailed": "Impossible de charger votre résultat.",
+      "submitted": "Examen envoyé",
+      "submittedDescription": "Vos réponses ont été enregistrées."
+    },
+    "questionTypes": {
+      "MULTIPLE_CHOICE": "Choix multiple",
+      "SINGLE_CHOICE": "Choix unique",
+      "TRUE_FALSE": "Vrai ou faux",
+      "ESSAY": "Rédaction",
+      "SHORT_ANSWER": "Réponse courte",
+      "MATCHING": "Association",
+      "ORDERING": "Classement",
+      "FILL_IN_BLANK": "Texte à trous",
+      "FILE_UPLOAD": "Dépôt de fichier",
+      "CODING": "Programmation"
     }
   },
   "sidebar": {

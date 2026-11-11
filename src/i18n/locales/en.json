@@ -155,8 +155,8 @@
           "description": "Create exams with 10+ question types, from multiple choice to code snippets. Reuse questions from your bank and enrich them with images and formatted text."
         },
         {
-          "title": "Secure Proctoring",
-          "description": "Keep results honest with browser lock, question shuffling, copy-paste prevention, and timed sessions that submit automatically."
+          "title": "Exam Integrity",
+          "description": "Answer keys never leave the server, scoring happens server-side, and timed sessions run on the server clock and submit automatically."
         },
         {
           "title": "Instant Auto-Grading",
@@ -193,8 +193,8 @@
           "description": "Automatically grade multiple choice, true/false, and fill-in-the-blank questions."
         },
         {
-          "title": "Anti-Cheating",
-          "description": "Browser locking, question shuffling, copy/paste prevention, and time limits."
+          "title": "Exam Integrity",
+          "description": "Server-side timing and scoring, with answer keys never sent to the browser."
         },
         {
           "title": "Analytics",
@@ -397,8 +397,8 @@
           "a": "Yes, we support importing questions from CSV, Excel, and other formats. Contact our support team for assistance."
         },
         {
-          "q": "How does anti-cheating work?",
-          "a": "We offer browser locking, question shuffling, copy/paste prevention, time limits, and IP tracking to ensure exam integrity."
+          "q": "How do you protect exam integrity?",
+          "a": "Answer keys stay on the server, exams are scored server-side, and every session has a server-enforced time limit that submits automatically. Browser lockdown and live proctoring are not currently offered."
         },
         {
           "q": "Can I customize certificates?",
@@ -679,7 +679,7 @@
           "title": "Security & compliance",
           "description": "How exam integrity and student data are protected.",
           "articles": [
-            "Anti-cheating controls",
+            "Exam integrity controls",
             "Roles and permissions",
             "Data retention and deletion",
             "Accessibility conformance"
@@ -740,7 +740,7 @@
           "title": "Integrity & security",
           "description": "Keeping assessments trustworthy.",
           "articles": [
-            "Configuring anti-cheating settings",
+            "How exam timing and scoring work",
             "Reviewing suspicious activity",
             "Locking an exam to a location",
             "Reporting a security issue"
@@ -1272,7 +1272,12 @@
       "duration": "Duration",
       "totalQuestions": "Total Questions",
       "totalPoints": "Total Points",
-      "passingScore": "Passing Score"
+      "passingScore": "Passing Score",
+      "loadFailed": "We could not load this exam.",
+      "retry": "Try again",
+      "starting": "Starting…",
+      "closed": "This exam is not open to you right now, or you have no attempts left.",
+      "startFailed": "The exam could not be started. Check your connection and try again."
     },
     "taking": {
       "questionOf": "Question {current} of {total}",
@@ -1287,7 +1292,16 @@
       "essayPlaceholder": "Write your answer here...",
       "shortAnswerPlaceholder": "Type your answer...",
       "points": "points",
-      "jumpToQuestion": "Jump to question"
+      "jumpToQuestion": "Jump to question",
+      "saving": "Saving…",
+      "saved": "All answers saved",
+      "saveFailed": "Some answers are not saved",
+      "retrySave": "Retry",
+      "offline": "You are offline. Your answers will be saved when the connection returns.",
+      "timeUp": "Time is up. Submitting your exam…",
+      "flag": "Flag for review",
+      "sessionClosed": "This exam session has ended. Your latest changes may not have been saved.",
+      "timeRemaining": "Time remaining"
     },
     "submission": {
       "title": "Review Your Exam",
@@ -1297,7 +1311,10 @@
       "flaggedWarning": "{count} question(s) are flagged for review",
       "unansweredWarning": "You have {count} unanswered question(s)",
       "goBack": "Go Back",
-      "submitExam": "Submit Exam"
+      "submitExam": "Submit Exam",
+      "submitting": "Submitting…",
+      "submitFailed": "Your exam was not submitted. Check your connection and try again.",
+      "offline": "You are offline. Reconnect to submit your exam."
     },
     "results": {
       "congratulations": "Congratulations!",
@@ -1309,7 +1326,24 @@
       "incorrect": "Incorrect",
       "downloadCertificate": "Download Certificate",
       "dashboard": "Dashboard",
-      "viewDetails": "View Details"
+      "viewDetails": "View Details",
+      "loading": "Loading your result…",
+      "notAvailable": "There is no result for this exam yet.",
+      "loadFailed": "We could not load your result.",
+      "submitted": "Exam submitted",
+      "submittedDescription": "Your answers have been recorded."
+    },
+    "questionTypes": {
+      "MULTIPLE_CHOICE": "Multiple choice",
+      "SINGLE_CHOICE": "Single choice",
+      "TRUE_FALSE": "True or false",
+      "ESSAY": "Essay",
+      "SHORT_ANSWER": "Short answer",
+      "MATCHING": "Matching",
+      "ORDERING": "Ordering",
+      "FILL_IN_BLANK": "Fill in the blank",
+      "FILE_UPLOAD": "File upload",
+      "CODING": "Coding"
     }
   },
   "sidebar": {

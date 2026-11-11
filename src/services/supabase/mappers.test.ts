@@ -83,8 +83,9 @@ describe("Unit: services/supabase/mappers.ts", () => {
           options: [{ id: "o-1", question_id: "q-1", text: "A", is_correct: true }],
         },
       ]
-      const serialized = JSON.stringify(examToTaking(exam, leaky as never))
-      expect(serialized).not.toMatch(/correct|isCorrect|is_correct|explanation/i)
+      const keys = new Set<string>()
+      JSON.stringify(examToTaking(exam, leaky as never), (key, value) => (keys.add(key), value))
+      expect([...keys].filter((key) => /correct|explanation/i.test(key))).toEqual([])
     })
   })
 

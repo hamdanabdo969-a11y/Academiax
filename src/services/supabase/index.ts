@@ -1,6 +1,8 @@
 import type { AnalyticsData } from "@/types";
 import type { Services } from "../types";
 import { supabaseAuthService } from "./auth";
+import { supabaseExamService } from "./exams";
+import { supabaseExamSessionService, supabaseResultService } from "./sessions";
 import { supabaseUserService } from "./users";
 import { emptyPage, UnsupportedOperationError, warnUnsupported } from "./unsupported";
 
@@ -43,14 +45,9 @@ export const supabaseServices: Services = {
     },
   },
 
-  examService: {
-    getExams: async (params) => emptyPage("exams", params),
-    getExamById: async () => undefined,
-    getStudentExams: async () => [],
-    createExam: async () => {
-      throw new UnsupportedOperationError("Creating an exam");
-    },
-  },
+  examService: supabaseExamService,
+  examSessionService: supabaseExamSessionService,
+  resultService: supabaseResultService,
 
   questionService: {
     getQuestions: async (params) => emptyPage("question bank", params),

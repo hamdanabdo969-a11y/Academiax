@@ -155,8 +155,8 @@
           "description": "Erstellen Sie Prüfungen mit über 10 Fragetypen, von Multiple Choice bis Codeausschnitt. Nutzen Sie Ihren Fragenkatalog wieder und ergänzen Sie Bilder und formatierten Text."
         },
         {
-          "title": "Sichere Aufsicht",
-          "description": "Sorgen Sie für faire Ergebnisse mit Browser-Sperre, Fragenmischung, Kopierschutz und zeitlich begrenzten Sitzungen, die automatisch abgegeben werden."
+          "title": "Prüfungsintegrität",
+          "description": "Lösungsschlüssel verlassen nie den Server, bewertet wird serverseitig, und zeitlich begrenzte Sitzungen laufen nach der Serveruhr und werden automatisch abgegeben."
         },
         {
           "title": "Sofortige Auto-Bewertung",
@@ -193,8 +193,8 @@
           "description": "Bewerten Sie automatisch Multiple-Choice-, Richtig/Falsch- und Lückentext-Fragen."
         },
         {
-          "title": "Anti-Spick-Mechanismen",
-          "description": "Browser-Sperre, Fragenmischung, Kopieren/Einfügen-Schutz und Zeitlimits."
+          "title": "Prüfungsintegrität",
+          "description": "Zeitmessung und Bewertung auf dem Server; Lösungsschlüssel werden nie an den Browser gesendet."
         },
         {
           "title": "Analysen",
@@ -397,8 +397,8 @@
           "a": "Ja, wir unterstützen den Import von Fragen aus CSV, Excel und anderen Formaten. Kontaktieren Sie unser Support-Team für Unterstützung."
         },
         {
-          "q": "Wie funktioniert der Anti-Spick-Schutz?",
-          "a": "Wir bieten Browser-Sperre, Fragenmischung, Kopier-/Einfügeschutz, Zeitlimits und IP-Verfolgung zur Sicherstellung der Prüfungsintegrität."
+          "q": "Wie schützen Sie die Prüfungsintegrität?",
+          "a": "Lösungsschlüssel bleiben auf dem Server, Prüfungen werden serverseitig bewertet, und jede Sitzung hat ein vom Server durchgesetztes Zeitlimit mit automatischer Abgabe. Browser-Sperre und Live-Aufsicht werden derzeit nicht angeboten."
         },
         {
           "q": "Kann ich Zertifikate anpassen?",
@@ -679,7 +679,7 @@
           "title": "Sicherheit und Compliance",
           "description": "Wie Prüfungsintegrität und Studierendendaten geschützt werden.",
           "articles": [
-            "Kontrollen gegen Täuschung",
+            "Kontrollen zur Prüfungsintegrität",
             "Rollen und Berechtigungen",
             "Datenaufbewahrung und Löschung",
             "Konformität zur Barrierefreiheit"
@@ -740,7 +740,7 @@
           "title": "Integrität und Sicherheit",
           "description": "Prüfungen vertrauenswürdig halten.",
           "articles": [
-            "Einstellungen gegen Täuschung konfigurieren",
+            "So funktionieren Zeitmessung und Bewertung",
             "Auffälliges Verhalten prüfen",
             "Prüfung an einen Ort binden",
             "Ein Sicherheitsproblem melden"
@@ -1272,7 +1272,12 @@
       "duration": "Dauer",
       "totalQuestions": "Fragen insgesamt",
       "totalPoints": "Punkte insgesamt",
-      "passingScore": "Bestehenspunktzahl"
+      "passingScore": "Bestehenspunktzahl",
+      "loadFailed": "Diese Prüfung konnte nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "starting": "Wird gestartet…",
+      "closed": "Diese Prüfung ist für Sie derzeit nicht geöffnet, oder Sie haben keine Versuche mehr.",
+      "startFailed": "Die Prüfung konnte nicht gestartet werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
     },
     "taking": {
       "questionOf": "Frage {current} von {total}",
@@ -1287,7 +1292,16 @@
       "essayPlaceholder": "Schreiben Sie Ihre Antwort hier...",
       "shortAnswerPlaceholder": "Geben Sie Ihre Antwort ein...",
       "points": "Punkte",
-      "jumpToQuestion": "Zu Frage springen"
+      "jumpToQuestion": "Zu Frage springen",
+      "saving": "Wird gespeichert…",
+      "saved": "Alle Antworten gespeichert",
+      "saveFailed": "Einige Antworten sind nicht gespeichert",
+      "retrySave": "Wiederholen",
+      "offline": "Sie sind offline. Ihre Antworten werden gespeichert, sobald die Verbindung zurück ist.",
+      "timeUp": "Die Zeit ist abgelaufen. Ihre Prüfung wird abgegeben…",
+      "flag": "Zur Überprüfung markieren",
+      "sessionClosed": "Diese Prüfungssitzung ist beendet. Ihre letzten Änderungen wurden möglicherweise nicht gespeichert.",
+      "timeRemaining": "Verbleibende Zeit"
     },
     "submission": {
       "title": "Ihre Prüfung überprüfen",
@@ -1297,7 +1311,10 @@
       "flaggedWarning": "{count} Frage(n) zur Überprüfung markiert",
       "unansweredWarning": "Sie haben {count} unbeantwortete Frage(n)",
       "goBack": "Zurück",
-      "submitExam": "Prüfung abgeben"
+      "submitExam": "Prüfung abgeben",
+      "submitting": "Wird abgegeben…",
+      "submitFailed": "Ihre Prüfung wurde nicht abgegeben. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "offline": "Sie sind offline. Stellen Sie die Verbindung wieder her, um Ihre Prüfung abzugeben."
     },
     "results": {
       "congratulations": "Herzlichen Glückwunsch!",
@@ -1309,7 +1326,24 @@
       "incorrect": "Falsch",
       "downloadCertificate": "Zertifikat herunterladen",
       "dashboard": "Dashboard",
-      "viewDetails": "Details anzeigen"
+      "viewDetails": "Details anzeigen",
+      "loading": "Ihr Ergebnis wird geladen…",
+      "notAvailable": "Für diese Prüfung liegt noch kein Ergebnis vor.",
+      "loadFailed": "Ihr Ergebnis konnte nicht geladen werden.",
+      "submitted": "Prüfung abgegeben",
+      "submittedDescription": "Ihre Antworten wurden erfasst."
+    },
+    "questionTypes": {
+      "MULTIPLE_CHOICE": "Mehrfachauswahl",
+      "SINGLE_CHOICE": "Einfachauswahl",
+      "TRUE_FALSE": "Richtig oder falsch",
+      "ESSAY": "Aufsatz",
+      "SHORT_ANSWER": "Kurzantwort",
+      "MATCHING": "Zuordnung",
+      "ORDERING": "Reihenfolge",
+      "FILL_IN_BLANK": "Lückentext",
+      "FILE_UPLOAD": "Datei-Upload",
+      "CODING": "Programmierung"
     }
   },
   "sidebar": {

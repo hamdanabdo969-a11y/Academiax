@@ -17,10 +17,11 @@ export default function StudentExamsPage() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    examService.getExams().then((res) => {
-      setExams(res.data)
-      setLoading(false)
-    })
+    examService
+      .getExams({ pageSize: 50 })
+      .then((res) => setExams(res.data))
+      .catch(() => setExams([]))
+      .finally(() => setLoading(false))
   }, [])
 
   const available = exams.filter((e) => e.status === "ACTIVE" || e.status === "SCHEDULED")

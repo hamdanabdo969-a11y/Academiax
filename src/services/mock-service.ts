@@ -13,6 +13,7 @@ import { mockPayments } from "@/mocks/data/payments";
 import { ExamStatus, SubmissionStatus, User, UserRole, Organization, Course, Exam, Question, ExamSubmission, Notification, Certificate, AnalyticsData, SupportTicket, AuditLog, Payment, PaginationState } from "@/types";
 import { sanitizeInput, sanitizeObject } from "@/lib/security";
 import { AuthError } from "./errors";
+import { mockExamSessionService, mockResultService } from "./mock-sessions";
 import type {
   AuthChange,
   AnalyticsService,
@@ -420,6 +421,8 @@ export const mockServices: Services = {
   organizationService,
   courseService,
   examService,
+  examSessionService: mockExamSessionService,
+  resultService: mockResultService,
   questionService,
   submissionService,
   analyticsService,

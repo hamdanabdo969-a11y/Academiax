@@ -15,6 +15,8 @@ export const {
   organizationService,
   courseService,
   examService,
+  examSessionService,
+  resultService,
   questionService,
   submissionService,
   analyticsService,
