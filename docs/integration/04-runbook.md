@@ -8,24 +8,23 @@ Front-end scope only. Sections marked **To build** describe the target; they do 
 npm ci
 Copy-Item .env.example .env.local
 npm run dev        # http://localhost:3000, mock data
-npm test           # 180 unit tests
-npm run lint
+npm test           # unit tests
+npm run check      # lint, typecheck, tests, build: what CI runs
 ```
 
 Demo sign-ins (mock mode only; any password): `admin@examflow.com`, `instructor@acme.com`, `student1@example.com`.
 
 ## Environment variables
 
-Defined in `.env.example`. **To build:** no code reads these yet; backlog items 1, 2 and 12 introduce them.
+Defined in `.env.example` and read at build time. These three are the only variables the app reads; a test fails if another is added.
 
-| Variable | Local | Staging | Production | Purpose |
-|---|---|---|---|---|
-| `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:8080/api/v1` | staging API | production API | Base URL for the API client |
-| `NEXT_PUBLIC_API_MOCKING` | `enabled` | `disabled` | `disabled` | Selects mock or HTTP services |
-| `NEXT_PUBLIC_APP_ENV` | `development` | `staging` | `production` | Hides demo accounts; tags error reports |
-| `NEXT_PUBLIC_ERROR_REPORTING_DSN` | empty | set | set | Error reporting; empty disables it |
+| Variable | Local | Staging / Production | Purpose |
+|---|---|---|---|
+| `NEXT_PUBLIC_DATA_SOURCE` | `mock` | `supabase` | Selects the mock or Supabase adapter |
+| `NEXT_PUBLIC_SUPABASE_URL` | empty in mock mode | project URL | Supabase project |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | empty in mock mode | anon key | Public key; access is enforced by RLS |
 
-`NEXT_PUBLIC_*` values are compiled into the browser bundle. Never put a secret in one.
+`NEXT_PUBLIC_*` values are compiled into the browser bundle. Never put a secret in one: no service_role key, no LLM provider key. Demo accounts appear on the login page only when the data source is `mock`.
 
 ## Release (to build)
 

@@ -58,6 +58,14 @@ describe("Architecture: service seam", () => {
     expect([...used].filter((name) => !allowed.has(name))).toEqual([])
   })
 
+  it("uses the Supabase client only inside the Supabase adapter", () => {
+    const offenders = files
+      .filter((f) => !rel(f).startsWith("services/supabase/") && rel(f) !== "lib/supabase.ts")
+      .filter((f) => /from\s+["']@\/lib\/supabase["']|from\s+["']@supabase\//.test(readFileSync(f, "utf8")))
+      .map(rel)
+    expect(offenders).toEqual([])
+  })
+
   it("creates the Supabase client only in src/lib/supabase.ts", () => {
     const offenders = files
       .filter((f) => rel(f) !== "lib/supabase.ts")

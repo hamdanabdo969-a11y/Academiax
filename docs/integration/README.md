@@ -1,6 +1,8 @@
 # Backend integration readiness
 
-Audited 2026-11-11. Status: **not ready**. The front end is a complete UI on mock data; it has no API client, simulated authentication and a browser-owned exam session. Six blockers must be closed before integration is safe, about 33 front-end person-days in total.
+> **Update, 2026-11-11.** The backend is Supabase (Postgres, Auth, RLS, Edge Functions), called directly from the browser with supabase-js. The front end has been prepared for it: all six blockers below are closed on the front-end side, and it connects once the database matches **`05-supabase-contract.md`**. Start there. `openapi.yaml`, the cookie/CSRF proposal and the REST backlog items (1, 4, 5) describe an approach that was not taken; they are kept for the record. The audit findings remain accurate as a description of the starting point.
+
+Audited 2026-11-11. Status at audit time: **not ready**. The front end was a complete UI on mock data; it had no API client, simulated authentication and a browser-owned exam session. Six blockers had to be closed before integration was safe.
 
 ## Contents
 
@@ -12,6 +14,7 @@ Audited 2026-11-11. Status: **not ready**. The front end is a complete UI on moc
 | `samples/` | Example request and response bodies for the contract |
 | `03-handoff.md` | What backend must supply, risks, test scenarios, sign-off gates, proposed SLAs, timeline |
 | `04-runbook.md` | Local setup, environment variables, release, rollback, monitoring, incident notes |
+| `05-supabase-contract.md` | **Current.** Tables, columns, RLS, RPCs and Auth settings the front end expects; every assumption; what is not covered |
 | `../../.env.example` | Environment variable template |
 
 ## The six blockers

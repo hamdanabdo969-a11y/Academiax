@@ -8,7 +8,7 @@ const iconMap: Record<string, React.ElementType> = {
   "Exam Builder": FileText,
   "Course Management": GraduationCap,
   "Auto-Grading": Zap,
-  "Anti-Cheating": Shield,
+  "Exam Integrity": Shield,
   "Analytics": BarChart3,
   "Role-Based Access": Users,
   "Timed Exams": Clock,

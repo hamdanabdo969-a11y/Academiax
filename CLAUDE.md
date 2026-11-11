@@ -1,6 +1,6 @@
 # ExamFlow
 
-Online exam platform. Next.js 16 (App Router, webpack), React 19, Tailwind v4, Radix, zustand. Mock data only (`src/services/mock-service.ts`, `src/mocks/`); no backend.
+Online exam platform. Next.js 16 (App Router, webpack), React 19, Tailwind v4, Radix, zustand. Backend is Supabase, called from the browser with supabase-js; `NEXT_PUBLIC_DATA_SOURCE=mock|supabase` picks the adapter (mock by default). Contract: `docs/integration/05-supabase-contract.md`.
 
 ## Working style
 
@@ -14,16 +14,26 @@ Online exam platform. Next.js 16 (App Router, webpack), React 19, Tailwind v4, R
 ## Commands
 
 - Shell: use PowerShell. Git Bash cannot fork on this machine.
-- `npm run dev` · `npm test` (vitest, must stay green) · `npm run lint`
-- `npx tsc --noEmit` fails only in `src/test/setup.ts` (`vi` not found). Known; ignore.
-- Lint reports `set-state-in-effect` in `theme-toggle.tsx` and `marketing-layout.tsx`. Known; ignore unless asked.
+- `npm run dev` · `npm test` · `npm run lint` · `npm run typecheck` · `npm run check` (all four plus build; what CI runs). All must stay green: lint has 0 errors, warnings are fine.
 - Playwright has no bundled browser: launch with `chromium.launch({ channel: "msedge" })`.
+- Never read, print or commit `.env`.
 
 ## Layout
 
 - `src/app/(marketing|auth|dashboard)/` routes; dashboards are per role: `admin/`, `instructor/`, `student/`, plus `exam-taking/`.
 - `src/components/ui/` primitives · `shared/` composed pieces · `layouts/` shells.
 - `src/i18n/locales/{en,ar,fr,de}.json` copy · `src/store/` zustand · `src/constants/` nav, plans.
+- `src/services/`: `types.ts` interfaces · `index.ts` adapter switch · `mock-service.ts`, `mock-sessions.ts` · `supabase/` · `mappers.ts` dates · `errors.ts`.
+- `src/lib/supabase.ts` the only client · `src/types/db.ts` database types (replace with `supabase gen types`).
+
+## Data access
+
+- App code imports data only from `@/services`. Never import `@/mocks`, an adapter, or `@/lib/supabase` outside `src/services` (tests enforce this).
+- A new data need = method on an interface in `types.ts`, implemented in both adapters. Mock mode must keep working.
+- Timestamps are `Date` in the app and strings on the wire; convert in the adapter with `mappers.ts`. Format with `format.date` / `format.dateTime` from `useTranslation`.
+- Exams are server-authoritative: students use `examSessionService` (no answer keys in its types), the timer derives from `session.deadlineAt`, scoring comes from `submitSession`. Never grade or keep time in the browser.
+- No secrets in the front end: only the three `NEXT_PUBLIC_*` variables in `.env.example`. AI goes through `aiService` (Edge Function).
+- Route guards (`ProtectedRoute`, `RoleRoute`) are navigation only; RLS is the security boundary.
 
 ## Design system ("the answer sheet")
 

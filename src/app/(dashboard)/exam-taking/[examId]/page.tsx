@@ -96,8 +96,13 @@ export default function ExamTakingPage() {
     setPhase({ name: "starting", exam: target })
     try {
       const started = await examSessionService.startSession(examId)
-      const saved = await examSessionService.getAnswers(started.id).catch(() => ({}))
-      begin(target, started, saved)
+      // Read the exam again now that a session exists: a stricter RLS policy
+      // may expose questions only to someone who has started the exam.
+      const [fresh, saved] = await Promise.all([
+        examSessionService.getExamForTaking(examId).catch(() => null),
+        examSessionService.getAnswers(started.id).catch(() => ({})),
+      ])
+      begin(fresh && fresh.questions.length > 0 ? fresh : target, started, saved)
       setPhase({ name: "running" })
     } catch (error) {
       setPhase({ name: "intro", exam: target, error: isFinal(error) ? "closed" : "failed" })
@@ -225,14 +230,19 @@ export default function ExamTakingPage() {
                 <dt className="text-muted-foreground">{t("examTaking.start.duration")}</dt>
                 <dd className="figures font-medium">{intro.duration} {t("common.minutes")}</dd>
               </div>
-              <div className="space-y-1">
-                <dt className="text-muted-foreground">{t("examTaking.start.totalQuestions")}</dt>
-                <dd className="figures font-medium">{intro.questions.length}</dd>
-              </div>
-              <div className="space-y-1">
-                <dt className="text-muted-foreground">{t("examTaking.start.totalPoints")}</dt>
-                <dd className="figures font-medium">{intro.totalPoints}</dd>
-              </div>
+              {/* Hidden when questions are not readable before the exam starts. */}
+              {intro.questions.length > 0 && (
+                <>
+                  <div className="space-y-1">
+                    <dt className="text-muted-foreground">{t("examTaking.start.totalQuestions")}</dt>
+                    <dd className="figures font-medium">{intro.questions.length}</dd>
+                  </div>
+                  <div className="space-y-1">
+                    <dt className="text-muted-foreground">{t("examTaking.start.totalPoints")}</dt>
+                    <dd className="figures font-medium">{intro.totalPoints}</dd>
+                  </div>
+                </>
+              )}
               {intro.passingScore !== undefined && (
                 <div className="space-y-1">
                   <dt className="text-muted-foreground">{t("examTaking.start.passingScore")}</dt>
