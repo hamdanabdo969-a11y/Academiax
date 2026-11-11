@@ -16,7 +16,7 @@ const statusVariant: Record<string, "success" | "warning" | "destructive" | "inf
 }
 
 export default function AdminPaymentsPage() {
-  const { t } = useTranslation()
+  const { t, format } = useTranslation()
   const [payments, setPayments] = useState<Payment[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -48,7 +48,7 @@ export default function AdminPaymentsPage() {
           { id: "status", header: t("dashboard.admin.payments.statusColumn"), cell: (p: Payment) => (
             <Badge variant={statusVariant[p.status]} className="capitalize">{t(`dashboard.admin.payments.${p.status}`)}</Badge>
           )},
-          { id: "date", header: t("dashboard.admin.payments.dateColumn"), cell: (p: Payment) => p.createdAt.toLocaleDateString() },
+          { id: "date", header: t("dashboard.admin.payments.dateColumn"), cell: (p: Payment) => format.date(p.createdAt) },
         ]}
         data={payments}
         isLoading={loading}

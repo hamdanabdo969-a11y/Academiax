@@ -13,7 +13,7 @@ import { useAuthStore } from "@/store/auth-store"
 import { EmptyState } from "@/components/ui/empty-state"
 
 export default function StudentCertificatesPage() {
-  const { t } = useTranslation()
+  const { t, format } = useTranslation()
   const user = useAuthStore((s) => s.user)
   const [certificates, setCertificates] = useState<Certificate[]>([])
   const [loading, setLoading] = useState(true)
@@ -51,7 +51,7 @@ export default function StudentCertificatesPage() {
             <CardContent>
               <div className="flex items-center gap-2 text-xs text-muted-foreground mb-4">
                 <Calendar className="h-3 w-3" />
-                {t("dashboard.student.certificates.issued")}: {cert.issuedAt.toLocaleDateString()}
+                {t("dashboard.student.certificates.issued")}: {format.date(cert.issuedAt)}
               </div>
               <p className="text-xs text-muted-foreground mb-4">{t("common.certificateNumber")}: {cert.certificateNumber}</p>
               <div className="flex gap-2">

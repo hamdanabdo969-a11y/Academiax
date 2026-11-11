@@ -9,6 +9,7 @@ import de from "@/i18n/locales/de.json"
 import type { LanguageCode } from "@/i18n/config"
 import { DEFAULT_LANGUAGE, getLanguageConfig } from "@/i18n/config"
 import { sanitizeInput } from "@/lib/security"
+import { toDate, type DateInput } from "@/services/mappers"
 
 const translations: Record<LanguageCode, Record<string, unknown>> = {
   en: en as Record<string, unknown>,
@@ -115,9 +116,19 @@ export function useTranslation() {
     const numberFormat = new Intl.NumberFormat(language)
     const dateFormat = new Intl.DateTimeFormat(language, { dateStyle: "medium" })
 
+    const dateTimeFormat = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "short" })
+
+    // Both accept a Date or a wire string and return "" for a missing or
+    // unparseable value, so a page can never throw while formatting a date.
+    const formatWith = (formatter: Intl.DateTimeFormat) => (value: DateInput) => {
+      const date = toDate(value)
+      return date ? formatter.format(date) : ""
+    }
+
     return {
       number: (value: number) => numberFormat.format(value),
-      date: (value: Date | string | number) => dateFormat.format(new Date(value)),
+      date: formatWith(dateFormat),
+      dateTime: formatWith(dateTimeFormat),
     }
   }, [language])
 

@@ -24,7 +24,7 @@ const priorityVariant: Record<string, "destructive" | "warning" | "info" | "seco
 }
 
 export default function SupportTicketsPage() {
-  const { t } = useTranslation()
+  const { t, format } = useTranslation()
   const [tickets, setTickets] = useState<SupportTicket[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -55,7 +55,7 @@ export default function SupportTicketsPage() {
             <Badge variant={priorityVariant[ticket.priority]} className="capitalize">{t(`dashboard.admin.supportTickets.${ticket.priority}`)}</Badge>
           )},
           { id: "assignedTo", header: t("dashboard.admin.supportTickets.assignedToColumn"), cell: (ticket: SupportTicket) => ticket.assignedTo || "-" },
-          { id: "created", header: "Created", cell: (ticket: SupportTicket) => ticket.createdAt.toLocaleDateString() },
+          { id: "created", header: "Created", cell: (ticket: SupportTicket) => format.date(ticket.createdAt) },
         ]}
         data={tickets}
         isLoading={loading}
