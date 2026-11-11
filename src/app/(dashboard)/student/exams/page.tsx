@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { FileText, Clock, Calendar, AlertCircle, CheckCircle2, Play } from "lucide-react"
-import { examService } from "@/services/mock-service"
+import { examService } from "@/services"
 import { Exam } from "@/types"
 import Link from "next/link"
 

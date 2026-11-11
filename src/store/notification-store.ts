@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { Notification } from "@/types";
+import { notificationService } from "@/services";
 
 interface NotificationState {
   notifications: Notification[];
@@ -42,8 +43,7 @@ export const useNotificationStore = create<NotificationState>()((set) => ({
     })),
 
   fetchNotifications: async (userId: string) => {
-    const { mockNotifications } = await import("@/mocks/data/notifications");
-    const userNotifications = mockNotifications.filter((n) => n.userId === userId);
+    const userNotifications = await notificationService.getNotifications(userId);
     set({
       notifications: userNotifications,
       unreadCount: userNotifications.filter((n) => !n.read).length,

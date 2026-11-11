@@ -10,8 +10,29 @@ import { mockCertificates } from "@/mocks/data/certificates";
 import { mockTickets } from "@/mocks/data/support";
 import { mockAuditLogs } from "@/mocks/data/audit-logs";
 import { mockPayments } from "@/mocks/data/payments";
-import { User, UserRole, Organization, Course, Exam, Question, ExamSubmission, Notification, Certificate, AnalyticsData, SupportTicket, AuditLog, Payment, PaginationState } from "@/types";
+import { ExamStatus, SubmissionStatus, User, UserRole, Organization, Course, Exam, Question, ExamSubmission, Notification, Certificate, AnalyticsData, SupportTicket, AuditLog, Payment, PaginationState } from "@/types";
 import { sanitizeInput, sanitizeObject } from "@/lib/security";
+import type {
+  AnalyticsService,
+  AuditService,
+  AuthService,
+  CertificateService,
+  CourseService,
+  ExamService,
+  NotificationService,
+  OrganizationService,
+  PaymentService,
+  QuestionService,
+  Services,
+  SubmissionService,
+  SupportService,
+  UserService,
+} from "./types";
+
+/**
+ * Mock adapter: the in-memory implementation of the service seam. Application
+ * code must import from `@/services`, not from this file.
+ */
 
 function delay(ms = 300): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -25,14 +46,14 @@ function paginate<T>(data: T[], page: number, pageSize: number): { data: T[]; to
   return { data: items, total, totalPages };
 }
 
-function filterBySearch<T extends Record<string, any>>(data: T[], search: string, fields: (keyof T)[]): T[] {
+function filterBySearch<T extends object>(data: T[], search: string, fields: (keyof T)[]): T[] {
   if (!search) return data;
   const q = sanitizeInput(search).toLowerCase();
-  return data.filter((item) => fields.some((f) => String(item[f] || "").toLowerCase().includes(q)));
+  return data.filter((item) => fields.some((f) => String(item[f] ?? "").toLowerCase().includes(q)));
 }
 
 // ===================== AUTH =====================
-export const authService = {
+export const authService: AuthService = {
   login: async (email: string, password: string): Promise<User | null> => {
     await delay(500);
     const cleanEmail = sanitizeInput(email);
@@ -70,7 +91,7 @@ export const authService = {
 };
 
 // ===================== USERS =====================
-export const userService = {
+export const userService: UserService = {
   getUsers: async (params?: { page?: number; pageSize?: number; search?: string; role?: string }): Promise<{ data: User[]; pagination: PaginationState }> => {
     await delay();
     let filtered = [...mockUsers];
@@ -103,7 +124,7 @@ export const userService = {
 };
 
 // ===================== ORGANIZATIONS =====================
-export const organizationService = {
+export const organizationService: OrganizationService = {
   getOrganizations: async (params?: { page?: number; pageSize?: number; search?: string }): Promise<{ data: Organization[]; pagination: PaginationState }> => {
     await delay();
     let filtered = [...mockOrganizations];
@@ -123,7 +144,7 @@ export const organizationService = {
 };
 
 // ===================== COURSES =====================
-export const courseService = {
+export const courseService: CourseService = {
   getCourses: async (params?: { page?: number; pageSize?: number; search?: string; instructorId?: string; organizationId?: string }): Promise<{ data: Course[]; pagination: PaginationState }> => {
     await delay();
     let filtered = [...mockCourses];
@@ -148,7 +169,7 @@ export const courseService = {
 };
 
 // ===================== EXAMS =====================
-export const examService = {
+export const examService: ExamService = {
   getExams: async (params?: { page?: number; pageSize?: number; search?: string; courseId?: string; instructorId?: string; status?: string }): Promise<{ data: Exam[]; pagination: PaginationState }> => {
     await delay();
     let filtered = [...mockExams];
@@ -186,7 +207,7 @@ export const examService = {
       courseName: sanitizeInput(data.courseName || ""),
       instructorId: data.instructorId || "",
       instructorName: sanitizeInput(data.instructorName || ""),
-      status: "DRAFT" as any,
+      status: ExamStatus.DRAFT,
       duration: data.duration || 60,
       passingScore: data.passingScore || 60,
       maxAttempts: data.maxAttempts || 1,
@@ -204,7 +225,7 @@ export const examService = {
 };
 
 // ===================== QUESTIONS =====================
-export const questionService = {
+export const questionService: QuestionService = {
   getQuestions: async (params?: { page?: number; pageSize?: number; search?: string; type?: string }): Promise<{ data: Question[]; pagination: PaginationState }> => {
     await delay();
     let filtered = [...mockQuestions];
@@ -218,7 +239,7 @@ export const questionService = {
 };
 
 // ===================== SUBMISSIONS =====================
-export const submissionService = {
+export const submissionService: SubmissionService = {
   getSubmissions: async (params?: { page?: number; pageSize?: number; examId?: string; studentId?: string; status?: string }): Promise<{ data: ExamSubmission[]; pagination: PaginationState }> => {
     await delay();
     let filtered = [...mockSubmissions];
@@ -248,7 +269,7 @@ export const submissionService = {
       courseName: sanitizeInput(data.courseName || ""),
       startedAt: data.startedAt || new Date(),
       submittedAt: new Date(),
-      status: "SUBMITTED" as any,
+      status: SubmissionStatus.SUBMITTED,
       answers: sanitizeObject(data.answers || []),
       timeSpent: data.timeSpent || 0,
       flaggedQuestions: data.flaggedQuestions || [],
@@ -258,13 +279,13 @@ export const submissionService = {
 };
 
 // ===================== ANALYTICS =====================
-export const analyticsService = {
+export const analyticsService: AnalyticsService = {
   getDashboardAnalytics: async (): Promise<AnalyticsData> => {
     await delay(500);
     return mockAnalyticsData;
   },
 
-  getStudentPerformance: async (studentId: string): Promise<any> => {
+  getStudentPerformance: async () => {
     await delay(300);
     return {
       totalExams: 5,
@@ -280,7 +301,7 @@ export const analyticsService = {
     };
   },
 
-  getCoursePerformance: async (courseId: string): Promise<any> => {
+  getCoursePerformance: async () => {
     await delay(300);
     return {
       totalStudents: 45,
@@ -297,7 +318,7 @@ export const analyticsService = {
 };
 
 // ===================== NOTIFICATIONS =====================
-export const notificationService = {
+export const notificationService: NotificationService = {
   getNotifications: async (userId: string): Promise<Notification[]> => {
     await delay();
     return mockNotifications.filter((n) => n.userId === userId);
@@ -313,7 +334,7 @@ export const notificationService = {
 };
 
 // ===================== CERTIFICATES =====================
-export const certificateService = {
+export const certificateService: CertificateService = {
   getCertificates: async (params?: { page?: number; pageSize?: number; studentId?: string }): Promise<{ data: Certificate[]; pagination: PaginationState }> => {
     await delay();
     let filtered = [...mockCertificates];
@@ -326,7 +347,7 @@ export const certificateService = {
 };
 
 // ===================== SUPPORT =====================
-export const supportService = {
+export const supportService: SupportService = {
   getTickets: async (params?: { page?: number; pageSize?: number; status?: string }): Promise<{ data: SupportTicket[]; pagination: PaginationState }> => {
     await delay();
     let filtered = [...mockTickets];
@@ -339,7 +360,7 @@ export const supportService = {
 };
 
 // ===================== AUDIT LOGS =====================
-export const auditService = {
+export const auditService: AuditService = {
   getLogs: async (params?: { page?: number; pageSize?: number }): Promise<{ data: AuditLog[]; pagination: PaginationState }> => {
     await delay();
     const page = params?.page || 1;
@@ -350,7 +371,7 @@ export const auditService = {
 };
 
 // ===================== PAYMENTS =====================
-export const paymentService = {
+export const paymentService: PaymentService = {
   getPayments: async (params?: { page?: number; pageSize?: number }): Promise<{ data: Payment[]; pagination: PaginationState }> => {
     await delay();
     const page = params?.page || 1;
@@ -358,4 +379,20 @@ export const paymentService = {
     const { data, total, totalPages } = paginate(mockPayments, page, pageSize);
     return { data, pagination: { page, pageSize, total } };
   },
+};
+
+export const mockServices: Services = {
+  authService,
+  userService,
+  organizationService,
+  courseService,
+  examService,
+  questionService,
+  submissionService,
+  analyticsService,
+  notificationService,
+  certificateService,
+  supportService,
+  auditService,
+  paymentService,
 };

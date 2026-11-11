@@ -5,12 +5,24 @@ import { DataTable } from "@/components/ui/data-table"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Download, Eye } from "lucide-react"
-import { mockCertificates } from "@/mocks/data/certificates"
+import { useEffect, useState } from "react"
+import { certificateService } from "@/services"
 import { Certificate } from "@/types"
 import { useTranslation } from "@/hooks/use-translation"
 
 export default function InstructorCertificatesPage() {
   const { t } = useTranslation()
+  const [certificates, setCertificates] = useState<Certificate[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    certificateService
+      .getCertificates({ pageSize: 100 })
+      .then((res) => setCertificates(res.data))
+      .catch(() => setCertificates([]))
+      .finally(() => setLoading(false))
+  }, [])
+
   return (
     <div>
       <PageHeader title={t("dashboard.instructor.certificatesList.title")} description={t("dashboard.instructor.certificatesList.description")} />
@@ -30,7 +42,8 @@ export default function InstructorCertificatesPage() {
             </div>
           )},
         ]}
-        data={mockCertificates}
+        data={certificates}
+        isLoading={loading}
       />
     </div>
   )

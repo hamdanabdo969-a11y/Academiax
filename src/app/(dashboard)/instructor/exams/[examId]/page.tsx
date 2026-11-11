@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { EmptyState } from "@/components/ui/empty-state"
-import { examService, submissionService } from "@/services/mock-service"
+import { examService, submissionService } from "@/services"
 import { Exam, ExamSubmission } from "@/types"
 import { useTranslation } from "@/hooks/use-translation"
 import {

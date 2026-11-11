@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { User, UserRole } from "@/types";
+import { authService } from "@/services";
 
 interface AuthState {
   user: User | null;
@@ -35,12 +36,9 @@ export const useAuthStore = create<AuthState>()(
 
       setUser: (user) => set({ user, isAuthenticated: !!user }),
 
-      login: async (email: string, _password: string) => {
+      login: async (email: string, password: string) => {
         set({ isLoading: true });
-        await new Promise((r) => setTimeout(r, 800));
-
-        const { mockUsers } = await import("@/mocks/data/users");
-        const foundUser = mockUsers.find((u) => u.email === email);
+        const foundUser = await authService.login(email, password).catch(() => null);
 
         if (foundUser) {
           set({ user: foundUser, isAuthenticated: true, isLoading: false });

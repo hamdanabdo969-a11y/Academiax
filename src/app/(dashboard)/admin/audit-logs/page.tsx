@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/shared/page-header"
 import { DataTable } from "@/components/ui/data-table"
 import { Badge } from "@/components/ui/badge"
 import { Clock } from "lucide-react"
-import { auditService } from "@/services/mock-service"
+import { auditService } from "@/services"
 import { AuditLog } from "@/types"
 import { useTranslation } from "@/hooks/use-translation"
 

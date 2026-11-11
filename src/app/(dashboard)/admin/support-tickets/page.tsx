@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/shared/page-header"
 import { DataTable } from "@/components/ui/data-table"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { supportService } from "@/services/mock-service"
+import { supportService } from "@/services"
 import { SupportTicket } from "@/types"
 import { useTranslation } from "@/hooks/use-translation"
 

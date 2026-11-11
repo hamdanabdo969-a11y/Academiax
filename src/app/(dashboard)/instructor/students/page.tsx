@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Plus, Send } from "lucide-react"
-import { userService } from "@/services/mock-service"
+import { userService } from "@/services"
 import { User } from "@/types"
 import { useTranslation } from "@/hooks/use-translation"
 

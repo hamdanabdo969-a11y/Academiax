@@ -6,7 +6,7 @@ import { DataTable } from "@/components/ui/data-table"
 import { Badge } from "@/components/ui/badge"
 import { Avatar } from "@/components/ui/avatar"
 import { User, UserRole } from "@/types"
-import { userService } from "@/services/mock-service"
+import { userService } from "@/services"
 import { useTranslation } from "@/hooks/use-translation"
 
 const roleVariant: Record<string, "default" | "success" | "warning" | "info" | "secondary" | "destructive"> = {

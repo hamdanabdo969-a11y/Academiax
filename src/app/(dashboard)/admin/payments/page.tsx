@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { PageHeader } from "@/components/shared/page-header"
 import { DataTable } from "@/components/ui/data-table"
 import { Badge } from "@/components/ui/badge"
-import { paymentService } from "@/services/mock-service"
+import { paymentService } from "@/services"
 import { Payment } from "@/types"
 import { useTranslation } from "@/hooks/use-translation"
 
