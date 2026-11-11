@@ -31,7 +31,7 @@ export default function StudentExamsPage() {
       <PageHeader title={t("dashboard.student.exams.title")} description={t("dashboard.student.exams.description")} />
 
       <h2 className="text-lg font-semibold mb-4">{t("dashboard.student.exams.availableExams")}</h2>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mb-8">
+      <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         {available.map((exam) => (
           <Card key={exam.id} className="hover:border-primary/50 transition-colors">
             <CardHeader>
@@ -44,10 +44,10 @@ export default function StudentExamsPage() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="flex items-center gap-4 text-xs text-muted-foreground mb-4">
-                <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {exam.duration} min</span>
-                <span className="flex items-center gap-1"><FileText className="h-3 w-3" /> {exam.totalPoints} pts</span>
-                <span className="flex items-center gap-1"><AlertCircle className="h-3 w-3" /> Pass: {exam.passingScore}%</span>
+              <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                <span className="flex items-center gap-1"><Clock className="h-3 w-3 shrink-0" /> {exam.duration} {t("common.minutes")}</span>
+                <span className="flex items-center gap-1"><FileText className="h-3 w-3 shrink-0" /> {exam.totalPoints} {t("common.points")}</span>
+                <span className="flex items-center gap-1"><AlertCircle className="h-3 w-3 shrink-0" /> {t("common.passingScore")}: {exam.passingScore}%</span>
               </div>
               <Link href={`/exam-taking/${exam.id}`}>
                   <Button size="sm" className="w-full gap-1"><Play className="h-3 w-3" /> {t("dashboard.student.exams.startExam")}</Button>
@@ -58,7 +58,7 @@ export default function StudentExamsPage() {
       </div>
 
       <h2 className="text-lg font-semibold mb-4">{t("dashboard.student.exams.completedExams")}</h2>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         {completed.map((exam) => (
           <Card key={exam.id}>
             <CardHeader>

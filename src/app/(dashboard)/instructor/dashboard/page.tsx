@@ -27,26 +27,26 @@ export default function InstructorDashboardPage() {
   return (
     <div>
       <PageHeader
-        title={`${t("dashboard.instructor.welcome")} ${user?.name?.split(" ")[0] || "Instructor"}`}
-        description={t("dashboard.instructor.description")}
+        title={`${t("dashboard.instructor.dashboard.welcome")} ${user?.name?.split(" ")[0] || "Instructor"}`}
+        description={t("dashboard.instructor.dashboard.description")}
       >
         <Link href="/instructor/exams/new">
-          <Button className="gap-1"><Plus className="h-4 w-4" /> {t("dashboard.instructor.createExam")}</Button>
+          <Button className="gap-1"><Plus className="h-4 w-4" /> {t("dashboard.instructor.dashboard.createExam")}</Button>
         </Link>
       </PageHeader>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
-        <StatsCard title={t("dashboard.instructor.activeCourses")} value={6} icon={<BookOpen className="h-4 w-4" />} change={16} changeType="increase" />
-        <StatsCard title={t("dashboard.instructor.totalStudents")} value={185} icon={<Users className="h-4 w-4" />} change={12} changeType="increase" />
-        <StatsCard title={t("dashboard.instructor.examsCreatedTitle")} value={12} icon={<FileText className="h-4 w-4" />} change={8} changeType="increase" />
-        <StatsCard title={t("dashboard.instructor.avgScore")} value="74.3%" icon={<BarChart3 className="h-4 w-4" />} change={2.5} changeType="increase" />
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatsCard title={t("dashboard.instructor.dashboard.activeCourses")} value={6} icon={<BookOpen className="h-4 w-4" />} change={16} changeType="increase" />
+        <StatsCard title={t("dashboard.instructor.dashboard.totalStudents")} value={185} icon={<Users className="h-4 w-4" />} change={12} changeType="increase" />
+        <StatsCard title={t("dashboard.instructor.dashboard.examsCreatedTitle")} value={12} icon={<FileText className="h-4 w-4" />} change={8} changeType="increase" />
+        <StatsCard title={t("dashboard.instructor.dashboard.avgScore")} value="74.3%" icon={<BarChart3 className="h-4 w-4" />} change={2.5} changeType="increase" />
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="text-lg">{t("dashboard.instructor.recentExams")}</CardTitle>
-            <Link href="/instructor/exams"><Button variant="ghost" size="sm" className="gap-1">{t("dashboard.instructor.viewAll")} <ArrowRight className="h-3 w-3" /></Button></Link>
+            <CardTitle className="text-lg">{t("dashboard.instructor.dashboard.recentExams")}</CardTitle>
+            <Link href="/instructor/exams"><Button variant="ghost" size="sm" className="gap-1">{t("common.viewAll")} <ArrowRight className="h-3 w-3" /></Button></Link>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -72,7 +72,7 @@ export default function InstructorDashboardPage() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="text-lg">{t("dashboard.instructor.recentActivity")}</CardTitle>
+            <CardTitle className="text-lg">{t("dashboard.instructor.dashboard.recentActivity")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">

@@ -38,20 +38,20 @@ export default function SubmissionPage() {
           </div>
 
           {flaggedQuestions.length > 0 && (
-            <div className="flex items-center gap-2 p-3 rounded-lg bg-warning/15 text-warning">
-              <AlertTriangle className="h-4 w-4" />
-              <p className="text-sm">{t("examTaking.submission.flaggedWarning").replace("{count}", String(flaggedQuestions.length))}</p>
+            <div className="flex items-start gap-2 p-3 rounded-lg bg-warning/15 text-warning">
+              <AlertTriangle className="h-4 w-4 shrink-0" />
+              <p className="text-sm">{t("examTaking.submission.flaggedWarning", { count: flaggedQuestions.length })}</p>
             </div>
           )}
 
           {unanswered > 0 && (
-            <div className="flex items-center gap-2 p-3 rounded-lg bg-destructive/15 text-destructive">
-              <AlertTriangle className="h-4 w-4" />
-              <p className="text-sm">{t("examTaking.submission.unansweredWarning").replace("{count}", String(unanswered))}</p>
+            <div className="flex items-start gap-2 p-3 rounded-lg bg-destructive/15 text-destructive">
+              <AlertTriangle className="h-4 w-4 shrink-0" />
+              <p className="text-sm">{t("examTaking.submission.unansweredWarning", { count: unanswered })}</p>
             </div>
           )}
 
-          <div className="flex gap-3">
+          <div className="flex flex-col gap-3 min-[400px]:flex-row">
             <Button variant="outline" className="flex-1" onClick={() => router.back()}>
               {t("examTaking.submission.goBack")}
             </Button>

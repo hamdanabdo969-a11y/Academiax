@@ -11,6 +11,7 @@ import { mockTickets } from "@/mocks/data/support";
 import { mockAuditLogs } from "@/mocks/data/audit-logs";
 import { mockPayments } from "@/mocks/data/payments";
 import { User, UserRole, Organization, Course, Exam, Question, ExamSubmission, Notification, Certificate, AnalyticsData, SupportTicket, AuditLog, Payment, PaginationState } from "@/types";
+import { sanitizeInput, sanitizeObject } from "@/lib/security";
 
 function delay(ms = 300): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -26,7 +27,7 @@ function paginate<T>(data: T[], page: number, pageSize: number): { data: T[]; to
 
 function filterBySearch<T extends Record<string, any>>(data: T[], search: string, fields: (keyof T)[]): T[] {
   if (!search) return data;
-  const q = search.toLowerCase();
+  const q = sanitizeInput(search).toLowerCase();
   return data.filter((item) => fields.some((f) => String(item[f] || "").toLowerCase().includes(q)));
 }
 
@@ -34,15 +35,16 @@ function filterBySearch<T extends Record<string, any>>(data: T[], search: string
 export const authService = {
   login: async (email: string, password: string): Promise<User | null> => {
     await delay(500);
-    return mockUsers.find((u) => u.email === email) || null;
+    const cleanEmail = sanitizeInput(email);
+    return mockUsers.find((u) => u.email === cleanEmail) || null;
   },
 
   register: async (data: { name: string; email: string; password: string; role?: UserRole }): Promise<User> => {
     await delay(500);
     const newUser: User = {
       id: `user-${Date.now()}`,
-      email: data.email,
-      name: data.name,
+      email: sanitizeInput(data.email),
+      name: sanitizeInput(data.name),
       role: data.role || UserRole.STUDENT,
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -178,17 +180,17 @@ export const examService = {
     await delay(500);
     const newExam: Exam = {
       id: `exam-${Date.now()}`,
-      title: data.title || "",
-      description: data.description || "",
+      title: sanitizeInput(data.title || ""),
+      description: sanitizeInput(data.description || ""),
       courseId: data.courseId || "",
-      courseName: data.courseName || "",
+      courseName: sanitizeInput(data.courseName || ""),
       instructorId: data.instructorId || "",
-      instructorName: data.instructorName || "",
+      instructorName: sanitizeInput(data.instructorName || ""),
       status: "DRAFT" as any,
       duration: data.duration || 60,
       passingScore: data.passingScore || 60,
       maxAttempts: data.maxAttempts || 1,
-      questions: data.questions || [],
+      questions: sanitizeObject(data.questions || []),
       totalPoints: data.totalPoints || 0,
       shuffleQuestions: data.shuffleQuestions || false,
       showResults: data.showResults || true,
@@ -239,15 +241,15 @@ export const submissionService = {
     const newSubmission: ExamSubmission = {
       id: `sub-${Date.now()}`,
       examId: data.examId || "",
-      examTitle: data.examTitle || "",
+      examTitle: sanitizeInput(data.examTitle || ""),
       studentId: data.studentId || "",
-      studentName: data.studentName || "",
+      studentName: sanitizeInput(data.studentName || ""),
       courseId: data.courseId || "",
-      courseName: data.courseName || "",
+      courseName: sanitizeInput(data.courseName || ""),
       startedAt: data.startedAt || new Date(),
       submittedAt: new Date(),
       status: "SUBMITTED" as any,
-      answers: data.answers || [],
+      answers: sanitizeObject(data.answers || []),
       timeSpent: data.timeSpent || 0,
       flaggedQuestions: data.flaggedQuestions || [],
     };

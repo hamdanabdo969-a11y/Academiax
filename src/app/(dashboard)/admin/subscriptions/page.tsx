@@ -52,7 +52,7 @@ export default function AdminSubscriptionsPage() {
                   <p className="text-sm font-medium">{sub.org}</p>
                   <p className="text-xs text-muted-foreground">{sub.plan} - {sub.amount}</p>
                 </div>
-                <div className="text-right">
+                <div className="text-end">
                   <Badge variant="success">{t("dashboard.admin.subscriptions.active")}</Badge>
                   <p className="text-xs text-muted-foreground mt-1">{t("dashboard.admin.subscriptions.planColumn")}: {sub.nextBilling}</p>
                 </div>

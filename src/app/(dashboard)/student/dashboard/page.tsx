@@ -33,23 +33,23 @@ export default function StudentDashboardPage() {
   return (
     <div>
       <PageHeader
-        title={`${t("dashboard.student.welcome")} ${user?.name?.split(" ")[0] || "Student"}`}
-        description={t("dashboard.student.description")}
+        title={`${t("dashboard.student.dashboard.welcome")} ${user?.name?.split(" ")[0] || "Student"}`}
+        description={t("dashboard.student.dashboard.description")}
       />
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
-        <StatsCard title={t("dashboard.student.enrolledCourses")} value={stats.courses} icon={<BookOpen className="h-4 w-4" />} change={12} changeType="increase" />
-        <StatsCard title={t("dashboard.student.upcomingExams")} value={stats.exams} icon={<FileText className="h-4 w-4" />} />
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatsCard title={t("dashboard.student.dashboard.enrolledCourses")} value={stats.courses} icon={<BookOpen className="h-4 w-4" />} change={12} changeType="increase" />
+        <StatsCard title={t("dashboard.student.dashboard.upcomingExams")} value={stats.exams} icon={<FileText className="h-4 w-4" />} />
         <StatsCard title={t("nav.certificates")} value={stats.certificates} icon={<Award className="h-4 w-4" />} change={50} changeType="increase" />
         <StatsCard title={t("nav.notifications")} value={stats.notifications} icon={<Bell className="h-4 w-4" />} change={3} changeType="increase" />
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="text-lg">{t("dashboard.student.upcomingExamsCard")}</CardTitle>
+            <CardTitle className="text-lg">{t("dashboard.student.dashboard.upcomingExams")}</CardTitle>
             <Link href="/student/exams">
-              <Button variant="ghost" size="sm" className="gap-1">{t("dashboard.student.viewAll")} <ArrowRight className="h-3 w-3" /></Button>
+              <Button variant="ghost" size="sm" className="gap-1">{t("common.viewAll")} <ArrowRight className="h-3 w-3" /></Button>
             </Link>
           </CardHeader>
           <CardContent>
@@ -74,7 +74,7 @@ export default function StudentDashboardPage() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle className="text-lg">{t("dashboard.student.recentActivity")}</CardTitle>
+            <CardTitle className="text-lg">{t("dashboard.student.dashboard.recentActivity")}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">

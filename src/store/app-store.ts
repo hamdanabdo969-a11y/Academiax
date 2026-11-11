@@ -14,7 +14,9 @@ interface AppState {
 export const useAppStore = create<AppState>()(
   persist(
     (set) => ({
-      sidebarOpen: true,
+      // Drives the mobile off-canvas drawer only; it must start closed so a
+      // phone does not load with the navigation covering the page.
+      sidebarOpen: false,
       sidebarCollapsed: false,
       currentOrganizationId: null,
 

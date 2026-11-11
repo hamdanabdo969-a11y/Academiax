@@ -27,14 +27,16 @@ function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) 
   }, [currentPage, totalPages])
 
   return (
-    <div className="flex items-center justify-center gap-1">
+    <div className="flex flex-wrap items-center justify-center gap-1">
       <Button
         variant="outline"
         size="icon"
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
+        aria-label="Previous page"
       >
-        <ChevronLeft className="h-4 w-4" />
+        {/* Mirrored in RTL, where "previous" points the other way. */}
+        <ChevronLeft className="h-4 w-4 rtl:-scale-x-100" />
       </Button>
       {pages.map((page, idx) =>
         page === "..." ? (
@@ -58,8 +60,9 @@ function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) 
         size="icon"
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
+        aria-label="Next page"
       >
-        <ChevronRight className="h-4 w-4" />
+        <ChevronRight className="h-4 w-4 rtl:-scale-x-100" />
       </Button>
     </div>
   )

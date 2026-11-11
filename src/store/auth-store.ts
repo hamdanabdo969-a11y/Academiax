@@ -6,6 +6,13 @@ interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  /**
+   * False until the persisted session has been read back from localStorage.
+   * Guards against redirecting a signed-in user to /login on a hard load,
+   * when the store still holds its pre-rehydration defaults.
+   */
+  hasHydrated: boolean;
+  setHasHydrated: (value: boolean) => void;
   setUser: (user: User | null) => void;
   login: (email: string, password: string) => Promise<boolean>;
   logout: () => void;
@@ -22,6 +29,9 @@ export const useAuthStore = create<AuthState>()(
       user: null,
       isAuthenticated: false,
       isLoading: false,
+      hasHydrated: false,
+
+      setHasHydrated: (value) => set({ hasHydrated: value }),
 
       setUser: (user) => set({ user, isAuthenticated: !!user }),
 
@@ -68,6 +78,12 @@ export const useAuthStore = create<AuthState>()(
     {
       name: "examflow-auth",
       partialize: (state) => ({ user: state.user, isAuthenticated: state.isAuthenticated }),
+      // Fires once persist has finished reading storage. AuthProvider sets the
+      // same flag from a mount effect, so a read failure here (corrupt entry,
+      // storage blocked) still cannot leave the app stuck on a spinner.
+      onRehydrateStorage: () => (state) => {
+        state?.setHasHydrated(true);
+      },
     }
   )
 );

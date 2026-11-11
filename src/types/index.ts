@@ -130,6 +130,8 @@ export interface Question {
   points: number;
   options?: QuestionOption[];
   correctAnswer?: string | string[];
+  /** Alternative spellings accepted for short-answer questions. */
+  acceptableAnswers?: string[];
   matchingPairs?: MatchingPair[];
   orderedItems?: string[];
   blanks?: Blank[];

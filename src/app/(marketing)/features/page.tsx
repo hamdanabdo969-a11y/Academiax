@@ -33,7 +33,7 @@ export default function FeaturesPage() {
               {t("marketing.featuresDetail.subtitle")}
             </p>
           </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {features.map((feature, i) => {
               const Icon = iconMap[feature.title] || FileText
               return (

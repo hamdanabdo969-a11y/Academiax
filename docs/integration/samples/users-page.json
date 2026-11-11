@@ -1,0 +1,27 @@
+{
+  "_endpoint": "GET /users?page=1&pageSize=2&search=wil -> 200",
+  "data": [
+    {
+      "id": "user-9",
+      "email": "student1@example.com",
+      "name": "James Wilson",
+      "role": "STUDENT",
+      "organizationId": "org-2",
+      "isActive": true,
+      "lastLogin": "2026-11-10T08:12:44Z",
+      "createdAt": "2024-02-15T00:00:00Z",
+      "updatedAt": "2026-11-10T08:12:44Z"
+    },
+    {
+      "id": "user-12",
+      "email": "student4@example.com",
+      "name": "Olivia Williams",
+      "role": "STUDENT",
+      "organizationId": "org-2",
+      "isActive": false,
+      "createdAt": "2024-05-20T00:00:00Z",
+      "updatedAt": "2024-06-07T00:00:00Z"
+    }
+  ],
+  "pagination": { "page": 1, "pageSize": 2, "total": 7 }
+}

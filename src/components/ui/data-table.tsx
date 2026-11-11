@@ -63,7 +63,7 @@ function DataTable<T extends Record<string, any>>({
   if (isLoading) {
     return (
       <div className="space-y-3">
-        {searchable && <Skeleton className="h-9 w-72" />}
+        {searchable && <Skeleton className="h-9 w-full max-w-xs" />}
         <Skeleton className="h-10 w-full" />
         {Array.from({ length: 5 }).map((_, i) => (
           <Skeleton key={i} className="h-12 w-full" />
@@ -73,33 +73,36 @@ function DataTable<T extends Record<string, any>>({
   }
 
   return (
-    <div className={cn("space-y-4", className)}>
+    // `min-w-0` lets the table's own scroller do its job instead of the table
+    // widening this container and, with it, the whole page.
+    <div className={cn("min-w-0 space-y-4", className)}>
       {searchable && (
-        <div className="relative w-72">
-          <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+        <div className="relative w-full sm:max-w-xs">
+          <Search className="pointer-events-none absolute start-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder={searchPlaceholder}
             value={searchValue}
             onChange={(e) => onSearchChange?.(e.target.value)}
-            className="pl-8"
+            className="ps-8"
+            aria-label={searchPlaceholder}
           />
         </div>
       )}
 
-      <div className="rounded-md border">
+      <div className="min-w-0 overflow-hidden rounded-md border">
         <Table>
           <TableHeader>
             <TableRow>
               {columns.map((col) => (
                 <TableHead
                   key={col.id}
-                  className={cn(col.sortable && "cursor-pointer select-none")}
+                  className={cn("whitespace-nowrap", col.sortable && "cursor-pointer select-none")}
                   onClick={() => col.sortable && onSort?.(col.sortKey || col.id)}
                 >
                   <div className="flex items-center gap-1">
                     {col.header}
                     {col.sortable && (
-                      <span className="ml-1">
+                      <span className="ms-1">
                         {sortColumn === (col.sortKey || col.id) ? (
                           sortDirection === "asc" ? (
                             <ChevronUp className="h-4 w-4" />

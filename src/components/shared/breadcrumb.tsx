@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { ChevronRight } from "lucide-react"
-import { cn } from "@/lib/utils"
 import type { BreadcrumbItem } from "@/types"
 
 interface BreadcrumbProps {
@@ -9,19 +8,24 @@ interface BreadcrumbProps {
 
 export function Breadcrumb({ items }: BreadcrumbProps) {
   return (
-    <nav className="flex items-center gap-1 text-sm text-muted-foreground mb-4">
-      {items.map((item, index) => (
-        <span key={item.label} className="flex items-center gap-1">
-          {index > 0 && <ChevronRight className="h-3 w-3" />}
-          {item.href ? (
-            <Link href={item.href} className="hover:text-foreground transition-colors">
-              {item.label}
-            </Link>
-          ) : (
-            <span className="text-foreground font-medium">{item.label}</span>
-          )}
-        </span>
-      ))}
+    <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted-foreground">
+      {/* Wraps instead of overflowing when a deep trail meets a narrow screen. */}
+      <ol className="flex flex-wrap items-center gap-x-1 gap-y-1">
+        {items.map((item, index) => (
+          <li key={`${item.label}-${index}`} className="flex items-center gap-1">
+            {index > 0 && <ChevronRight className="h-3 w-3 shrink-0 rtl:-scale-x-100" aria-hidden />}
+            {item.href ? (
+              <Link href={item.href} className="transition-colors hover:text-foreground">
+                {item.label}
+              </Link>
+            ) : (
+              <span className="font-medium text-foreground" aria-current="page">
+                {item.label}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
     </nav>
   )
 }

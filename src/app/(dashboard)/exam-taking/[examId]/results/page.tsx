@@ -36,7 +36,7 @@ export default function ExamResultsPage() {
           <div className="text-center">
             <p className="text-5xl font-bold">{score}%</p>
             <Progress value={score} className="mt-2 h-2" variant={passed ? "success" : "danger"} />
-            <p className="text-sm text-muted-foreground mt-1">{t("examTaking.results.passingScore").replace("{score}", "60")}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t("examTaking.results.passingScore", { score: 60 })}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-4 text-sm">
@@ -56,12 +56,13 @@ export default function ExamResultsPage() {
             </Button>
           )}
 
-          <div className="flex gap-3">
+          {/* Stacked on the narrowest phones, side by side once there is room. */}
+          <div className="flex flex-col gap-3 min-[400px]:flex-row">
             <Button variant="outline" className="flex-1 gap-1" onClick={() => router.push("/student/dashboard")}>
-              <Home className="h-4 w-4" /> {t("examTaking.results.dashboard")}
+              <Home className="h-4 w-4 shrink-0" /> {t("examTaking.results.dashboard")}
             </Button>
-            <Button className="flex-1 gap-1">
-              <Award className="h-4 w-4" /> {t("examTaking.results.viewDetails")}
+            <Button className="flex-1 gap-1" onClick={() => router.push("/student/exams")}>
+              <Award className="h-4 w-4 shrink-0" /> {t("examTaking.results.viewDetails")}
             </Button>
           </div>
         </CardContent>

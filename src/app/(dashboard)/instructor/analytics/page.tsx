@@ -38,7 +38,7 @@ export default function InstructorAnalyticsPage() {
         ]} defaultValue="30d" />
       </PageHeader>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5 mb-8">
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         <StatsCard title={t("dashboard.instructor.analyticsPage.totalStudents")} value={data.totalStudents} icon={<Users className="h-4 w-4" />} change={12} changeType="increase" />
         <StatsCard title={t("dashboard.instructor.analyticsPage.courses")} value={data.totalCourses} icon={<FileText className="h-4 w-4" />} />
         <StatsCard title={t("dashboard.instructor.analyticsPage.avgScore")} value={`${data.averageScore}%`} icon={<BarChart3 className="h-4 w-4" />} change={2.5} changeType="increase" />

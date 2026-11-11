@@ -1,0 +1,27 @@
+{
+  "_endpoint": "POST /attempts/att-7f3a/submit -> 200, GET /attempts/att-7f3a/result -> 200",
+  "_note": "Coding answer awaits an instructor, so the score is provisional and passed is omitted.",
+  "attemptId": "att-7f3a",
+  "examId": "exam-4",
+  "status": "SUBMITTED",
+  "submittedAt": "2026-11-11T09:58:12Z",
+  "pendingManualGrading": true,
+  "totalScore": 10,
+  "maxScore": 20,
+  "percentage": 50,
+  "passingScore": 60,
+  "correctCount": 2,
+  "incorrectCount": 0,
+  "timeSpent": 1692,
+  "certificateId": null,
+  "answers": [
+    { "questionId": "q-101", "type": "SINGLE_CHOICE", "value": "opt-2", "isCorrect": true, "score": 5, "maxScore": 5 },
+    { "questionId": "q-102", "type": "MULTIPLE_CHOICE", "value": ["opt-5", "opt-6", "opt-8"], "isCorrect": true, "score": 5, "maxScore": 5 },
+    {
+      "questionId": "q-103",
+      "type": "CODING",
+      "value": "<script>document.addEventListener(\"DOMContentLoaded\", () => console.log(\"ready\"))</script>",
+      "maxScore": 10
+    }
+  ]
+}

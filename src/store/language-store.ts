@@ -1,7 +1,7 @@
 import { create } from "zustand"
 import { persist } from "zustand/middleware"
 import type { LanguageCode } from "@/i18n/config"
-import { DEFAULT_LANGUAGE } from "@/i18n/config"
+import { DEFAULT_LANGUAGE, LANGUAGE_STORAGE_KEY } from "@/i18n/config"
 
 interface LanguageState {
   language: LanguageCode
@@ -15,7 +15,7 @@ export const useLanguageStore = create<LanguageState>()(
       setLanguage: (language) => set({ language }),
     }),
     {
-      name: "examflow-language",
+      name: LANGUAGE_STORAGE_KEY,
       partialize: (state) => ({ language: state.language }),
     }
   )
