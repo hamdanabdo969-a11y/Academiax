@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/types/db";
 
 /**
  * The one Supabase client for the app.
@@ -27,13 +28,15 @@ export class SupabaseConfigError extends Error {
 
 export const isSupabaseConfigured = Boolean(url && anonKey);
 
-let client: SupabaseClient | null = null;
+export type AppSupabaseClient = SupabaseClient<Database>;
 
-export function getSupabase(): SupabaseClient {
+let client: AppSupabaseClient | null = null;
+
+export function getSupabase(): AppSupabaseClient {
   if (client) return client;
   if (!url || !anonKey) throw new SupabaseConfigError();
 
-  client = createClient(url, anonKey, {
+  client = createClient<Database>(url, anonKey, {
     auth: {
       // The session lives in localStorage and is refreshed in the background.
       persistSession: true,
