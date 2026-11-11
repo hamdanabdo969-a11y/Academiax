@@ -40,7 +40,7 @@ interface DataTableProps<T> {
   onSort?: (column: string) => void
 }
 
-function DataTable<T extends Record<string, any>>({
+function DataTable<T extends object>({
   columns,
   data,
   isLoading,
@@ -133,7 +133,7 @@ function DataTable<T extends Record<string, any>>({
             ) : (
               data.map((item, idx) => (
                 <TableRow
-                  key={item.id || idx}
+                  key={(item as { id?: string | number }).id ?? idx}
                   className={cn(onRowClick && "cursor-pointer")}
                   onClick={() => onRowClick?.(item)}
                 >

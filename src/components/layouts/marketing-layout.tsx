@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { APP_NAME } from "@/constants"
 import { Menu, X } from "lucide-react"
 import { Brand } from "@/components/shared/brand-mark"
@@ -57,12 +57,18 @@ const FOOTER_SECTIONS = [
 export function MarketingLayout({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation()
   const pathname = usePathname()
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  // A route change should dismiss the mobile panel.
-  useEffect(() => {
-    setMenuOpen(false)
-  }, [pathname])
+  // The panel is open only on the route it was opened on, so navigating
+  // dismisses it without an effect having to reset state.
+  const [openOnPath, setOpenOnPath] = useState<string | null>(null)
+  const menuOpen = openOnPath === pathname
+  const setMenuOpen = useCallback(
+    (next: boolean | ((open: boolean) => boolean)) =>
+      setOpenOnPath((current) => {
+        const open = current === pathname
+        return (typeof next === "function" ? next(open) : next) ? pathname : null
+      }),
+    [pathname]
+  )
 
   useEffect(() => {
     if (!menuOpen) return
@@ -79,7 +85,7 @@ export function MarketingLayout({ children }: { children: React.ReactNode }) {
       document.body.style.overflow = previousOverflow
       window.removeEventListener("keydown", onKeyDown)
     }
-  }, [menuOpen])
+  }, [menuOpen, setMenuOpen])
 
   return (
     <div className="flex min-h-screen flex-col">

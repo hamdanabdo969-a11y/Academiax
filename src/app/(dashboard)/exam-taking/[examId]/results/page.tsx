@@ -39,6 +39,8 @@ export default function ExamResultsPage() {
   useEffect(() => {
     const stored = useExamStore.getState().result
     if (stored && stored.examId === examId) return
+    // load sets state only after its awaited request resolves.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load()
   }, [examId, load])
 

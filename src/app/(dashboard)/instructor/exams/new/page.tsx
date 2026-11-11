@@ -32,13 +32,22 @@ const QUESTION_TYPE_VALUES = [
   "CODING",
 ] as const
 
+/** A question while it is being written in the wizard. */
+interface DraftQuestion {
+  id: string
+  type: string
+  title: string
+  points: number
+  options: { id: string; text: string; isCorrect: boolean }[]
+}
+
 const typeLabelKey = (value: string) => `dashboard.instructor.examsNew.questionTypes.${value}`
 
 export default function NewExamPage() {
   const router = useRouter()
   const { t } = useTranslation()
   const [step, setStep] = useState(1)
-  const [questions, setQuestions] = useState<any[]>([])
+  const [questions, setQuestions] = useState<DraftQuestion[]>([])
 
   const addQuestion = (type: string) => {
     setQuestions([...questions, { id: `q-${Date.now()}`, type, title: "", points: 5, options: type === "TRUE_FALSE" ? [
@@ -118,7 +127,7 @@ export default function NewExamPage() {
                 options={QUESTION_TYPE_VALUES.map((value) => ({ value, label: t(typeLabelKey(value)) }))}
                 placeholder={t("dashboard.instructor.examsNew.addQuestion")}
                 aria-label={t("dashboard.instructor.examsNew.addQuestion")}
-                onChange={(e: any) => { if (e.target.value) { addQuestion(e.target.value); e.target.value = "" } }}
+                onChange={(e: React.ChangeEvent<HTMLSelectElement>) => { if (e.target.value) { addQuestion(e.target.value); e.target.value = "" } }}
               />
             </div>
           </div>
@@ -155,7 +164,7 @@ export default function NewExamPage() {
                   <Input placeholder={t("dashboard.instructor.examsNew.questionTitlePlaceholder")} defaultValue={q.title} />
                   {q.type === "TRUE_FALSE" && (
                     <div className="flex gap-4">
-                      {q.options.map((opt: any) => (
+                      {q.options.map((opt) => (
                         <label key={opt.id} className="flex items-center gap-2 cursor-pointer">
                           <input type="radio" name={`correct-${q.id}`} className="h-4 w-4" />
                           <span className="text-sm">{opt.text}</span>
@@ -253,7 +262,7 @@ export default function NewExamPage() {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">{t("dashboard.instructor.examsNew.totalPointsLabel")}</p>
-                  <p className="text-sm font-medium">{questions.reduce((sum: number, q: any) => sum + Number(q.points || 0), 0)}</p>
+                  <p className="text-sm font-medium">{questions.reduce((sum, q) => sum + Number(q.points || 0), 0)}</p>
                 </div>
               </div>
             </CardContent>

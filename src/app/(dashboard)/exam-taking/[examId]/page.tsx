@@ -87,6 +87,8 @@ export default function ExamTakingPage() {
 
   useEffect(() => {
     if (useExamStore.getState().session?.examId === examId) return
+    // load sets state only after its first awaited request resolves.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load()
   }, [examId, load])
 
