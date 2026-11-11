@@ -180,6 +180,22 @@ export interface PaymentService {
   getPayments(params?: PageParams): Promise<Paginated<Payment>>;
 }
 
+export interface DraftQuestion {
+  text: string;
+  options: string[];
+  /** Index into `options`. A draft for staff to review; never shown to students. */
+  correctIndex: number;
+}
+
+/**
+ * Placeholder for AI features. The browser never talks to an LLM provider and
+ * never holds a provider key: it calls a Supabase Edge Function, which holds
+ * the key as a server-side secret and checks that the caller is staff.
+ */
+export interface AiService {
+  generateQuestions(input: { topic: string; count: number }): Promise<DraftQuestion[]>;
+}
+
 /** Everything an adapter must provide. */
 export interface Services {
   authService: AuthService;
@@ -197,4 +213,5 @@ export interface Services {
   supportService: SupportService;
   auditService: AuditService;
   paymentService: PaymentService;
+  aiService: AiService;
 }

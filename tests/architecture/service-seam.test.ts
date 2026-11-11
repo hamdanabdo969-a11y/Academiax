@@ -37,6 +37,27 @@ describe("Architecture: service seam", () => {
     expect(offenders).toEqual([])
   })
 
+  it("holds no LLM provider keys, service_role keys or direct provider calls", () => {
+    const forbidden =
+      /GROQ_API_KEY|GEMINI_API_KEY|OPENROUTER_API_KEY|OPENAI_API_KEY|ANTHROPIC_API_KEY|SERVICE_ROLE|service_role_key|api\.groq\.com|openrouter\.ai|generativelanguage\.googleapis|api\.openai\.com|api\.anthropic\.com/
+    // Comments may name the rule ("never add a service_role key"); code may not.
+    const code = (file: string) =>
+      readFileSync(file, "utf8")
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/^\s*\/\/.*$/gm, "")
+    const offenders = files.filter((f) => forbidden.test(code(f))).map(rel)
+    expect(offenders).toEqual([])
+  })
+
+  it("reads only public, non-secret environment variables", () => {
+    const allowed = new Set(["NEXT_PUBLIC_DATA_SOURCE", "NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "NODE_ENV"])
+    const used = new Set<string>()
+    for (const file of files) {
+      for (const match of readFileSync(file, "utf8").matchAll(/process\.env\.([A-Z0-9_]+)/g)) used.add(match[1])
+    }
+    expect([...used].filter((name) => !allowed.has(name))).toEqual([])
+  })
+
   it("creates the Supabase client only in src/lib/supabase.ts", () => {
     const offenders = files
       .filter((f) => rel(f) !== "lib/supabase.ts")

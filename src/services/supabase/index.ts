@@ -1,5 +1,6 @@
 import type { AnalyticsData } from "@/types";
 import type { Services } from "../types";
+import { supabaseAiService } from "./ai";
 import { supabaseAuthService } from "./auth";
 import { supabaseExamService } from "./exams";
 import { supabaseExamSessionService, supabaseResultService } from "./sessions";
@@ -100,4 +101,6 @@ export const supabaseServices: Services = {
   paymentService: {
     getPayments: async (params) => emptyPage("payments", params),
   },
+
+  aiService: supabaseAiService,
 };

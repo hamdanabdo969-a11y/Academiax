@@ -15,6 +15,7 @@ import { sanitizeInput, sanitizeObject } from "@/lib/security";
 import { AuthError } from "./errors";
 import { mockExamSessionService, mockResultService } from "./mock-sessions";
 import type {
+  AiService,
   AuthChange,
   AnalyticsService,
   AuditService,
@@ -415,6 +416,20 @@ export const paymentService: PaymentService = {
   },
 };
 
+// ===================== AI (placeholder) =====================
+// Canned drafts so the UI can be built before the Edge Function exists.
+export const aiService: AiService = {
+  generateQuestions: async ({ topic, count }) => {
+    await delay(600);
+    const subject = sanitizeInput(topic) || "the topic";
+    return Array.from({ length: Math.max(0, Math.min(count, 10)) }, (_, i) => ({
+      text: `Sample question ${i + 1} about ${subject}`,
+      options: ["Option A", "Option B", "Option C", "Option D"],
+      correctIndex: i % 4,
+    }));
+  },
+};
+
 export const mockServices: Services = {
   authService,
   userService,
@@ -431,4 +446,5 @@ export const mockServices: Services = {
   supportService,
   auditService,
   paymentService,
+  aiService,
 };

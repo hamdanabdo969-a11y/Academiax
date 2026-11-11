@@ -25,6 +25,7 @@ export const {
   supportService,
   auditService,
   paymentService,
+  aiService,
 } = services;
 
 export type * from "./types";
