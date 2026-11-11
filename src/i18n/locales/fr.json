@@ -786,7 +786,27 @@
     "forgotPasswordTitle": "Mot de passe oublié ?",
     "forgotPasswordSubtitle": "Entrez votre e-mail et nous vous enverrons un lien de réinitialisation.",
     "resetPasswordTitle": "Réinitialiser votre mot de passe",
-    "resetPasswordSubtitle": "Entrez votre nouveau mot de passe ci-dessous."
+    "resetPasswordSubtitle": "Entrez votre nouveau mot de passe ci-dessous.",
+    "sessionExpired": "Votre session a pris fin. Veuillez vous reconnecter.",
+    "passwordMismatch": "Les deux mots de passe ne correspondent pas.",
+    "confirmEmailSent": "Vous y êtes presque. Nous avons envoyé un lien de confirmation à votre adresse e-mail ; ouvrez-le pour activer votre compte, puis connectez-vous.",
+    "backToLogin": "Retour à la connexion",
+    "resetEmailSent": "Si cette adresse correspond à un compte, un lien de réinitialisation vient d'être envoyé.",
+    "sendResetLink": "Envoyer le lien de réinitialisation",
+    "newPassword": "Nouveau mot de passe",
+    "updatePassword": "Mettre à jour le mot de passe",
+    "passwordUpdated": "Votre mot de passe a été mis à jour.",
+    "errors": {
+      "INVALID_CREDENTIALS": "E-mail ou mot de passe incorrect.",
+      "EMAIL_NOT_CONFIRMED": "Veuillez confirmer votre adresse e-mail avant de vous connecter.",
+      "PROFILE_MISSING": "Votre compte n'a pas encore de profil. Veuillez contacter le support.",
+      "EMAIL_TAKEN": "Un compte existe déjà avec cette adresse e-mail.",
+      "WEAK_PASSWORD": "Choisissez un mot de passe d'au moins 8 caractères.",
+      "RATE_LIMITED": "Trop de tentatives. Patientez un instant puis réessayez.",
+      "NETWORK": "Serveur injoignable. Vérifiez votre connexion et réessayez.",
+      "UNKNOWN": "Une erreur est survenue. Veuillez réessayer.",
+      "RESET_LINK_INVALID": "Ce lien de réinitialisation est invalide ou a expiré. Demandez-en un nouveau."
+    }
   },
   "dashboard": {
     "student": {

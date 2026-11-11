@@ -168,6 +168,8 @@ export const NAVIGATION: Record<string, NavItem[]> = {
     { key: "dashboard", label: "Dashboard", href: "/admin/dashboard", icon: "LayoutDashboard" },
     { key: "organizations", label: "Organizations", href: "/admin/organizations", icon: "Building2" },
     { key: "users", label: "Users", href: "/admin/users", icon: "Users" },
+    // Exam authoring lives in the instructor section, which admins may enter.
+    { key: "exams", label: "Exams", href: "/instructor/exams", icon: "FileText" },
     { key: "subscriptions", label: "Subscriptions", href: "/admin/subscriptions", icon: "CreditCard" },
     { key: "payments", label: "Payments", href: "/admin/payments", icon: "DollarSign" },
     { key: "auditLogs", label: "Audit Logs", href: "/admin/audit-logs", icon: "ScrollText" },

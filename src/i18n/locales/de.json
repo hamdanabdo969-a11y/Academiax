@@ -786,7 +786,27 @@
     "forgotPasswordTitle": "Passwort vergessen?",
     "forgotPasswordSubtitle": "Geben Sie Ihre E-Mail ein und wir senden Ihnen einen Link zum Zurücksetzen.",
     "resetPasswordTitle": "Passwort zurücksetzen",
-    "resetPasswordSubtitle": "Geben Sie unten Ihr neues Passwort ein."
+    "resetPasswordSubtitle": "Geben Sie unten Ihr neues Passwort ein.",
+    "sessionExpired": "Ihre Sitzung ist beendet. Bitte melden Sie sich erneut an.",
+    "passwordMismatch": "Die beiden Passwörter stimmen nicht überein.",
+    "confirmEmailSent": "Fast geschafft. Wir haben Ihnen einen Bestätigungslink per E-Mail geschickt; öffnen Sie ihn, um Ihr Konto zu aktivieren, und melden Sie sich dann an.",
+    "backToLogin": "Zurück zur Anmeldung",
+    "resetEmailSent": "Falls zu dieser Adresse ein Konto gehört, ist ein Link zum Zurücksetzen unterwegs.",
+    "sendResetLink": "Link zum Zurücksetzen senden",
+    "newPassword": "Neues Passwort",
+    "updatePassword": "Passwort aktualisieren",
+    "passwordUpdated": "Ihr Passwort wurde aktualisiert.",
+    "errors": {
+      "INVALID_CREDENTIALS": "E-Mail oder Passwort ist falsch.",
+      "EMAIL_NOT_CONFIRMED": "Bitte bestätigen Sie Ihre E-Mail-Adresse, bevor Sie sich anmelden.",
+      "PROFILE_MISSING": "Zu Ihrem Konto gibt es noch kein Profil. Bitte wenden Sie sich an den Support.",
+      "EMAIL_TAKEN": "Mit dieser E-Mail-Adresse existiert bereits ein Konto.",
+      "WEAK_PASSWORD": "Wählen Sie ein Passwort mit mindestens 8 Zeichen.",
+      "RATE_LIMITED": "Zu viele Versuche. Bitte warten Sie einen Moment und versuchen Sie es erneut.",
+      "NETWORK": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "UNKNOWN": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "RESET_LINK_INVALID": "Dieser Link ist ungültig oder abgelaufen. Fordern Sie einen neuen an."
+    }
   },
   "dashboard": {
     "student": {

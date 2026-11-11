@@ -12,7 +12,9 @@ import { mockAuditLogs } from "@/mocks/data/audit-logs";
 import { mockPayments } from "@/mocks/data/payments";
 import { ExamStatus, SubmissionStatus, User, UserRole, Organization, Course, Exam, Question, ExamSubmission, Notification, Certificate, AnalyticsData, SupportTicket, AuditLog, Payment, PaginationState } from "@/types";
 import { sanitizeInput, sanitizeObject } from "@/lib/security";
+import { AuthError } from "./errors";
 import type {
+  AuthChange,
   AnalyticsService,
   AuditService,
   AuthService,
@@ -53,40 +55,71 @@ function filterBySearch<T extends object>(data: T[], search: string, fields: (ke
 }
 
 // ===================== AUTH =====================
+// Demo behaviour, mock mode only: any password is accepted for a known email.
+// The signed-in user's id is kept in localStorage so a reload restores the
+// session the way Supabase Auth does. Accounts created by signUp live in
+// memory and disappear on reload.
+const MOCK_SESSION_KEY = "examflow-mock-session";
+const registeredUsers: User[] = [];
+const authListeners = new Set<(change: AuthChange) => void>();
+
+const storage = () => (typeof window === "undefined" ? null : window.localStorage);
+const findMockUser = (predicate: (user: User) => boolean) =>
+  mockUsers.find(predicate) || registeredUsers.find(predicate) || null;
+const emit = (change: AuthChange) => authListeners.forEach((listener) => listener(change));
+
 export const authService: AuthService = {
-  login: async (email: string, password: string): Promise<User | null> => {
+  signIn: async (email) => {
     await delay(500);
-    const cleanEmail = sanitizeInput(email);
-    return mockUsers.find((u) => u.email === cleanEmail) || null;
+    const cleanEmail = sanitizeInput(email).toLowerCase();
+    const user = findMockUser((u) => u.email.toLowerCase() === cleanEmail);
+    if (!user) throw new AuthError("INVALID_CREDENTIALS");
+    storage()?.setItem(MOCK_SESSION_KEY, user.id);
+    return user;
   },
 
-  register: async (data: { name: string; email: string; password: string; role?: UserRole }): Promise<User> => {
+  signUp: async (data) => {
     await delay(500);
-    const newUser: User = {
+    const email = sanitizeInput(data.email).toLowerCase();
+    if (findMockUser((u) => u.email.toLowerCase() === email)) throw new AuthError("EMAIL_TAKEN");
+    if (data.password.length < 8) throw new AuthError("WEAK_PASSWORD");
+
+    const user: User = {
       id: `user-${Date.now()}`,
-      email: sanitizeInput(data.email),
+      email,
       name: sanitizeInput(data.name),
-      role: data.role || UserRole.STUDENT,
+      role: UserRole.STUDENT,
       createdAt: new Date(),
       updatedAt: new Date(),
       isActive: true,
     };
-    return newUser;
+    registeredUsers.push(user);
+    storage()?.setItem(MOCK_SESSION_KEY, user.id);
+    return { user, needsEmailConfirmation: false };
   },
 
-  getCurrentUser: async (): Promise<User | null> => {
-    await delay(200);
-    return mockUsers[0];
+  signOut: async () => {
+    storage()?.removeItem(MOCK_SESSION_KEY);
+    emit({ type: "SIGNED_OUT" });
   },
 
-  forgotPassword: async (email: string): Promise<boolean> => {
+  getCurrentUser: async () => {
+    const id = storage()?.getItem(MOCK_SESSION_KEY);
+    return id ? findMockUser((u) => u.id === id) : null;
+  },
+
+  onAuthChange: (listener) => {
+    authListeners.add(listener);
+    return () => authListeners.delete(listener);
+  },
+
+  requestPasswordReset: async () => {
     await delay(500);
-    return true;
   },
 
-  resetPassword: async (token: string, password: string): Promise<boolean> => {
-    await delay(500);
-    return true;
+  updatePassword: async (password) => {
+    await delay(300);
+    if (password.length < 8) throw new AuthError("WEAK_PASSWORD");
   },
 };
 

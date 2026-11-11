@@ -786,7 +786,27 @@
     "forgotPasswordTitle": "Forgot your password?",
     "forgotPasswordSubtitle": "Enter your email and we'll send you a reset link.",
     "resetPasswordTitle": "Reset your password",
-    "resetPasswordSubtitle": "Enter your new password below."
+    "resetPasswordSubtitle": "Enter your new password below.",
+    "sessionExpired": "Your session has ended. Please sign in again.",
+    "passwordMismatch": "The two passwords do not match.",
+    "confirmEmailSent": "Almost there. We sent a confirmation link to your email; open it to activate your account, then sign in.",
+    "backToLogin": "Back to sign in",
+    "resetEmailSent": "If that address has an account, a password reset link is on its way.",
+    "sendResetLink": "Send reset link",
+    "newPassword": "New password",
+    "updatePassword": "Update password",
+    "passwordUpdated": "Your password has been updated.",
+    "errors": {
+      "INVALID_CREDENTIALS": "Incorrect email or password.",
+      "EMAIL_NOT_CONFIRMED": "Please confirm your email address before signing in.",
+      "PROFILE_MISSING": "Your account has no profile yet. Please contact support.",
+      "EMAIL_TAKEN": "An account with this email already exists.",
+      "WEAK_PASSWORD": "Choose a password of at least 8 characters.",
+      "RATE_LIMITED": "Too many attempts. Please wait a moment and try again.",
+      "NETWORK": "Cannot reach the server. Check your connection and try again.",
+      "UNKNOWN": "Something went wrong. Please try again.",
+      "RESET_LINK_INVALID": "This reset link is invalid or has expired. Request a new one."
+    }
   },
   "dashboard": {
     "student": {

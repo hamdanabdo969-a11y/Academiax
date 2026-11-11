@@ -12,7 +12,6 @@ import type {
   Question,
   SupportTicket,
   User,
-  UserRole,
 } from "@/types";
 
 /**
@@ -31,12 +30,34 @@ export interface PageParams {
   pageSize?: number;
 }
 
+export type AuthChange =
+  /** The session ended: the user signed out, or the token expired and could not be refreshed. */
+  | { type: "SIGNED_OUT" }
+  /** A session started or its user changed (sign-in in another tab, profile update). */
+  | { type: "SIGNED_IN"; user: User }
+  /** The user arrived from a password-recovery email and may now set a new password. */
+  | { type: "PASSWORD_RECOVERY" };
+
+export interface SignUpResult {
+  /** Null when the account exists but must confirm its email before signing in. */
+  user: User | null;
+  needsEmailConfirmation: boolean;
+}
+
+/** All methods reject with `AuthError` (see ./errors) on failure. */
 export interface AuthService {
-  login(email: string, password: string): Promise<User | null>;
-  register(data: { name: string; email: string; password: string; role?: UserRole }): Promise<User>;
+  signIn(email: string, password: string): Promise<User>;
+  /** New accounts are always students; a role is never accepted from the client. */
+  signUp(data: { name: string; email: string; password: string }): Promise<SignUpResult>;
+  signOut(): Promise<void>;
+  /** Restores the session on load. Resolves to null when nobody is signed in. */
   getCurrentUser(): Promise<User | null>;
-  forgotPassword(email: string): Promise<boolean>;
-  resetPassword(token: string, password: string): Promise<boolean>;
+  /** Subscribes to session changes. Returns the unsubscribe function. */
+  onAuthChange(listener: (change: AuthChange) => void): () => void;
+  /** Always resolves, whether or not the address has an account. */
+  requestPasswordReset(email: string): Promise<void>;
+  /** Sets a new password for the signed-in (or recovering) user. */
+  updatePassword(password: string): Promise<void>;
 }
 
 export interface UserService {

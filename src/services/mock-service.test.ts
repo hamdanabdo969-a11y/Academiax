@@ -18,36 +18,56 @@ import { UserRole, QuestionType } from "@/types"
 
 describe("Unit: services/mock-service.ts", () => {
   describe("authService", () => {
-    it("authenticates valid user email", async () => {
-      const user = await authService.login("admin@examflow.com", "any")
-      expect(user).not.toBeNull()
-      expect(user?.name).toBe("Alex Thompson")
-      expect(user?.role).toBe(UserRole.SUPER_ADMIN)
+    it("signs in a known email and restores the session afterwards", async () => {
+      const user = await authService.signIn("admin@examflow.com", "any")
+      expect(user.name).toBe("Alex Thompson")
+      expect(user.role).toBe(UserRole.SUPER_ADMIN)
+      expect((await authService.getCurrentUser())?.id).toBe(user.id)
     })
 
-    it("returns null for nonexistent user", async () => {
-      const user = await authService.login("unknown@domain.com", "any")
-      expect(user).toBeNull()
+    it("rejects an unknown email with INVALID_CREDENTIALS", async () => {
+      await expect(authService.signIn("unknown@domain.com", "any")).rejects.toMatchObject({ code: "INVALID_CREDENTIALS" })
     })
 
-    it("registers new user with sanitized data", async () => {
-      const newUser = await authService.register({
+    it("signs out, clears the session and notifies listeners", async () => {
+      await authService.signIn("student1@example.com", "any")
+      const changes: string[] = []
+      const unsubscribe = authService.onAuthChange((change) => changes.push(change.type))
+
+      await authService.signOut()
+      expect(await authService.getCurrentUser()).toBeNull()
+      expect(changes).toEqual(["SIGNED_OUT"])
+
+      unsubscribe()
+      await authService.signOut()
+      expect(changes).toHaveLength(1)
+    })
+
+    it("registers a new account as a student, whatever the caller sends", async () => {
+      const { user, needsEmailConfirmation } = await authService.signUp({
         name: "New Student",
         email: "student.new@example.com",
         password: "secretpassword",
-        role: UserRole.STUDENT,
-      })
+        role: UserRole.SUPER_ADMIN,
+      } as never)
 
-      expect(newUser.id).toBeDefined()
-      expect(newUser.name).toBe("New Student")
-      expect(newUser.email).toBe("student.new@example.com")
-      expect(newUser.role).toBe(UserRole.STUDENT)
-      expect(newUser.isActive).toBe(true)
+      expect(needsEmailConfirmation).toBe(false)
+      expect(user?.name).toBe("New Student")
+      expect(user?.email).toBe("student.new@example.com")
+      expect(user?.role).toBe(UserRole.STUDENT)
     })
 
-    it("handles forgot and reset password flows", async () => {
-      expect(await authService.forgotPassword("admin@examflow.com")).toBe(true)
-      expect(await authService.resetPassword("token123", "newpass")).toBe(true)
+    it("rejects a duplicate email and a short password", async () => {
+      await expect(
+        authService.signUp({ name: "Dup", email: "admin@examflow.com", password: "longenough" })
+      ).rejects.toMatchObject({ code: "EMAIL_TAKEN" })
+      await expect(
+        authService.signUp({ name: "Short", email: "short@example.com", password: "123" })
+      ).rejects.toMatchObject({ code: "WEAK_PASSWORD" })
+    })
+
+    it("accepts a password reset request for any address", async () => {
+      await expect(authService.requestPasswordReset("nobody@example.com")).resolves.toBeUndefined()
     })
   })
 

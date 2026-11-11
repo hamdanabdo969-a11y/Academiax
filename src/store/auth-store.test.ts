@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest"
+import { describe, it, expect, beforeEach, vi } from "vitest"
 import { useAuthStore } from "./auth-store"
 import { UserRole } from "@/types"
 
@@ -9,6 +9,8 @@ describe("Unit: store/auth-store.ts", () => {
       isAuthenticated: false,
       isLoading: false,
       hasHydrated: true,
+      error: null,
+      sessionExpired: false,
     })
   })
 
@@ -51,6 +53,53 @@ describe("Unit: store/auth-store.ts", () => {
     expect(success).toBe(false)
     expect(useAuthStore.getState().isAuthenticated).toBe(false)
     expect(useAuthStore.getState().user).toBeNull()
+  })
+
+  it("records why a sign-in failed", async () => {
+    await useAuthStore.getState().login("nonexistent@user.com", "wrong")
+    expect(useAuthStore.getState().error).toBe("INVALID_CREDENTIALS")
+
+    await useAuthStore.getState().login("student1@example.com", "any-password")
+    expect(useAuthStore.getState().error).toBeNull()
+  })
+
+  it("restores the session on init and flags a session that ends on its own", async () => {
+    vi.resetModules()
+    const { authService } = await import("@/services")
+    const { useAuthStore: store } = await import("./auth-store")
+
+    await authService.signIn("student1@example.com", "any-password")
+    await store.getState().init()
+    expect(store.getState().hasHydrated).toBe(true)
+    expect(store.getState().user?.email).toBe("student1@example.com")
+
+    // The auth service ends the session without logout() being called, as
+    // happens when a refresh token expires or is revoked.
+    await authService.signOut()
+    expect(store.getState().isAuthenticated).toBe(false)
+    expect(store.getState().sessionExpired).toBe(true)
+  })
+
+  it("does not flag a deliberate logout as an expired session", async () => {
+    vi.resetModules()
+    const { useAuthStore: store } = await import("./auth-store")
+
+    await store.getState().init()
+    await store.getState().login("student1@example.com", "any-password")
+    await store.getState().logout()
+
+    expect(store.getState().isAuthenticated).toBe(false)
+    expect(store.getState().sessionExpired).toBe(false)
+  })
+
+  it("registers a student and signs them in", async () => {
+    const outcome = await useAuthStore.getState().register({
+      name: "Store Test",
+      email: `store.${Date.now()}@example.com`,
+      password: "longenough",
+    })
+    expect(outcome).toBe("signed-in")
+    expect(useAuthStore.getState().user?.role).toBe(UserRole.STUDENT)
   })
 
   it("logs out correctly", () => {

@@ -1,5 +1,7 @@
 import type { AnalyticsData } from "@/types";
 import type { Services } from "../types";
+import { supabaseAuthService } from "./auth";
+import { supabaseUserService } from "./users";
 import { emptyPage, UnsupportedOperationError, warnUnsupported } from "./unsupported";
 
 const emptyAnalytics: AnalyticsData = {
@@ -24,28 +26,8 @@ const emptyAnalytics: AnalyticsData = {
  * still routed through `unsupported` has no table to read from.
  */
 export const supabaseServices: Services = {
-  authService: {
-    login: async () => {
-      throw new UnsupportedOperationError("Sign-in");
-    },
-    register: async () => {
-      throw new UnsupportedOperationError("Registration");
-    },
-    getCurrentUser: async () => null,
-    forgotPassword: async () => {
-      throw new UnsupportedOperationError("Password reset");
-    },
-    resetPassword: async () => {
-      throw new UnsupportedOperationError("Password reset");
-    },
-  },
-
-  userService: {
-    getUsers: async (params) => emptyPage("users", params),
-    getUserById: async () => undefined,
-    getInstructors: async () => [],
-    getStudents: async () => [],
-  },
+  authService: supabaseAuthService,
+  userService: supabaseUserService,
 
   organizationService: {
     getOrganizations: async (params) => emptyPage("organizations", params),
