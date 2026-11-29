@@ -109,7 +109,9 @@
     "organization": "Organization",
     "lastActive": "Last Active",
     "active": "Active",
-    "role": "Role"
+    "role": "Role",
+    "close": "Close",
+    "backToHome": "Back to home"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -128,7 +130,10 @@
     "subscriptions": "Subscriptions",
     "payments": "Payments",
     "auditLogs": "Audit Logs",
-    "supportTickets": "Support Tickets"
+    "supportTickets": "Support Tickets",
+    "home": "Home",
+    "profile": "Profile",
+    "settings": "Settings"
   },
   "marketing": {
     "hero": {
@@ -143,31 +148,31 @@
     },
     "features": {
       "title": "Everything you need for online exams",
-      "subtitle": "Powerful features designed for educators and students alike.",
+      "subtitle": "From the first question to the final certificate, ExamFlow covers every step of the assessment process.",
       "items": [
         {
-          "title": "Course Management",
-          "description": "Create and manage courses with ease. Organize your curriculum and track student progress."
+          "title": "Flexible Exam Builder",
+          "description": "Create exams with 10+ question types, from multiple choice to code snippets. Reuse questions from your bank and enrich them with images and formatted text."
         },
         {
-          "title": "Exam Builder",
-          "description": "Build exams with multiple question types. Include images, code snippets, and rich text."
+          "title": "Exam Integrity",
+          "description": "Answer keys never leave the server, scoring happens server-side, and timed sessions run on the server clock and submit automatically."
         },
         {
-          "title": "Anti-Cheating",
-          "description": "Advanced proctoring features including browser lock, question shuffling, and time limits."
+          "title": "Instant Auto-Grading",
+          "description": "Objective questions are graded the moment a student submits. Review essays by hand and release results with one click."
         },
         {
-          "title": "Analytics",
-          "description": "Detailed analytics on student performance, exam statistics, and course effectiveness."
+          "title": "Actionable Analytics",
+          "description": "See pass rates, per-question difficulty, and student progress in clear charts. Export reports to share with your team."
         },
         {
-          "title": "Role Management",
-          "description": "Multi-role support for administrators, instructors, and students with granular permissions."
+          "title": "Courses, Roles & Teams",
+          "description": "Organize exams into courses and give admins, instructors, assistants, and students exactly the access they need."
         },
         {
-          "title": "Certificates",
-          "description": "Automatically generate and issue certificates for completed courses and exams."
+          "title": "Certificates & Leaderboards",
+          "description": "Issue branded certificates automatically and motivate students with leaderboards that celebrate their progress."
         }
       ]
     },
@@ -188,8 +193,8 @@
           "description": "Automatically grade multiple choice, true/false, and fill-in-the-blank questions."
         },
         {
-          "title": "Anti-Cheating",
-          "description": "Browser locking, question shuffling, copy/paste prevention, and time limits."
+          "title": "Exam Integrity",
+          "description": "Server-side timing and scoring, with answer keys never sent to the browser."
         },
         {
           "title": "Analytics",
@@ -392,8 +397,8 @@
           "a": "Yes, we support importing questions from CSV, Excel, and other formats. Contact our support team for assistance."
         },
         {
-          "q": "How does anti-cheating work?",
-          "a": "We offer browser locking, question shuffling, copy/paste prevention, time limits, and IP tracking to ensure exam integrity."
+          "q": "How do you protect exam integrity?",
+          "a": "Answer keys stay on the server, exams are scored server-side, and every session has a server-enforced time limit that submits automatically. Browser lockdown and live proctoring are not currently offered."
         },
         {
           "q": "Can I customize certificates?",
@@ -464,6 +469,310 @@
           "content": "We reserve the right to terminate or suspend your account at any time, without prior notice, for conduct that we believe violates these Terms of Service or is harmful to other users, us, or third parties."
         }
       ]
+    },
+    "about": {
+      "title": "Assessment that teachers actually enjoy running",
+      "subtitle": "ExamFlow started in a university computer lab and now supports assessment for hundreds of institutions across the world.",
+      "missionTitle": "Our mission",
+      "missionBody": "Give every educator assessment tools that are fast to set up, fair to sit, and honest about what students have learned — without asking anyone to become a systems administrator first.",
+      "storyTitle": "How we started",
+      "storyBody": "Two lecturers spent an entire term grading paper exams by hand and decided there had to be a better way. The first version of ExamFlow ran one class of 40 students. It now runs exams for tens of thousands.",
+      "milestones": {
+        "founded": "Founded",
+        "institutions": "Institutions",
+        "learners": "Learners served",
+        "countries": "Countries"
+      },
+      "valuesTitle": "What we build around",
+      "valuesSubtitle": "Four principles that decide what ships and what doesn't.",
+      "values": [
+        {
+          "title": "Clarity first",
+          "description": "An exam platform should never be the hard part of an exam. Every screen is designed to be understood at a glance."
+        },
+        {
+          "title": "Fair by default",
+          "description": "Accessibility, extra time, and multiple languages are built in from the start, not bolted on for a subset of students."
+        },
+        {
+          "title": "Trustworthy results",
+          "description": "Grading is transparent and auditable. Instructors can always see exactly how a score was reached."
+        },
+        {
+          "title": "Educators in the loop",
+          "description": "Automation handles the repetitive work; the teacher keeps every judgement call that matters."
+        },
+        {
+          "title": "Works everywhere",
+          "description": "Students sit exams on whatever device they own — a shared laptop, a tablet, or a phone on mobile data."
+        },
+        {
+          "title": "Privacy as a baseline",
+          "description": "Student data belongs to the institution. We store the minimum required and never sell any of it."
+        }
+      ],
+      "teamTitle": "The people behind it",
+      "teamSubtitle": "A small, senior team split between engineering and education.",
+      "team": [
+        {
+          "name": "Amira Hassan",
+          "role": "Co-founder & CEO",
+          "bio": "Former lecturer in computer science who spent a decade designing assessments."
+        },
+        {
+          "name": "Daniel Okoro",
+          "role": "Co-founder & CTO",
+          "bio": "Builds the grading engine and keeps exam day boringly reliable."
+        },
+        {
+          "name": "Lena Brandt",
+          "role": "Head of Product",
+          "bio": "Turns messy classroom workflows into screens people can use under pressure."
+        },
+        {
+          "name": "Marc Dubois",
+          "role": "Head of Customer Success",
+          "bio": "Works with institutions from first pilot through full rollout."
+        }
+      ],
+      "ctaTitle": "Want to build this with us?",
+      "ctaDescription": "We're hiring across engineering, design, and education. We'd also just like to hear what's broken about your current process."
+    },
+    "careers": {
+      "title": "Build the tools exams deserve",
+      "subtitle": "We're a remote-first team working on software that thousands of students depend on during the most stressful hour of their term.",
+      "perksTitle": "Working here",
+      "perks": [
+        {
+          "title": "Remote-first",
+          "description": "Work from anywhere in a timezone within four hours of CET. No relocation required."
+        },
+        {
+          "title": "Real health cover",
+          "description": "Comprehensive medical, dental, and mental health support for you and your dependants."
+        },
+        {
+          "title": "Learning budget",
+          "description": "An annual budget for courses, conferences, and books — plus the time to actually use it."
+        },
+        {
+          "title": "Transparent pay",
+          "description": "Published salary bands, reviewed yearly against the market. No negotiation lottery."
+        },
+        {
+          "title": "Equipment you choose",
+          "description": "Pick your own machine and home-office setup when you join, refreshed every three years."
+        },
+        {
+          "title": "Time that's actually off",
+          "description": "Thirty days of paid leave, a company-wide shutdown in December, and no on-call theatre."
+        }
+      ],
+      "openRolesTitle": "Open roles",
+      "roles": [
+        {
+          "title": "Senior Frontend Engineer",
+          "team": "Engineering",
+          "location": "Remote (CET ±4)",
+          "type": "Full-time",
+          "description": "Own the exam-taking experience end to end, from question rendering to offline resilience."
+        },
+        {
+          "title": "Backend Engineer, Grading",
+          "team": "Engineering",
+          "location": "Remote (CET ±4)",
+          "type": "Full-time",
+          "description": "Extend the grading engine to handle new question types and large concurrent exam sittings."
+        },
+        {
+          "title": "Product Designer",
+          "team": "Design",
+          "location": "Remote (CET ±4)",
+          "type": "Full-time",
+          "description": "Design instructor workflows that stay calm under exam-day pressure."
+        },
+        {
+          "title": "Accessibility Specialist",
+          "team": "Design",
+          "location": "Remote (CET ±4)",
+          "type": "Contract",
+          "description": "Audit and raise the accessibility bar across the exam-taking and instructor surfaces."
+        },
+        {
+          "title": "Customer Success Manager",
+          "team": "Customer Success",
+          "location": "Remote (EMEA)",
+          "type": "Full-time",
+          "description": "Guide new institutions from pilot to full rollout across their departments."
+        },
+        {
+          "title": "Technical Writer",
+          "team": "Customer Success",
+          "location": "Remote (CET ±4)",
+          "type": "Part-time",
+          "description": "Write the documentation instructors reach for ten minutes before an exam opens."
+        }
+      ],
+      "apply": "Apply",
+      "noRolesTitle": "No open roles in this team",
+      "noRolesDescription": "Nothing is open here right now, but we read every speculative application. Tell us what you'd want to work on.",
+      "ctaTitle": "Don't see your role?",
+      "ctaDescription": "If you think you'd make ExamFlow better, write to us. Describe the problem you'd want to own.",
+      "ctaButton": "Get in touch"
+    },
+    "docs": {
+      "title": "Documentation",
+      "subtitle": "Everything you need to set up ExamFlow, run your first exam, and connect it to the rest of your stack.",
+      "searchPlaceholder": "Search the documentation",
+      "sections": [
+        {
+          "title": "Getting started",
+          "description": "Set up your organisation and run an exam in under an hour.",
+          "articles": [
+            "Create your organisation",
+            "Invite instructors and students",
+            "Build your first exam",
+            "Publish and schedule an exam"
+          ]
+        },
+        {
+          "title": "Exams & questions",
+          "description": "Every question type and how each one is scored.",
+          "articles": [
+            "The ten question types",
+            "Using the question bank",
+            "Shuffling questions and options",
+            "Partial credit and negative marking"
+          ]
+        },
+        {
+          "title": "Courses & enrolment",
+          "description": "Organise learners into courses, cohorts, and sections.",
+          "articles": [
+            "Creating a course",
+            "Bulk-importing students from CSV",
+            "Managing cohorts and sections",
+            "Transferring students between courses"
+          ]
+        },
+        {
+          "title": "Results & analytics",
+          "description": "Read the numbers and export them where you need them.",
+          "articles": [
+            "Understanding the results dashboard",
+            "Item analysis and question difficulty",
+            "Exporting grades to CSV",
+            "Issuing certificates automatically"
+          ]
+        },
+        {
+          "title": "Integrations",
+          "description": "Connect ExamFlow to the systems you already run.",
+          "articles": [
+            "Single sign-on with SAML",
+            "LTI 1.3 and your LMS",
+            "Webhooks for submission events",
+            "Using the REST API"
+          ]
+        },
+        {
+          "title": "Security & compliance",
+          "description": "How exam integrity and student data are protected.",
+          "articles": [
+            "Exam integrity controls",
+            "Roles and permissions",
+            "Data retention and deletion",
+            "Accessibility conformance"
+          ]
+        }
+      ],
+      "noResultsDescription": "No articles match that search. Try a broader term, or browse the sections above.",
+      "needHelpTitle": "Still stuck?",
+      "needHelpDescription": "The help centre covers common questions, and support answers within one business day.",
+      "contactSupport": "Contact support"
+    },
+    "help": {
+      "title": "How can we help?",
+      "subtitle": "Search our guides, or reach a human if you'd rather just ask.",
+      "searchPlaceholder": "Search help articles",
+      "popularTitle": "Most read this week",
+      "popularArticles": [
+        "A student says the exam won't open",
+        "Reopening an exam for one student",
+        "Changing a grade after submission",
+        "Adding extra time for accommodations",
+        "Why is my exam still in draft?",
+        "Recovering an accidentally deleted exam"
+      ],
+      "categoriesTitle": "Browse by topic",
+      "categories": [
+        {
+          "title": "Account & access",
+          "description": "Sign-in problems, passwords, and roles.",
+          "articles": [
+            "Resetting your password",
+            "Changing a user's role",
+            "Enabling two-factor authentication",
+            "Deactivating a user"
+          ]
+        },
+        {
+          "title": "Running exams",
+          "description": "Everything around exam day itself.",
+          "articles": [
+            "Scheduling an exam window",
+            "Adding extra time for a student",
+            "What happens if a student loses connection",
+            "Reopening a submitted attempt"
+          ]
+        },
+        {
+          "title": "Billing & plans",
+          "description": "Subscriptions, invoices, and upgrades.",
+          "articles": [
+            "Changing your plan",
+            "Updating billing details",
+            "Downloading past invoices",
+            "What counts as an active student"
+          ]
+        },
+        {
+          "title": "Integrity & security",
+          "description": "Keeping assessments trustworthy.",
+          "articles": [
+            "How exam timing and scoring work",
+            "Reviewing suspicious activity",
+            "Locking an exam to a location",
+            "Reporting a security issue"
+          ]
+        },
+        {
+          "title": "Troubleshooting",
+          "description": "When something isn't behaving.",
+          "articles": [
+            "Exam not appearing for students",
+            "Grades not calculating",
+            "Certificate failed to generate",
+            "Emails not arriving"
+          ]
+        },
+        {
+          "title": "Getting started",
+          "description": "New to ExamFlow? Start here.",
+          "articles": [
+            "Setting up your organisation",
+            "Importing your first cohort",
+            "Building an exam from the question bank",
+            "Inviting your teaching team"
+          ]
+        }
+      ],
+      "noResultsDescription": "Nothing matched that search. Try different wording, or contact support directly.",
+      "contactTitle": "Still need a hand?",
+      "contactDescription": "Our support team answers within one business day, in English, Arabic, French, and German.",
+      "emailSupport": "Email support",
+      "emailSupportDesc": "Reply within one business day",
+      "faqDesc": "Quick answers to common questions"
     }
   },
   "auth": {
@@ -477,7 +786,27 @@
     "forgotPasswordTitle": "Forgot your password?",
     "forgotPasswordSubtitle": "Enter your email and we'll send you a reset link.",
     "resetPasswordTitle": "Reset your password",
-    "resetPasswordSubtitle": "Enter your new password below."
+    "resetPasswordSubtitle": "Enter your new password below.",
+    "sessionExpired": "Your session has ended. Please sign in again.",
+    "passwordMismatch": "The two passwords do not match.",
+    "confirmEmailSent": "Almost there. We sent a confirmation link to your email; open it to activate your account, then sign in.",
+    "backToLogin": "Back to sign in",
+    "resetEmailSent": "If that address has an account, a password reset link is on its way.",
+    "sendResetLink": "Send reset link",
+    "newPassword": "New password",
+    "updatePassword": "Update password",
+    "passwordUpdated": "Your password has been updated.",
+    "errors": {
+      "INVALID_CREDENTIALS": "Incorrect email or password.",
+      "EMAIL_NOT_CONFIRMED": "Please confirm your email address before signing in.",
+      "PROFILE_MISSING": "Your account has no profile yet. Please contact support.",
+      "EMAIL_TAKEN": "An account with this email already exists.",
+      "WEAK_PASSWORD": "Choose a password of at least 8 characters.",
+      "RATE_LIMITED": "Too many attempts. Please wait a moment and try again.",
+      "NETWORK": "Cannot reach the server. Check your connection and try again.",
+      "UNKNOWN": "Something went wrong. Please try again.",
+      "RESET_LINK_INVALID": "This reset link is invalid or has expired. Request a new one."
+    }
   },
   "dashboard": {
     "student": {
@@ -525,7 +854,21 @@
         "joined": "Joined",
         "recentActivity": "Recent Activity",
         "courses": "Courses",
-        "certificates": "Certificates"
+        "certificates": "Certificates",
+        "activity": [
+          {
+            "action": "Completed CS101 Midterm — scored 78%",
+            "date": "15 May 2024"
+          },
+          {
+            "action": "Earned certificate — Introduction to Computer Science",
+            "date": "20 May 2024"
+          },
+          {
+            "action": "Enrolled in Data Science Fundamentals",
+            "date": "1 June 2024"
+          }
+        ]
       },
       "settings": {
         "title": "Settings",
@@ -616,7 +959,11 @@
         "questionsSuffix": "questions",
         "previous": "Previous",
         "next": "Next",
-        "createExam": "Create Exam"
+        "createExam": "Create Exam",
+        "selectCourse": "Select a course",
+        "questionTitlePlaceholder": "Enter the question",
+        "optionPrefix": "Option",
+        "correctAnswerPlaceholder": "Correct answer"
       },
       "coursesList": {
         "title": "Courses",
@@ -704,6 +1051,69 @@
         "gradeColumn": "Grade",
         "issuedColumn": "Issued",
         "actionsColumn": "Actions"
+      },
+      "profile": {
+        "title": "Profile",
+        "description": "Your teaching account and recent activity.",
+        "joined": "Joined",
+        "recentActivity": "Recent activity",
+        "activity": [
+          {
+            "action": "Graded 45 submissions — CS101 Midterm",
+            "date": "2 hours ago"
+          },
+          {
+            "action": "Published exam — Calculus Quiz 1",
+            "date": "2 days ago"
+          },
+          {
+            "action": "Added 5 questions to the question bank",
+            "date": "3 days ago"
+          },
+          {
+            "action": "Published course — Machine Learning & AI",
+            "date": "5 days ago"
+          }
+        ]
+      },
+      "examDetail": {
+        "notFoundTitle": "Exam not found",
+        "notFoundDescription": "This exam may have been deleted, or the link is incorrect.",
+        "backToExams": "Back to exams",
+        "preview": "Preview",
+        "questionsTitle": "Questions",
+        "noQuestionsTitle": "No questions yet",
+        "noQuestionsDescription": "Add questions from the question bank or create new ones to complete this exam.",
+        "detailsTitle": "Exam details",
+        "maxAttempts": "Max attempts",
+        "instructor": "Instructor",
+        "submissionsTitle": "Submissions",
+        "noSubmissionsTitle": "No submissions yet",
+        "noSubmissionsDescription": "Student submissions will appear here once the exam opens."
+      },
+      "examPreview": {
+        "title": "Preview",
+        "description": "See the exam exactly as your students will, with answers revealed.",
+        "bannerTitle": "This is a preview",
+        "bannerDescription": "Correct answers are highlighted and nothing is recorded. Students never see this view.",
+        "questionLabel": "Question {number}",
+        "freeTextPlaceholder": "Students type their answer here.",
+        "explanation": "Explanation"
+      },
+      "examEdit": {
+        "title": "Edit exam",
+        "description": "Update the exam's details, timing, and grading rules.",
+        "basicsTitle": "Basics",
+        "rulesTitle": "Timing & grading",
+        "shuffleQuestions": "Shuffle question order for each student",
+        "showResults": "Show results to students after submission",
+        "summaryTitle": "Summary",
+        "saved": "Exam updated"
+      },
+      "examResults": {
+        "title": "Exam results",
+        "distributionTitle": "Score distribution",
+        "highestScore": "Highest score"
       }
     },
     "admin": {
@@ -820,6 +1230,37 @@
         "smtpUser": "SMTP Username",
         "smtpPass": "SMTP Password",
         "saveChanges": "Save Changes"
+      },
+      "profile": {
+        "title": "Profile",
+        "description": "Your administrator account and recent activity.",
+        "joined": "Joined",
+        "recentActivity": "Recent activity",
+        "activity": [
+          {
+            "action": "Approved organisation — Tech Academy",
+            "date": "2 days ago"
+          },
+          {
+            "action": "Recorded payment — $299 from Acme University",
+            "date": "5 days ago"
+          },
+          {
+            "action": "Resolved support ticket — Grade review",
+            "date": "1 week ago"
+          },
+          {
+            "action": "Upgraded subscription — EduTech Solutions",
+            "date": "2 weeks ago"
+          }
+        ]
+      },
+      "notificationsPage": {
+        "title": "Notifications",
+        "description": "Platform activity and alerts that need your attention.",
+        "noNotifications": "No notifications yet",
+        "markAllRead": "Mark all read",
+        "viewDetails": "View details"
       }
     }
   },
@@ -831,7 +1272,12 @@
       "duration": "Duration",
       "totalQuestions": "Total Questions",
       "totalPoints": "Total Points",
-      "passingScore": "Passing Score"
+      "passingScore": "Passing Score",
+      "loadFailed": "We could not load this exam.",
+      "retry": "Try again",
+      "starting": "Starting…",
+      "closed": "This exam is not open to you right now, or you have no attempts left.",
+      "startFailed": "The exam could not be started. Check your connection and try again."
     },
     "taking": {
       "questionOf": "Question {current} of {total}",
@@ -845,7 +1291,17 @@
       "flagged": "Flagged",
       "essayPlaceholder": "Write your answer here...",
       "shortAnswerPlaceholder": "Type your answer...",
-      "points": "points"
+      "points": "points",
+      "jumpToQuestion": "Jump to question",
+      "saving": "Saving…",
+      "saved": "All answers saved",
+      "saveFailed": "Some answers are not saved",
+      "retrySave": "Retry",
+      "offline": "You are offline. Your answers will be saved when the connection returns.",
+      "timeUp": "Time is up. Submitting your exam…",
+      "flag": "Flag for review",
+      "sessionClosed": "This exam session has ended. Your latest changes may not have been saved.",
+      "timeRemaining": "Time remaining"
     },
     "submission": {
       "title": "Review Your Exam",
@@ -855,7 +1311,10 @@
       "flaggedWarning": "{count} question(s) are flagged for review",
       "unansweredWarning": "You have {count} unanswered question(s)",
       "goBack": "Go Back",
-      "submitExam": "Submit Exam"
+      "submitExam": "Submit Exam",
+      "submitting": "Submitting…",
+      "submitFailed": "Your exam was not submitted. Check your connection and try again.",
+      "offline": "You are offline. Reconnect to submit your exam."
     },
     "results": {
       "congratulations": "Congratulations!",
@@ -867,13 +1326,49 @@
       "incorrect": "Incorrect",
       "downloadCertificate": "Download Certificate",
       "dashboard": "Dashboard",
-      "viewDetails": "View Details"
+      "viewDetails": "View Details",
+      "loading": "Loading your result…",
+      "notAvailable": "There is no result for this exam yet.",
+      "loadFailed": "We could not load your result.",
+      "submitted": "Exam submitted",
+      "submittedDescription": "Your answers have been recorded."
+    },
+    "questionTypes": {
+      "MULTIPLE_CHOICE": "Multiple choice",
+      "SINGLE_CHOICE": "Single choice",
+      "TRUE_FALSE": "True or false",
+      "ESSAY": "Essay",
+      "SHORT_ANSWER": "Short answer",
+      "MATCHING": "Matching",
+      "ORDERING": "Ordering",
+      "FILL_IN_BLANK": "Fill in the blank",
+      "FILE_UPLOAD": "File upload",
+      "CODING": "Coding"
     }
   },
   "sidebar": {
     "user": "User",
     "collapse": "Collapse sidebar",
     "expand": "Expand sidebar",
-    "switchLanguage": "Switch language"
+    "switchLanguage": "Switch language",
+    "mainNavigation": "Main navigation",
+    "openMenu": "Open menu",
+    "toggleSidebar": "Toggle sidebar"
+  },
+  "errors": {
+    "notFound": {
+      "heading": "We couldn't find that page",
+      "description": "The page you're looking for may have been moved, renamed, or never existed. Here are a few places to pick things back up.",
+      "helpfulLinks": "Popular destinations",
+      "linkHome": "Home page",
+      "linkFeatures": "Product features",
+      "linkDashboard": "Your dashboard",
+      "linkHelp": "Help center"
+    },
+    "generic": {
+      "heading": "Something went wrong",
+      "description": "An unexpected error interrupted this page. Trying again usually clears it — if it keeps happening, let our team know.",
+      "retry": "Try again"
+    }
   }
 }

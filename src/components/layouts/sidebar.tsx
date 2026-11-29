@@ -2,12 +2,14 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { useEffect } from "react"
 import { cn } from "@/lib/utils"
 import { useAppStore } from "@/store/app-store"
 import { useAuthStore } from "@/store/auth-store"
 import { useTranslation } from "@/hooks/use-translation"
 import { NAVIGATION, APP_NAME, SIDEBAR_WIDTH, SIDEBAR_COLLAPSED_WIDTH } from "@/constants"
-import { GraduationCap, ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, X } from "lucide-react"
+import { Brand } from "@/components/shared/brand-mark"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { useIsMobile } from "@/hooks"
@@ -31,42 +33,99 @@ export function Sidebar() {
   const navKey = navKeyMap[role] || "student"
   const navItems = NAVIGATION[navKey as keyof typeof NAVIGATION] || NAVIGATION.student
 
-  const width = sidebarCollapsed ? SIDEBAR_COLLAPSED_WIDTH : SIDEBAR_WIDTH
+  // Collapsing is a desktop affordance; the mobile drawer is always full width.
+  const isCollapsed = !isMobile && sidebarCollapsed
+  const width = isMobile ? SIDEBAR_WIDTH : isCollapsed ? SIDEBAR_COLLAPSED_WIDTH : SIDEBAR_WIDTH
 
-  if (isMobile && !sidebarOpen) return null
+  // Navigating on a phone should dismiss the drawer rather than leave it over
+  // the page the user just asked for.
+  useEffect(() => {
+    setSidebarOpen(false)
+  }, [pathname, setSidebarOpen])
+
+  // Escape closes the drawer, and the page behind it must not scroll while it
+  // is open -- otherwise the background slides under the user's finger.
+  useEffect(() => {
+    if (!isMobile || !sidebarOpen) return
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSidebarOpen(false)
+    }
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    window.addEventListener("keydown", onKeyDown)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener("keydown", onKeyDown)
+    }
+  }, [isMobile, sidebarOpen, setSidebarOpen])
 
   return (
     <>
-      {isMobile && sidebarOpen && (
-        <div className="fixed inset-0 z-40 bg-black/50" onClick={() => setSidebarOpen(false)} />
-      )}
-      <aside
+      {/* Scrim: only below md, only while the drawer is open. */}
+      <div
+        aria-hidden={!(isMobile && sidebarOpen)}
+        onClick={() => setSidebarOpen(false)}
         className={cn(
-          "fixed left-0 top-0 z-50 flex h-full flex-col border-r bg-sidebar transition-all duration-300",
-          isMobile ? (sidebarOpen ? "translate-x-0" : "-translate-x-full") : "translate-x-0"
+          "fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 md:hidden",
+          isMobile && sidebarOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        )}
+      />
+
+      <aside
+        aria-label={t("sidebar.mainNavigation")}
+        aria-hidden={isMobile && !sidebarOpen}
+        className={cn(
+          "flex flex-col border-e bg-sidebar",
+          // Below md: an off-canvas overlay drawer, mirrored for RTL.
+          "max-md:fixed max-md:inset-y-0 max-md:start-0 max-md:z-50 max-md:transition-transform max-md:duration-300",
+          !sidebarOpen && "max-md:-translate-x-full max-md:rtl:translate-x-full",
+          // From md up it is an ordinary flex child that sticks while the page
+          // scrolls. Keeping it in flow (rather than `fixed` plus a margin on
+          // the content) is what makes the RTL layout correct: flex reverses
+          // on its own, whereas a fixed element positioned by logical insets
+          // lands outside the viewport once the document direction flips.
+          // `self-start` matters: a flex child stretched to the container's full
+          // height has nothing left to stick within, so the panel would scroll
+          // away with the page instead of staying put.
+          "md:sticky md:top-0 md:h-screen md:shrink-0 md:self-start md:transition-[width] md:duration-300"
         )}
         style={{ width }}
       >
-        <div className="flex h-16 items-center justify-between border-b px-4">
-          {!sidebarCollapsed && (
-            <Link href="/" className="flex items-center gap-2 font-bold text-lg">
-              <GraduationCap className="h-5 w-5 text-primary" />
-              {APP_NAME}
+        <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b px-4">
+          {!isCollapsed && (
+            <Link href="/" className="flex min-w-0 items-center">
+              <Brand />
             </Link>
           )}
-          {sidebarCollapsed && (
-            <Link href="/" className="mx-auto">
-              <GraduationCap className="h-5 w-5 text-primary" />
+          {isCollapsed && (
+            <Link href="/" className="mx-auto" aria-label={APP_NAME}>
+              <Brand markOnly />
             </Link>
           )}
-          {!isMobile && (
+
+          {isMobile ? (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setSidebarOpen(false)}
+              className="h-8 w-8 shrink-0"
+              aria-label={t("common.close")}
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          ) : (
             <Button
               variant="ghost"
               size="icon"
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-              className="h-8 w-8"
+              className="h-8 w-8 shrink-0"
+              aria-label={t("sidebar.toggleSidebar")}
             >
-              {sidebarCollapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
+              {/* The chevron points "outward", which swaps sides under RTL. */}
+              <ChevronLeft className={cn("h-4 w-4 rtl:-scale-x-100", isCollapsed && "rotate-180")} />
             </Button>
           )}
         </div>
@@ -79,31 +138,36 @@ export function Sidebar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  title={isCollapsed ? t("nav." + item.key) : undefined}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                    "relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
+                    isCollapsed && "justify-center px-0",
+                    // The current page lifts off the sidebar like a tabbed
+                    // divider, with an ink marker on its leading edge.
                     isActive
-                      ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                      : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
+                      ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-[var(--shadow-card)] before:absolute before:inset-y-2 before:start-0 before:w-[3px] before:rounded-full before:bg-sidebar-primary"
+                      : "text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground"
                   )}
                   onClick={() => isMobile && setSidebarOpen(false)}
                 >
                   <span className="flex-shrink-0">{getIcon(item.icon)}</span>
-                  {!sidebarCollapsed && <span>{t("nav." + item.key)}</span>}
+                  {!isCollapsed && <span className="truncate">{t("nav." + item.key)}</span>}
                 </Link>
               )
             })}
           </nav>
         </ScrollArea>
 
-        {!sidebarCollapsed && (
-          <div className="border-t p-4">
+        {!isCollapsed && (
+          <div className="shrink-0 border-t p-4">
             <div className="flex items-center gap-3">
-              <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-sm font-medium text-primary">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground">
                 {user?.name?.charAt(0) || "U"}
               </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium truncate">{user?.name || t("sidebar.user")}</p>
-                <p className="text-xs text-muted-foreground truncate">{user?.email || ""}</p>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium">{user?.name || t("sidebar.user")}</p>
+                <p className="truncate text-xs text-muted-foreground">{user?.email || ""}</p>
               </div>
             </div>
           </div>

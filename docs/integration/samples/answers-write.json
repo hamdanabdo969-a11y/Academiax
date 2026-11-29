@@ -1,0 +1,10 @@
+{
+  "_endpoint": "PUT /attempts/att-7f3a/answers -> 204; same body optional on POST /attempts/att-7f3a/submit",
+  "_note": "The coding answer contains a script tag on purpose: it must arrive unchanged (audit X1).",
+  "answers": {
+    "q-101": "opt-2",
+    "q-102": ["opt-5", "opt-6", "opt-8"],
+    "q-103": "<script>document.addEventListener(\"DOMContentLoaded\", () => console.log(\"ready\"))</script>"
+  },
+  "flaggedQuestions": ["q-102"]
+}

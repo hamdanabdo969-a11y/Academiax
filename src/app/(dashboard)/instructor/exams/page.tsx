@@ -7,7 +7,7 @@ import { DataTable } from "@/components/ui/data-table"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Plus, Eye, Pencil } from "lucide-react"
-import { examService } from "@/services/mock-service"
+import { examService } from "@/services"
 import { Exam, ExamStatus } from "@/types"
 import Link from "next/link"
 

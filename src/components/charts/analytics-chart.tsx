@@ -3,7 +3,7 @@
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts"
 
 interface ChartProps {
-  data: any[]
+  data: object[]
   dataKey: string
   xKey: string
   type?: "line" | "bar"

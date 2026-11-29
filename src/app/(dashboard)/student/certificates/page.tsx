@@ -7,13 +7,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Award, Download, ExternalLink, Calendar } from "lucide-react"
-import { certificateService } from "@/services/mock-service"
+import { certificateService } from "@/services"
 import { Certificate } from "@/types"
 import { useAuthStore } from "@/store/auth-store"
 import { EmptyState } from "@/components/ui/empty-state"
 
 export default function StudentCertificatesPage() {
-  const { t } = useTranslation()
+  const { t, format } = useTranslation()
   const user = useAuthStore((s) => s.user)
   const [certificates, setCertificates] = useState<Certificate[]>([])
   const [loading, setLoading] = useState(true)
@@ -37,7 +37,7 @@ export default function StudentCertificatesPage() {
     <div>
       <PageHeader title={t("dashboard.student.certificates.title")} description={t("dashboard.student.certificates.description")} />
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         {certificates.map((cert) => (
           <Card key={cert.id} className="group hover:border-primary/50 transition-colors">
             <CardHeader>
@@ -51,7 +51,7 @@ export default function StudentCertificatesPage() {
             <CardContent>
               <div className="flex items-center gap-2 text-xs text-muted-foreground mb-4">
                 <Calendar className="h-3 w-3" />
-                {t("dashboard.student.certificates.issued")}: {cert.issuedAt.toLocaleDateString()}
+                {t("dashboard.student.certificates.issued")}: {format.date(cert.issuedAt)}
               </div>
               <p className="text-xs text-muted-foreground mb-4">{t("common.certificateNumber")}: {cert.certificateNumber}</p>
               <div className="flex gap-2">

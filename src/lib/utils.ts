@@ -51,11 +51,12 @@ export function mapLocale(language: string): string {
 
 export function slugify(text: string): string {
   return text
+    .trim()
     .toLowerCase()
     .replace(/[^\w\s-]/g, "")
     .replace(/[\s_]+/g, "-")
     .replace(/-+/g, "-")
-    .trim();
+    .replace(/^-+|-+$/g, "");
 }
 
 export function generateId(): string {

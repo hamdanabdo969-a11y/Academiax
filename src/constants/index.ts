@@ -128,6 +128,19 @@ export interface NavItem {
   icon: string;
 }
 
+/** Maps a user role onto the dashboard URL segment that role's pages live under. */
+export const ROLE_SEGMENTS: Record<string, "student" | "instructor" | "admin"> = {
+  super_admin: "admin",
+  organization_owner: "admin",
+  instructor: "instructor",
+  assistant_instructor: "instructor",
+  student: "student",
+};
+
+export function getRoleSegment(role?: string | null): "student" | "instructor" | "admin" {
+  return ROLE_SEGMENTS[(role || "").toLowerCase()] || "student";
+}
+
 export const NAVIGATION: Record<string, NavItem[]> = {
   student: [
     { key: "dashboard", label: "Dashboard", href: "/student/dashboard", icon: "LayoutDashboard" },
@@ -148,16 +161,21 @@ export const NAVIGATION: Record<string, NavItem[]> = {
     { key: "analytics", label: "Analytics", href: "/instructor/analytics", icon: "BarChart3" },
     { key: "certificates", label: "Certificates", href: "/instructor/certificates", icon: "Award" },
     { key: "notifications", label: "Notifications", href: "/instructor/notifications", icon: "Bell" },
+    { key: "profile", label: "Profile", href: "/instructor/profile", icon: "User" },
     { key: "settings", label: "Settings", href: "/instructor/settings", icon: "Settings" },
   ],
   admin: [
     { key: "dashboard", label: "Dashboard", href: "/admin/dashboard", icon: "LayoutDashboard" },
     { key: "organizations", label: "Organizations", href: "/admin/organizations", icon: "Building2" },
     { key: "users", label: "Users", href: "/admin/users", icon: "Users" },
+    // Exam authoring lives in the instructor section, which admins may enter.
+    { key: "exams", label: "Exams", href: "/instructor/exams", icon: "FileText" },
     { key: "subscriptions", label: "Subscriptions", href: "/admin/subscriptions", icon: "CreditCard" },
     { key: "payments", label: "Payments", href: "/admin/payments", icon: "DollarSign" },
     { key: "auditLogs", label: "Audit Logs", href: "/admin/audit-logs", icon: "ScrollText" },
     { key: "supportTickets", label: "Support Tickets", href: "/admin/support-tickets", icon: "Headphones" },
+    { key: "notifications", label: "Notifications", href: "/admin/notifications", icon: "Bell" },
+    { key: "profile", label: "Profile", href: "/admin/profile", icon: "User" },
     { key: "settings", label: "Settings", href: "/admin/settings", icon: "Settings" },
   ],
 };

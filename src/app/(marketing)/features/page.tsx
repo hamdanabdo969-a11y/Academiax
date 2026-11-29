@@ -8,7 +8,7 @@ const iconMap: Record<string, React.ElementType> = {
   "Exam Builder": FileText,
   "Course Management": GraduationCap,
   "Auto-Grading": Zap,
-  "Anti-Cheating": Shield,
+  "Exam Integrity": Shield,
   "Analytics": BarChart3,
   "Role-Based Access": Users,
   "Timed Exams": Clock,
@@ -33,7 +33,7 @@ export default function FeaturesPage() {
               {t("marketing.featuresDetail.subtitle")}
             </p>
           </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {features.map((feature, i) => {
               const Icon = iconMap[feature.title] || FileText
               return (

@@ -9,7 +9,7 @@ interface TooltipProps {
 
 function Tooltip({ children, content, side = "top" }: TooltipProps) {
   const [show, setShow] = React.useState(false)
-  const timeoutRef = React.useRef<ReturnType<typeof setTimeout>>()
+  const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
   const handleMouseEnter = () => {
     timeoutRef.current = setTimeout(() => setShow(true), 200)

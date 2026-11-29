@@ -10,7 +10,33 @@ import { mockCertificates } from "@/mocks/data/certificates";
 import { mockTickets } from "@/mocks/data/support";
 import { mockAuditLogs } from "@/mocks/data/audit-logs";
 import { mockPayments } from "@/mocks/data/payments";
-import { User, UserRole, Organization, Course, Exam, Question, ExamSubmission, Notification, Certificate, AnalyticsData, SupportTicket, AuditLog, Payment, PaginationState } from "@/types";
+import { ExamStatus, SubmissionStatus, User, UserRole, Organization, Course, Exam, Question, ExamSubmission, Notification, Certificate, AnalyticsData, SupportTicket, AuditLog, Payment, PaginationState } from "@/types";
+import { sanitizeInput, sanitizeObject } from "@/lib/security";
+import { AuthError } from "./errors";
+import { mockExamSessionService, mockResultService } from "./mock-sessions";
+import type {
+  AiService,
+  AuthChange,
+  AnalyticsService,
+  AuditService,
+  AuthService,
+  CertificateService,
+  CourseService,
+  ExamService,
+  NotificationService,
+  OrganizationService,
+  PaymentService,
+  QuestionService,
+  Services,
+  SubmissionService,
+  SupportService,
+  UserService,
+} from "./types";
+
+/**
+ * Mock adapter: the in-memory implementation of the service seam. Application
+ * code must import from `@/services`, not from this file.
+ */
 
 function delay(ms = 300): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -24,51 +50,83 @@ function paginate<T>(data: T[], page: number, pageSize: number): { data: T[]; to
   return { data: items, total, totalPages };
 }
 
-function filterBySearch<T extends Record<string, any>>(data: T[], search: string, fields: (keyof T)[]): T[] {
+function filterBySearch<T extends object>(data: T[], search: string, fields: (keyof T)[]): T[] {
   if (!search) return data;
-  const q = search.toLowerCase();
-  return data.filter((item) => fields.some((f) => String(item[f] || "").toLowerCase().includes(q)));
+  const q = sanitizeInput(search).toLowerCase();
+  return data.filter((item) => fields.some((f) => String(item[f] ?? "").toLowerCase().includes(q)));
 }
 
 // ===================== AUTH =====================
-export const authService = {
-  login: async (email: string, password: string): Promise<User | null> => {
+// Demo behaviour, mock mode only: any password is accepted for a known email.
+// The signed-in user's id is kept in localStorage so a reload restores the
+// session the way Supabase Auth does. Accounts created by signUp live in
+// memory and disappear on reload.
+const MOCK_SESSION_KEY = "examflow-mock-session";
+const registeredUsers: User[] = [];
+const authListeners = new Set<(change: AuthChange) => void>();
+
+const storage = () => (typeof window === "undefined" ? null : window.localStorage);
+const findMockUser = (predicate: (user: User) => boolean) =>
+  mockUsers.find(predicate) || registeredUsers.find(predicate) || null;
+const emit = (change: AuthChange) => authListeners.forEach((listener) => listener(change));
+
+export const authService: AuthService = {
+  signIn: async (email) => {
     await delay(500);
-    return mockUsers.find((u) => u.email === email) || null;
+    const cleanEmail = sanitizeInput(email).toLowerCase();
+    const user = findMockUser((u) => u.email.toLowerCase() === cleanEmail);
+    if (!user) throw new AuthError("INVALID_CREDENTIALS");
+    storage()?.setItem(MOCK_SESSION_KEY, user.id);
+    return user;
   },
 
-  register: async (data: { name: string; email: string; password: string; role?: UserRole }): Promise<User> => {
+  signUp: async (data) => {
     await delay(500);
-    const newUser: User = {
+    const email = sanitizeInput(data.email).toLowerCase();
+    if (findMockUser((u) => u.email.toLowerCase() === email)) throw new AuthError("EMAIL_TAKEN");
+    if (data.password.length < 8) throw new AuthError("WEAK_PASSWORD");
+
+    const user: User = {
       id: `user-${Date.now()}`,
-      email: data.email,
-      name: data.name,
-      role: data.role || UserRole.STUDENT,
+      email,
+      name: sanitizeInput(data.name),
+      role: UserRole.STUDENT,
       createdAt: new Date(),
       updatedAt: new Date(),
       isActive: true,
     };
-    return newUser;
+    registeredUsers.push(user);
+    storage()?.setItem(MOCK_SESSION_KEY, user.id);
+    return { user, needsEmailConfirmation: false };
   },
 
-  getCurrentUser: async (): Promise<User | null> => {
-    await delay(200);
-    return mockUsers[0];
+  signOut: async () => {
+    storage()?.removeItem(MOCK_SESSION_KEY);
+    emit({ type: "SIGNED_OUT" });
   },
 
-  forgotPassword: async (email: string): Promise<boolean> => {
+  getCurrentUser: async () => {
+    const id = storage()?.getItem(MOCK_SESSION_KEY);
+    return id ? findMockUser((u) => u.id === id) : null;
+  },
+
+  onAuthChange: (listener) => {
+    authListeners.add(listener);
+    return () => authListeners.delete(listener);
+  },
+
+  requestPasswordReset: async () => {
     await delay(500);
-    return true;
   },
 
-  resetPassword: async (token: string, password: string): Promise<boolean> => {
-    await delay(500);
-    return true;
+  updatePassword: async (password) => {
+    await delay(300);
+    if (password.length < 8) throw new AuthError("WEAK_PASSWORD");
   },
 };
 
 // ===================== USERS =====================
-export const userService = {
+export const userService: UserService = {
   getUsers: async (params?: { page?: number; pageSize?: number; search?: string; role?: string }): Promise<{ data: User[]; pagination: PaginationState }> => {
     await delay();
     let filtered = [...mockUsers];
@@ -101,7 +159,7 @@ export const userService = {
 };
 
 // ===================== ORGANIZATIONS =====================
-export const organizationService = {
+export const organizationService: OrganizationService = {
   getOrganizations: async (params?: { page?: number; pageSize?: number; search?: string }): Promise<{ data: Organization[]; pagination: PaginationState }> => {
     await delay();
     let filtered = [...mockOrganizations];
@@ -121,7 +179,7 @@ export const organizationService = {
 };
 
 // ===================== COURSES =====================
-export const courseService = {
+export const courseService: CourseService = {
   getCourses: async (params?: { page?: number; pageSize?: number; search?: string; instructorId?: string; organizationId?: string }): Promise<{ data: Course[]; pagination: PaginationState }> => {
     await delay();
     let filtered = [...mockCourses];
@@ -146,7 +204,7 @@ export const courseService = {
 };
 
 // ===================== EXAMS =====================
-export const examService = {
+export const examService: ExamService = {
   getExams: async (params?: { page?: number; pageSize?: number; search?: string; courseId?: string; instructorId?: string; status?: string }): Promise<{ data: Exam[]; pagination: PaginationState }> => {
     await delay();
     let filtered = [...mockExams];
@@ -178,17 +236,17 @@ export const examService = {
     await delay(500);
     const newExam: Exam = {
       id: `exam-${Date.now()}`,
-      title: data.title || "",
-      description: data.description || "",
+      title: sanitizeInput(data.title || ""),
+      description: sanitizeInput(data.description || ""),
       courseId: data.courseId || "",
-      courseName: data.courseName || "",
+      courseName: sanitizeInput(data.courseName || ""),
       instructorId: data.instructorId || "",
-      instructorName: data.instructorName || "",
-      status: "DRAFT" as any,
+      instructorName: sanitizeInput(data.instructorName || ""),
+      status: ExamStatus.DRAFT,
       duration: data.duration || 60,
       passingScore: data.passingScore || 60,
       maxAttempts: data.maxAttempts || 1,
-      questions: data.questions || [],
+      questions: sanitizeObject(data.questions || []),
       totalPoints: data.totalPoints || 0,
       shuffleQuestions: data.shuffleQuestions || false,
       showResults: data.showResults || true,
@@ -202,7 +260,7 @@ export const examService = {
 };
 
 // ===================== QUESTIONS =====================
-export const questionService = {
+export const questionService: QuestionService = {
   getQuestions: async (params?: { page?: number; pageSize?: number; search?: string; type?: string }): Promise<{ data: Question[]; pagination: PaginationState }> => {
     await delay();
     let filtered = [...mockQuestions];
@@ -216,7 +274,7 @@ export const questionService = {
 };
 
 // ===================== SUBMISSIONS =====================
-export const submissionService = {
+export const submissionService: SubmissionService = {
   getSubmissions: async (params?: { page?: number; pageSize?: number; examId?: string; studentId?: string; status?: string }): Promise<{ data: ExamSubmission[]; pagination: PaginationState }> => {
     await delay();
     let filtered = [...mockSubmissions];
@@ -239,15 +297,15 @@ export const submissionService = {
     const newSubmission: ExamSubmission = {
       id: `sub-${Date.now()}`,
       examId: data.examId || "",
-      examTitle: data.examTitle || "",
+      examTitle: sanitizeInput(data.examTitle || ""),
       studentId: data.studentId || "",
-      studentName: data.studentName || "",
+      studentName: sanitizeInput(data.studentName || ""),
       courseId: data.courseId || "",
-      courseName: data.courseName || "",
+      courseName: sanitizeInput(data.courseName || ""),
       startedAt: data.startedAt || new Date(),
       submittedAt: new Date(),
-      status: "SUBMITTED" as any,
-      answers: data.answers || [],
+      status: SubmissionStatus.SUBMITTED,
+      answers: sanitizeObject(data.answers || []),
       timeSpent: data.timeSpent || 0,
       flaggedQuestions: data.flaggedQuestions || [],
     };
@@ -256,13 +314,13 @@ export const submissionService = {
 };
 
 // ===================== ANALYTICS =====================
-export const analyticsService = {
+export const analyticsService: AnalyticsService = {
   getDashboardAnalytics: async (): Promise<AnalyticsData> => {
     await delay(500);
     return mockAnalyticsData;
   },
 
-  getStudentPerformance: async (studentId: string): Promise<any> => {
+  getStudentPerformance: async () => {
     await delay(300);
     return {
       totalExams: 5,
@@ -278,7 +336,7 @@ export const analyticsService = {
     };
   },
 
-  getCoursePerformance: async (courseId: string): Promise<any> => {
+  getCoursePerformance: async () => {
     await delay(300);
     return {
       totalStudents: 45,
@@ -295,7 +353,7 @@ export const analyticsService = {
 };
 
 // ===================== NOTIFICATIONS =====================
-export const notificationService = {
+export const notificationService: NotificationService = {
   getNotifications: async (userId: string): Promise<Notification[]> => {
     await delay();
     return mockNotifications.filter((n) => n.userId === userId);
@@ -311,7 +369,7 @@ export const notificationService = {
 };
 
 // ===================== CERTIFICATES =====================
-export const certificateService = {
+export const certificateService: CertificateService = {
   getCertificates: async (params?: { page?: number; pageSize?: number; studentId?: string }): Promise<{ data: Certificate[]; pagination: PaginationState }> => {
     await delay();
     let filtered = [...mockCertificates];
@@ -324,7 +382,7 @@ export const certificateService = {
 };
 
 // ===================== SUPPORT =====================
-export const supportService = {
+export const supportService: SupportService = {
   getTickets: async (params?: { page?: number; pageSize?: number; status?: string }): Promise<{ data: SupportTicket[]; pagination: PaginationState }> => {
     await delay();
     let filtered = [...mockTickets];
@@ -337,7 +395,7 @@ export const supportService = {
 };
 
 // ===================== AUDIT LOGS =====================
-export const auditService = {
+export const auditService: AuditService = {
   getLogs: async (params?: { page?: number; pageSize?: number }): Promise<{ data: AuditLog[]; pagination: PaginationState }> => {
     await delay();
     const page = params?.page || 1;
@@ -348,7 +406,7 @@ export const auditService = {
 };
 
 // ===================== PAYMENTS =====================
-export const paymentService = {
+export const paymentService: PaymentService = {
   getPayments: async (params?: { page?: number; pageSize?: number }): Promise<{ data: Payment[]; pagination: PaginationState }> => {
     await delay();
     const page = params?.page || 1;
@@ -356,4 +414,37 @@ export const paymentService = {
     const { data, total, totalPages } = paginate(mockPayments, page, pageSize);
     return { data, pagination: { page, pageSize, total } };
   },
+};
+
+// ===================== AI (placeholder) =====================
+// Canned drafts so the UI can be built before the Edge Function exists.
+export const aiService: AiService = {
+  generateQuestions: async ({ topic, count }) => {
+    await delay(600);
+    const subject = sanitizeInput(topic) || "the topic";
+    return Array.from({ length: Math.max(0, Math.min(count, 10)) }, (_, i) => ({
+      text: `Sample question ${i + 1} about ${subject}`,
+      options: ["Option A", "Option B", "Option C", "Option D"],
+      correctIndex: i % 4,
+    }));
+  },
+};
+
+export const mockServices: Services = {
+  authService,
+  userService,
+  organizationService,
+  courseService,
+  examService,
+  examSessionService: mockExamSessionService,
+  resultService: mockResultService,
+  questionService,
+  submissionService,
+  analyticsService,
+  notificationService,
+  certificateService,
+  supportService,
+  auditService,
+  paymentService,
+  aiService,
 };

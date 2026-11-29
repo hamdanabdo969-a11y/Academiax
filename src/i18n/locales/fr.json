@@ -109,7 +109,9 @@
     "organization": "Organisation",
     "lastActive": "Dernière activité",
     "active": "Actif",
-    "role": "Rôle"
+    "role": "Rôle",
+    "close": "Fermer",
+    "backToHome": "Retour à l'accueil"
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -128,7 +130,10 @@
     "subscriptions": "Abonnements",
     "payments": "Paiements",
     "auditLogs": "Journaux d'audit",
-    "supportTickets": "Tickets de support"
+    "supportTickets": "Tickets de support",
+    "home": "Accueil",
+    "profile": "Profil",
+    "settings": "Paramètres"
   },
   "marketing": {
     "hero": {
@@ -143,32 +148,86 @@
     },
     "features": {
       "title": "Tout ce dont vous avez besoin pour les examens en ligne",
-      "subtitle": "Des fonctionnalités puissantes conçues pour les éducateurs et les étudiants.",
+      "subtitle": "De la première question au certificat final, ExamFlow couvre chaque étape du processus d'évaluation.",
       "items": [
-        { "title": "Gestion des cours", "description": "Créez et gérez des cours facilement. Organisez votre programme et suivez les progrès des étudiants." },
-        { "title": "Constructeur d'examens", "description": "Créez des examens avec plusieurs types de questions. Incluez des images, des extraits de code et du texte enrichi." },
-        { "title": "Anti-triche", "description": "Fonctionnalités de surveillance avancées incluant le verrouillage du navigateur, le mélange des questions et les limites de temps." },
-        { "title": "Analytiques", "description": "Analyses détaillées des performances des étudiants, des statistiques d'examen et de l'efficacité des cours." },
-        { "title": "Gestion des rôles", "description": "Support multi-rôles pour les administrateurs, instructeurs et étudiants avec des permissions granulaires." },
-        { "title": "Certificats", "description": "Générez et délivrez automatiquement des certificats pour les cours et examens terminés." }
+        {
+          "title": "Constructeur d'examens flexible",
+          "description": "Créez des examens avec plus de 10 types de questions, du choix multiple aux extraits de code. Réutilisez votre banque de questions et ajoutez images et texte enrichi."
+        },
+        {
+          "title": "Intégrité des examens",
+          "description": "Les corrigés ne quittent jamais le serveur, la notation se fait côté serveur, et les sessions chronométrées suivent l'horloge du serveur et sont envoyées automatiquement."
+        },
+        {
+          "title": "Correction automatique instantanée",
+          "description": "Les questions objectives sont notées dès que l'étudiant soumet sa copie. Corrigez les rédactions à la main et publiez les résultats en un clic."
+        },
+        {
+          "title": "Analytiques exploitables",
+          "description": "Visualisez les taux de réussite, la difficulté par question et la progression des étudiants dans des graphiques clairs. Exportez vos rapports pour les partager avec votre équipe."
+        },
+        {
+          "title": "Cours, rôles et équipes",
+          "description": "Organisez vos examens en cours et donnez aux administrateurs, instructeurs, assistants et étudiants exactement les accès dont ils ont besoin."
+        },
+        {
+          "title": "Certificats et classements",
+          "description": "Délivrez automatiquement des certificats à votre image et motivez les étudiants avec des classements qui valorisent leurs progrès."
+        }
       ]
     },
     "featuresDetail": {
       "title": "Fonctionnalités",
       "subtitle": "Tout ce dont vous avez besoin pour créer, gérer et noter des examens en ligne.",
       "items": [
-        { "title": "Constructeur d'examens", "description": "Créez des examens avec plus de 10 types de questions. Ajoutez des images, du code et du texte enrichi." },
-        { "title": "Gestion des cours", "description": "Organisez les examens en cours. Suivez l'inscription et les progrès des étudiants." },
-        { "title": "Correction automatique", "description": "Corrigez automatiquement les questions à choix multiples, vrai/faux et à remplir." },
-        { "title": "Anti-triche", "description": "Verrouillage du navigateur, mélange des questions, prévention copier/coller et limites de temps." },
-        { "title": "Analytiques", "description": "Analyses complètes avec graphiques, rapports et informations sur les performances." },
-        { "title": "Contrôle d'accès", "description": "Permissions granulaires pour administrateurs, instructeurs, assistants et étudiants." },
-        { "title": "Examens chronométrés", "description": "Fixez des limites de temps avec soumission automatique. Fonction pause/reprise." },
-        { "title": "Multilingue", "description": "Prise en charge de plusieurs langues. Localisez le contenu de vos examens." },
-        { "title": "Sécurisé et conforme", "description": "Sécurité de niveau entreprise. Conforme au RGPD et à la FERPA." },
-        { "title": "Certificats", "description": "Générez automatiquement des certificats avec votre marque pour les examens terminés." },
-        { "title": "Classements", "description": "Créez des classements pour gamifier l'apprentissage et encourager la compétition." },
-        { "title": "Système de feedback", "description": "Fournissez des commentaires détaillés sur les questions de dissertation et de codage." }
+        {
+          "title": "Constructeur d'examens",
+          "description": "Créez des examens avec plus de 10 types de questions. Ajoutez des images, du code et du texte enrichi."
+        },
+        {
+          "title": "Gestion des cours",
+          "description": "Organisez les examens en cours. Suivez l'inscription et les progrès des étudiants."
+        },
+        {
+          "title": "Correction automatique",
+          "description": "Corrigez automatiquement les questions à choix multiples, vrai/faux et à remplir."
+        },
+        {
+          "title": "Intégrité des examens",
+          "description": "Chronométrage et notation côté serveur ; les corrigés ne sont jamais envoyés au navigateur."
+        },
+        {
+          "title": "Analytiques",
+          "description": "Analyses complètes avec graphiques, rapports et informations sur les performances."
+        },
+        {
+          "title": "Contrôle d'accès",
+          "description": "Permissions granulaires pour administrateurs, instructeurs, assistants et étudiants."
+        },
+        {
+          "title": "Examens chronométrés",
+          "description": "Fixez des limites de temps avec soumission automatique. Fonction pause/reprise."
+        },
+        {
+          "title": "Multilingue",
+          "description": "Prise en charge de plusieurs langues. Localisez le contenu de vos examens."
+        },
+        {
+          "title": "Sécurisé et conforme",
+          "description": "Sécurité de niveau entreprise. Conforme au RGPD et à la FERPA."
+        },
+        {
+          "title": "Certificats",
+          "description": "Générez automatiquement des certificats avec votre marque pour les examens terminés."
+        },
+        {
+          "title": "Classements",
+          "description": "Créez des classements pour gamifier l'apprentissage et encourager la compétition."
+        },
+        {
+          "title": "Système de feedback",
+          "description": "Fournissez des commentaires détaillés sur les questions de dissertation et de codage."
+        }
       ]
     },
     "stats": {
@@ -188,10 +247,38 @@
       "professional": "Professionnel",
       "enterprise": "Entreprise",
       "features": {
-        "free": ["Jusqu'à 50 étudiants", "Jusqu'à 3 cours", "Analytiques de base", "Support par e-mail"],
-        "starter": ["Jusqu'à 200 étudiants", "Jusqu'à 10 cours", "Analytiques avancées", "Banque de questions", "Support prioritaire par e-mail"],
-        "professional": ["Jusqu'à 1000 étudiants", "Cours illimités", "Analytiques et rapports avancés", "Banque de questions avec IA", "Marque personnalisée", "Accès API", "Support téléphonique et e-mail"],
-        "enterprise": ["Étudiants illimités", "Cours illimités", "Tout ce qui est inclus dans Professionnel", "Serveur dédié", "SSO et SAML", "Intégrations personnalisées", "Support dédié 24/7", "Garantie SLA"]
+        "free": [
+          "Jusqu'à 50 étudiants",
+          "Jusqu'à 3 cours",
+          "Analytiques de base",
+          "Support par e-mail"
+        ],
+        "starter": [
+          "Jusqu'à 200 étudiants",
+          "Jusqu'à 10 cours",
+          "Analytiques avancées",
+          "Banque de questions",
+          "Support prioritaire par e-mail"
+        ],
+        "professional": [
+          "Jusqu'à 1000 étudiants",
+          "Cours illimités",
+          "Analytiques et rapports avancés",
+          "Banque de questions avec IA",
+          "Marque personnalisée",
+          "Accès API",
+          "Support téléphonique et e-mail"
+        ],
+        "enterprise": [
+          "Étudiants illimités",
+          "Cours illimités",
+          "Tout ce qui est inclus dans Professionnel",
+          "Serveur dédié",
+          "SSO et SAML",
+          "Intégrations personnalisées",
+          "Support dédié 24/7",
+          "Garantie SLA"
+        ]
       }
     },
     "cta": {
@@ -227,12 +314,48 @@
         "tutorial": "Tutoriel"
       },
       "posts": [
-        { "title": "10 conseils pour créer des examens en ligne efficaces", "category": "Bonnes pratiques", "date": "15 juin 2024", "readTime": "5 min", "excerpt": "Apprenez à créer des évaluations en ligne engageantes et efficaces qui mesurent avec précision les connaissances des étudiants." },
-        { "title": "L'avenir de l'évaluation en ligne", "category": "Aperçus du secteur", "date": "10 juin 2024", "readTime": "8 min", "excerpt": "Explorez les dernières tendances et technologies qui façonnent l'avenir des systèmes d'examen en ligne." },
-        { "title": "Comment prévenir la triche dans les examens en ligne", "category": "Sécurité", "date": "5 juin 2024", "readTime": "6 min", "excerpt": "Découvrez des stratégies et outils efficaces pour maintenir l'intégrité académique dans les environnements de test à distance." },
-        { "title": "Stratégies de correction pour les grandes classes", "category": "Enseignement", "date": "28 mai 2024", "readTime": "4 min", "excerpt": "Techniques et outils de correction efficaces qui font gagner du temps tout en fournissant des commentaires de qualité aux étudiants." },
-        { "title": "Utiliser l'analytique pour améliorer les performances des étudiants", "category": "Analytiques", "date": "20 mai 2024", "readTime": "7 min", "excerpt": "Comment exploiter les données d'analyse des examens pour identifier les lacunes d'apprentissage et améliorer les résultats des cours." },
-        { "title": "Débuter avec ExamFlow", "category": "Tutoriel", "date": "15 mai 2024", "readTime": "10 min", "excerpt": "Un guide complet pour configurer votre premier examen sur la plateforme ExamFlow." }
+        {
+          "title": "10 conseils pour créer des examens en ligne efficaces",
+          "category": "Bonnes pratiques",
+          "date": "15 juin 2024",
+          "readTime": "5 min",
+          "excerpt": "Apprenez à créer des évaluations en ligne engageantes et efficaces qui mesurent avec précision les connaissances des étudiants."
+        },
+        {
+          "title": "L'avenir de l'évaluation en ligne",
+          "category": "Aperçus du secteur",
+          "date": "10 juin 2024",
+          "readTime": "8 min",
+          "excerpt": "Explorez les dernières tendances et technologies qui façonnent l'avenir des systèmes d'examen en ligne."
+        },
+        {
+          "title": "Comment prévenir la triche dans les examens en ligne",
+          "category": "Sécurité",
+          "date": "5 juin 2024",
+          "readTime": "6 min",
+          "excerpt": "Découvrez des stratégies et outils efficaces pour maintenir l'intégrité académique dans les environnements de test à distance."
+        },
+        {
+          "title": "Stratégies de correction pour les grandes classes",
+          "category": "Enseignement",
+          "date": "28 mai 2024",
+          "readTime": "4 min",
+          "excerpt": "Techniques et outils de correction efficaces qui font gagner du temps tout en fournissant des commentaires de qualité aux étudiants."
+        },
+        {
+          "title": "Utiliser l'analytique pour améliorer les performances des étudiants",
+          "category": "Analytiques",
+          "date": "20 mai 2024",
+          "readTime": "7 min",
+          "excerpt": "Comment exploiter les données d'analyse des examens pour identifier les lacunes d'apprentissage et améliorer les résultats des cours."
+        },
+        {
+          "title": "Débuter avec ExamFlow",
+          "category": "Tutoriel",
+          "date": "15 mai 2024",
+          "readTime": "10 min",
+          "excerpt": "Un guide complet pour configurer votre premier examen sur la plateforme ExamFlow."
+        }
       ]
     },
     "contact": {
@@ -261,37 +384,395 @@
       "title": "Foire aux questions",
       "subtitle": "Trouvez des réponses aux questions courantes sur ExamFlow.",
       "items": [
-        { "q": "Qu'est-ce qu'ExamFlow ?", "a": "ExamFlow est une plateforme complète de gestion d'examens et d'évaluations en ligne conçue pour les établissements d'enseignement et les organismes de formation." },
-        { "q": "Y a-t-il un forfait gratuit ?", "a": "Oui ! Nous proposons un forfait gratuit qui comprend jusqu'à 50 étudiants, 3 cours et des analytiques de base. Aucune carte de crédit requise." },
-        { "q": "Puis-je importer des questions depuis d'autres plateformes ?", "a": "Oui, nous prenons en charge l'importation de questions depuis CSV, Excel et d'autres formats. Contactez notre équipe de support pour obtenir de l'aide." },
-        { "q": "Comment fonctionne l'anti-triche ?", "a": "Nous proposons le verrouillage du navigateur, le mélange des questions, la prévention du copier/coller, les limites de temps et le suivi IP pour garantir l'intégrité des examens." },
-        { "q": "Puis-je personnaliser les certificats ?", "a": "Oui, vous pouvez ajouter le logo de votre établissement, personnaliser le design et inclure du texte personnalisé sur les certificats." },
-        { "q": "Mes données sont-elles sécurisées ?", "a": "Absolument. Nous utilisons un chiffrement de niveau entreprise, des audits de sécurité réguliers et sommes conformes au RGPD et à la FERPA." },
-        { "q": "Quels types de questions sont pris en charge ?", "a": "Nous prenons en charge plus de 10 types de questions, y compris le choix multiple, vrai/faux, la dissertation, le codage, l'appariement, l'ordonnancement et plus encore." },
-        { "q": "Puis-je m'intégrer à mon LMS ?", "a": "Oui, nous proposons un accès API sur les forfaits Professionnel et Entreprise pour une intégration transparente avec votre LMS existant." }
+        {
+          "q": "Qu'est-ce qu'ExamFlow ?",
+          "a": "ExamFlow est une plateforme complète de gestion d'examens et d'évaluations en ligne conçue pour les établissements d'enseignement et les organismes de formation."
+        },
+        {
+          "q": "Y a-t-il un forfait gratuit ?",
+          "a": "Oui ! Nous proposons un forfait gratuit qui comprend jusqu'à 50 étudiants, 3 cours et des analytiques de base. Aucune carte de crédit requise."
+        },
+        {
+          "q": "Puis-je importer des questions depuis d'autres plateformes ?",
+          "a": "Oui, nous prenons en charge l'importation de questions depuis CSV, Excel et d'autres formats. Contactez notre équipe de support pour obtenir de l'aide."
+        },
+        {
+          "q": "Comment protégez-vous l'intégrité des examens ?",
+          "a": "Les corrigés restent sur le serveur, les examens sont notés côté serveur, et chaque session a une limite de temps imposée par le serveur avec envoi automatique. Le verrouillage du navigateur et la surveillance en direct ne sont pas proposés actuellement."
+        },
+        {
+          "q": "Puis-je personnaliser les certificats ?",
+          "a": "Oui, vous pouvez ajouter le logo de votre établissement, personnaliser le design et inclure du texte personnalisé sur les certificats."
+        },
+        {
+          "q": "Mes données sont-elles sécurisées ?",
+          "a": "Absolument. Nous utilisons un chiffrement de niveau entreprise, des audits de sécurité réguliers et sommes conformes au RGPD et à la FERPA."
+        },
+        {
+          "q": "Quels types de questions sont pris en charge ?",
+          "a": "Nous prenons en charge plus de 10 types de questions, y compris le choix multiple, vrai/faux, la dissertation, le codage, l'appariement, l'ordonnancement et plus encore."
+        },
+        {
+          "q": "Puis-je m'intégrer à mon LMS ?",
+          "a": "Oui, nous proposons un accès API sur les forfaits Professionnel et Entreprise pour une intégration transparente avec votre LMS existant."
+        }
       ]
     },
     "privacy": {
       "title": "Politique de confidentialité",
       "lastUpdated": "Dernière mise à jour : 1 juin 2024",
       "sections": [
-        { "heading": "1. Introduction", "content": "ExamFlow (\"nous,\" \"notre,\" ou \"nos\") s'engage à protéger votre vie privée. Cette politique de confidentialité explique comment nous collectons, utilisons, divulguons et protégeons vos informations lorsque vous utilisez notre plateforme." },
-        { "heading": "2. Informations que nous collectons", "content": "Nous collectons les informations que vous nous fournissez directement, y compris le nom, l'adresse e-mail et les identifiants de compte. Nous collectons également des données d'utilisation telles que les soumissions d'examens, la progression des cours et les interactions avec la plateforme." },
-        { "heading": "3. Comment nous utilisons vos informations", "content": "Nous utilisons les informations que nous collectons pour fournir, maintenir et améliorer nos services, traiter vos transactions, vous envoyer des avis techniques et des messages de support, et répondre à vos commentaires et questions." },
-        { "heading": "4. Sécurité des données", "content": "Nous mettons en œuvre des mesures de sécurité techniques et organisationnelles appropriées pour protéger vos informations personnelles. Cependant, aucune transmission électronique sur Internet ou technologie de stockage d'informations ne peut être garantie à 100 % sécurisée." },
-        { "heading": "5. Contactez-nous", "content": "Si vous avez des questions concernant cette politique de confidentialité, veuillez nous contacter à privacy@examflow.com." }
+        {
+          "heading": "1. Introduction",
+          "content": "ExamFlow (\"nous,\" \"notre,\" ou \"nos\") s'engage à protéger votre vie privée. Cette politique de confidentialité explique comment nous collectons, utilisons, divulguons et protégeons vos informations lorsque vous utilisez notre plateforme."
+        },
+        {
+          "heading": "2. Informations que nous collectons",
+          "content": "Nous collectons les informations que vous nous fournissez directement, y compris le nom, l'adresse e-mail et les identifiants de compte. Nous collectons également des données d'utilisation telles que les soumissions d'examens, la progression des cours et les interactions avec la plateforme."
+        },
+        {
+          "heading": "3. Comment nous utilisons vos informations",
+          "content": "Nous utilisons les informations que nous collectons pour fournir, maintenir et améliorer nos services, traiter vos transactions, vous envoyer des avis techniques et des messages de support, et répondre à vos commentaires et questions."
+        },
+        {
+          "heading": "4. Sécurité des données",
+          "content": "Nous mettons en œuvre des mesures de sécurité techniques et organisationnelles appropriées pour protéger vos informations personnelles. Cependant, aucune transmission électronique sur Internet ou technologie de stockage d'informations ne peut être garantie à 100 % sécurisée."
+        },
+        {
+          "heading": "5. Contactez-nous",
+          "content": "Si vous avez des questions concernant cette politique de confidentialité, veuillez nous contacter à privacy@examflow.com."
+        }
       ]
     },
     "terms": {
       "title": "Conditions d'utilisation",
       "lastUpdated": "Dernière mise à jour : 1 juin 2024",
       "sections": [
-        { "heading": "1. Acceptation des conditions", "content": "En accédant et en utilisant ExamFlow, vous acceptez d'être lié par ces conditions d'utilisation. Si vous n'acceptez pas une partie de ces conditions, vous ne pouvez pas utiliser nos services." },
-        { "heading": "2. Responsabilités de l'utilisateur", "content": "Vous êtes responsable de la confidentialité de vos identifiants de compte et de toutes les activités qui se produisent sous votre compte. Vous acceptez de nous informer immédiatement de toute utilisation non autorisée de votre compte." },
-        { "heading": "3. Propriété intellectuelle", "content": "La plateforme et son contenu original, ses fonctionnalités sont la propriété d'ExamFlow et sont protégés par les lois internationales sur le droit d'auteur, les marques déposées et autres lois sur la propriété intellectuelle." },
-        { "heading": "4. Limitation de responsabilité", "content": "ExamFlow ne pourra être tenu responsable de tout dommage indirect, accessoire, spécial, consécutif ou punitif découlant de ou lié à votre utilisation de la plateforme." },
-        { "heading": "5. Résiliation", "content": "Nous nous réservons le droit de résilier ou de suspendre votre compte à tout moment, sans préavis, pour tout comportement que nous estimons violer ces conditions d'utilisation ou nuire aux autres utilisateurs, à nous-mêmes ou à des tiers." }
+        {
+          "heading": "1. Acceptation des conditions",
+          "content": "En accédant et en utilisant ExamFlow, vous acceptez d'être lié par ces conditions d'utilisation. Si vous n'acceptez pas une partie de ces conditions, vous ne pouvez pas utiliser nos services."
+        },
+        {
+          "heading": "2. Responsabilités de l'utilisateur",
+          "content": "Vous êtes responsable de la confidentialité de vos identifiants de compte et de toutes les activités qui se produisent sous votre compte. Vous acceptez de nous informer immédiatement de toute utilisation non autorisée de votre compte."
+        },
+        {
+          "heading": "3. Propriété intellectuelle",
+          "content": "La plateforme et son contenu original, ses fonctionnalités sont la propriété d'ExamFlow et sont protégés par les lois internationales sur le droit d'auteur, les marques déposées et autres lois sur la propriété intellectuelle."
+        },
+        {
+          "heading": "4. Limitation de responsabilité",
+          "content": "ExamFlow ne pourra être tenu responsable de tout dommage indirect, accessoire, spécial, consécutif ou punitif découlant de ou lié à votre utilisation de la plateforme."
+        },
+        {
+          "heading": "5. Résiliation",
+          "content": "Nous nous réservons le droit de résilier ou de suspendre votre compte à tout moment, sans préavis, pour tout comportement que nous estimons violer ces conditions d'utilisation ou nuire aux autres utilisateurs, à nous-mêmes ou à des tiers."
+        }
       ]
+    },
+    "about": {
+      "title": "L'évaluation que les enseignants aiment vraiment organiser",
+      "subtitle": "ExamFlow est né dans une salle informatique universitaire et accompagne aujourd'hui des centaines d'établissements dans le monde.",
+      "missionTitle": "Notre mission",
+      "missionBody": "Donner à chaque enseignant des outils d'évaluation rapides à préparer, équitables à passer et honnêtes sur ce que les étudiants ont appris — sans devoir devenir administrateur système.",
+      "storyTitle": "Nos débuts",
+      "storyBody": "Deux enseignants ont passé un semestre entier à corriger des copies à la main et se sont dit qu'il existait forcément mieux. La première version d'ExamFlow servait une classe de 40 étudiants. Elle en accompagne aujourd'hui des dizaines de milliers.",
+      "milestones": {
+        "founded": "Création",
+        "institutions": "Établissements",
+        "learners": "Apprenants",
+        "countries": "Pays"
+      },
+      "valuesTitle": "Nos principes",
+      "valuesSubtitle": "Quatre principes qui décident de ce que nous livrons.",
+      "values": [
+        {
+          "title": "La clarté d'abord",
+          "description": "Une plateforme d'examen ne doit jamais être la partie difficile de l'examen. Chaque écran se comprend d'un coup d'œil."
+        },
+        {
+          "title": "Équitable par défaut",
+          "description": "Accessibilité, tiers-temps et multilinguisme sont intégrés dès le départ, pas ajoutés après coup."
+        },
+        {
+          "title": "Des résultats fiables",
+          "description": "La correction est transparente et vérifiable. L'enseignant voit toujours comment une note a été obtenue."
+        },
+        {
+          "title": "L'enseignant décide",
+          "description": "L'automatisation prend en charge le répétitif ; l'enseignant garde chaque décision qui compte."
+        },
+        {
+          "title": "Fonctionne partout",
+          "description": "Les étudiants composent sur l'appareil qu'ils possèdent : portable partagé, tablette ou téléphone en 4G."
+        },
+        {
+          "title": "La confidentialité comme socle",
+          "description": "Les données des étudiants appartiennent à l'établissement. Nous stockons le minimum et ne revendons rien."
+        }
+      ],
+      "teamTitle": "L'équipe",
+      "teamSubtitle": "Une petite équipe expérimentée, entre ingénierie et pédagogie.",
+      "team": [
+        {
+          "name": "Amira Hassan",
+          "role": "Cofondatrice et CEO",
+          "bio": "Ancienne enseignante en informatique, dix ans à concevoir des évaluations."
+        },
+        {
+          "name": "Daniel Okoro",
+          "role": "Cofondateur et CTO",
+          "bio": "Construit le moteur de correction et rend le jour d'examen parfaitement banal."
+        },
+        {
+          "name": "Lena Brandt",
+          "role": "Directrice produit",
+          "bio": "Transforme des processus de classe désordonnés en écrans utilisables sous pression."
+        },
+        {
+          "name": "Marc Dubois",
+          "role": "Directeur de la réussite client",
+          "bio": "Accompagne les établissements du premier pilote au déploiement complet."
+        }
+      ],
+      "ctaTitle": "Envie de construire cela avec nous ?",
+      "ctaDescription": "Nous recrutons en ingénierie, design et pédagogie. Et nous aimerions surtout savoir ce qui ne va pas dans votre processus actuel."
+    },
+    "careers": {
+      "title": "Construisez les outils que les examens méritent",
+      "subtitle": "Nous sommes une équipe en télétravail qui développe un logiciel dont des milliers d'étudiants dépendent durant l'heure la plus stressante de leur semestre.",
+      "perksTitle": "Travailler ici",
+      "perks": [
+        {
+          "title": "Télétravail d'abord",
+          "description": "Travaillez depuis un fuseau à moins de quatre heures de CET. Aucune relocalisation."
+        },
+        {
+          "title": "Une vraie couverture santé",
+          "description": "Santé, dentaire et soutien psychologique pour vous et vos ayants droit."
+        },
+        {
+          "title": "Budget formation",
+          "description": "Un budget annuel pour cours, conférences et livres — et le temps de l'utiliser."
+        },
+        {
+          "title": "Rémunération transparente",
+          "description": "Grilles publiées, revues chaque année par rapport au marché. Pas de loterie à la négociation."
+        },
+        {
+          "title": "Votre matériel",
+          "description": "Choisissez votre machine et votre bureau à domicile à l'arrivée, renouvelés tous les trois ans."
+        },
+        {
+          "title": "Des congés qui en sont",
+          "description": "Trente jours payés, fermeture de l'entreprise en décembre, et pas d'astreinte de façade."
+        }
+      ],
+      "openRolesTitle": "Postes ouverts",
+      "roles": [
+        {
+          "title": "Ingénieur·e frontend senior",
+          "team": "Ingénierie",
+          "location": "Télétravail (CET ±4)",
+          "type": "Temps plein",
+          "description": "Portez l'expérience de passage d'examen de bout en bout, du rendu des questions à la résilience hors ligne."
+        },
+        {
+          "title": "Ingénieur·e backend, correction",
+          "team": "Ingénierie",
+          "location": "Télétravail (CET ±4)",
+          "type": "Temps plein",
+          "description": "Étendez le moteur de correction à de nouveaux types de questions et à de fortes charges simultanées."
+        },
+        {
+          "title": "Designer produit",
+          "team": "Design",
+          "location": "Télétravail (CET ±4)",
+          "type": "Temps plein",
+          "description": "Concevez des parcours enseignants qui restent calmes le jour de l'examen."
+        },
+        {
+          "title": "Spécialiste accessibilité",
+          "team": "Design",
+          "location": "Télétravail (CET ±4)",
+          "type": "Contrat",
+          "description": "Auditez et relevez le niveau d'accessibilité sur les interfaces étudiant et enseignant."
+        },
+        {
+          "title": "Responsable réussite client",
+          "team": "Réussite client",
+          "location": "Télétravail (EMEA)",
+          "type": "Temps plein",
+          "description": "Guidez les nouveaux établissements du pilote au déploiement dans tous leurs départements."
+        },
+        {
+          "title": "Rédacteur·rice technique",
+          "team": "Réussite client",
+          "location": "Télétravail (CET ±4)",
+          "type": "Temps partiel",
+          "description": "Rédigez la documentation que les enseignants ouvrent dix minutes avant l'examen."
+        }
+      ],
+      "apply": "Postuler",
+      "noRolesTitle": "Aucun poste ouvert dans cette équipe",
+      "noRolesDescription": "Rien d'ouvert ici pour le moment, mais nous lisons chaque candidature spontanée. Dites-nous ce que vous voudriez porter.",
+      "ctaTitle": "Vous ne voyez pas votre poste ?",
+      "ctaDescription": "Si vous pensez pouvoir améliorer ExamFlow, écrivez-nous. Décrivez le problème que vous voudriez résoudre.",
+      "ctaButton": "Nous contacter"
+    },
+    "docs": {
+      "title": "Documentation",
+      "subtitle": "Tout pour configurer ExamFlow, lancer votre premier examen et le connecter à vos outils.",
+      "searchPlaceholder": "Rechercher dans la documentation",
+      "sections": [
+        {
+          "title": "Premiers pas",
+          "description": "Configurez votre établissement et lancez un examen en moins d'une heure.",
+          "articles": [
+            "Créer votre établissement",
+            "Inviter enseignants et étudiants",
+            "Créer votre premier examen",
+            "Publier et planifier un examen"
+          ]
+        },
+        {
+          "title": "Examens et questions",
+          "description": "Tous les types de questions et leur mode de notation.",
+          "articles": [
+            "Les dix types de questions",
+            "Utiliser la banque de questions",
+            "Mélanger questions et options",
+            "Points partiels et points négatifs"
+          ]
+        },
+        {
+          "title": "Cours et inscriptions",
+          "description": "Organisez les apprenants en cours, promotions et groupes.",
+          "articles": [
+            "Créer un cours",
+            "Importer des étudiants depuis un CSV",
+            "Gérer promotions et groupes",
+            "Transférer des étudiants entre cours"
+          ]
+        },
+        {
+          "title": "Résultats et analyses",
+          "description": "Lisez les chiffres et exportez-les où vous en avez besoin.",
+          "articles": [
+            "Comprendre le tableau de bord des résultats",
+            "Analyse d'items et difficulté des questions",
+            "Exporter les notes en CSV",
+            "Délivrer des certificats automatiquement"
+          ]
+        },
+        {
+          "title": "Intégrations",
+          "description": "Connectez ExamFlow aux systèmes que vous utilisez déjà.",
+          "articles": [
+            "Authentification unique avec SAML",
+            "LTI 1.3 et votre LMS",
+            "Webhooks pour les événements de soumission",
+            "Utiliser l'API REST"
+          ]
+        },
+        {
+          "title": "Sécurité et conformité",
+          "description": "Comment l'intégrité des examens et les données étudiantes sont protégées.",
+          "articles": [
+            "Contrôles d'intégrité des examens",
+            "Rôles et permissions",
+            "Conservation et suppression des données",
+            "Conformité en accessibilité"
+          ]
+        }
+      ],
+      "noResultsDescription": "Aucun article ne correspond. Essayez un terme plus large ou parcourez les sections.",
+      "needHelpTitle": "Toujours bloqué ?",
+      "needHelpDescription": "Le centre d'aide couvre les questions courantes, et le support répond sous un jour ouvré.",
+      "contactSupport": "Contacter le support"
+    },
+    "help": {
+      "title": "Comment pouvons-nous aider ?",
+      "subtitle": "Cherchez dans nos guides, ou parlez à quelqu'un si vous préférez demander.",
+      "searchPlaceholder": "Rechercher un article d'aide",
+      "popularTitle": "Les plus consultés cette semaine",
+      "popularArticles": [
+        "Un étudiant ne peut pas ouvrir l'examen",
+        "Rouvrir un examen pour un seul étudiant",
+        "Modifier une note après soumission",
+        "Ajouter du tiers-temps",
+        "Pourquoi mon examen est-il encore en brouillon ?",
+        "Récupérer un examen supprimé par erreur"
+      ],
+      "categoriesTitle": "Parcourir par thème",
+      "categories": [
+        {
+          "title": "Compte et accès",
+          "description": "Problèmes de connexion, mots de passe et rôles.",
+          "articles": [
+            "Réinitialiser votre mot de passe",
+            "Changer le rôle d'un utilisateur",
+            "Activer l'authentification à deux facteurs",
+            "Désactiver un utilisateur"
+          ]
+        },
+        {
+          "title": "Déroulement des examens",
+          "description": "Tout ce qui touche au jour de l'examen.",
+          "articles": [
+            "Planifier une fenêtre d'examen",
+            "Ajouter du temps pour un étudiant",
+            "Que se passe-t-il en cas de perte de connexion",
+            "Rouvrir une tentative soumise"
+          ]
+        },
+        {
+          "title": "Facturation et offres",
+          "description": "Abonnements, factures et mises à niveau.",
+          "articles": [
+            "Changer d'offre",
+            "Mettre à jour vos informations de facturation",
+            "Télécharger vos anciennes factures",
+            "Ce qui compte comme étudiant actif"
+          ]
+        },
+        {
+          "title": "Intégrité et sécurité",
+          "description": "Garder des évaluations fiables.",
+          "articles": [
+            "Fonctionnement du chronométrage et de la notation",
+            "Examiner une activité suspecte",
+            "Restreindre un examen à un lieu",
+            "Signaler une faille de sécurité"
+          ]
+        },
+        {
+          "title": "Dépannage",
+          "description": "Quand quelque chose ne fonctionne pas.",
+          "articles": [
+            "L'examen n'apparaît pas pour les étudiants",
+            "Les notes ne se calculent pas",
+            "Échec de génération du certificat",
+            "Les e-mails n'arrivent pas"
+          ]
+        },
+        {
+          "title": "Premiers pas",
+          "description": "Nouveau sur ExamFlow ? Commencez ici.",
+          "articles": [
+            "Configurer votre établissement",
+            "Importer votre première promotion",
+            "Créer un examen depuis la banque de questions",
+            "Inviter votre équipe pédagogique"
+          ]
+        }
+      ],
+      "noResultsDescription": "Aucun résultat. Essayez d'autres mots, ou contactez directement le support.",
+      "contactTitle": "Besoin d'un coup de main ?",
+      "contactDescription": "Notre support répond sous un jour ouvré, en français, anglais, arabe et allemand.",
+      "emailSupport": "Support par e-mail",
+      "emailSupportDesc": "Réponse sous un jour ouvré",
+      "faqDesc": "Réponses rapides aux questions fréquentes"
     }
   },
   "auth": {
@@ -305,7 +786,27 @@
     "forgotPasswordTitle": "Mot de passe oublié ?",
     "forgotPasswordSubtitle": "Entrez votre e-mail et nous vous enverrons un lien de réinitialisation.",
     "resetPasswordTitle": "Réinitialiser votre mot de passe",
-    "resetPasswordSubtitle": "Entrez votre nouveau mot de passe ci-dessous."
+    "resetPasswordSubtitle": "Entrez votre nouveau mot de passe ci-dessous.",
+    "sessionExpired": "Votre session a pris fin. Veuillez vous reconnecter.",
+    "passwordMismatch": "Les deux mots de passe ne correspondent pas.",
+    "confirmEmailSent": "Vous y êtes presque. Nous avons envoyé un lien de confirmation à votre adresse e-mail ; ouvrez-le pour activer votre compte, puis connectez-vous.",
+    "backToLogin": "Retour à la connexion",
+    "resetEmailSent": "Si cette adresse correspond à un compte, un lien de réinitialisation vient d'être envoyé.",
+    "sendResetLink": "Envoyer le lien de réinitialisation",
+    "newPassword": "Nouveau mot de passe",
+    "updatePassword": "Mettre à jour le mot de passe",
+    "passwordUpdated": "Votre mot de passe a été mis à jour.",
+    "errors": {
+      "INVALID_CREDENTIALS": "E-mail ou mot de passe incorrect.",
+      "EMAIL_NOT_CONFIRMED": "Veuillez confirmer votre adresse e-mail avant de vous connecter.",
+      "PROFILE_MISSING": "Votre compte n'a pas encore de profil. Veuillez contacter le support.",
+      "EMAIL_TAKEN": "Un compte existe déjà avec cette adresse e-mail.",
+      "WEAK_PASSWORD": "Choisissez un mot de passe d'au moins 8 caractères.",
+      "RATE_LIMITED": "Trop de tentatives. Patientez un instant puis réessayez.",
+      "NETWORK": "Serveur injoignable. Vérifiez votre connexion et réessayez.",
+      "UNKNOWN": "Une erreur est survenue. Veuillez réessayer.",
+      "RESET_LINK_INVALID": "Ce lien de réinitialisation est invalide ou a expiré. Demandez-en un nouveau."
+    }
   },
   "dashboard": {
     "student": {
@@ -353,7 +854,21 @@
         "joined": "Inscrit le",
         "recentActivity": "Activité récente",
         "courses": "Cours",
-        "certificates": "Certificats"
+        "certificates": "Certificats",
+        "activity": [
+          {
+            "action": "Examen de mi-semestre CS101 terminé — 78 %",
+            "date": "15 mai 2024"
+          },
+          {
+            "action": "Certificat obtenu — Introduction à l'informatique",
+            "date": "20 mai 2024"
+          },
+          {
+            "action": "Inscription à Fondamentaux de la science des données",
+            "date": "1 juin 2024"
+          }
+        ]
       },
       "settings": {
         "title": "Paramètres",
@@ -395,7 +910,7 @@
       },
       "examsNew": {
         "title": "Créer un nouvel examen",
-        "description": "Suivez les étapes pour créer votre examen.",
+        "description": "Description",
         "stepBasic": "Informations de base",
         "stepQuestions": "Questions",
         "stepSettings": "Paramètres",
@@ -403,7 +918,6 @@
         "basicInfo": "Informations de base",
         "examTitle": "Titre de l'examen",
         "examTitlePlaceholder": "ex. Examen de mi-session CS101",
-        "description": "Description",
         "descriptionPlaceholder": "Décrivez le but et la portée de l'examen...",
         "course": "Cours",
         "durationMinutes": "Durée (minutes)",
@@ -445,7 +959,11 @@
         "questionsSuffix": "questions",
         "previous": "Précédent",
         "next": "Suivant",
-        "createExam": "Créer l'examen"
+        "createExam": "Créer l'examen",
+        "selectCourse": "Choisir un cours",
+        "questionTitlePlaceholder": "Saisissez la question",
+        "optionPrefix": "Option",
+        "correctAnswerPlaceholder": "Réponse correcte"
       },
       "coursesList": {
         "title": "Cours",
@@ -533,6 +1051,69 @@
         "gradeColumn": "Note",
         "issuedColumn": "Délivré le",
         "actionsColumn": "Actions"
+      },
+      "profile": {
+        "title": "Profil",
+        "description": "Votre compte enseignant et votre activité récente.",
+        "joined": "Inscrit le",
+        "recentActivity": "Activité récente",
+        "activity": [
+          {
+            "action": "45 copies corrigées — mi-semestre CS101",
+            "date": "il y a 2 heures"
+          },
+          {
+            "action": "Examen publié — Quiz de calcul 1",
+            "date": "il y a 2 jours"
+          },
+          {
+            "action": "5 questions ajoutées à la banque de questions",
+            "date": "il y a 3 jours"
+          },
+          {
+            "action": "Cours publié — Machine learning et IA",
+            "date": "il y a 5 jours"
+          }
+        ]
+      },
+      "examDetail": {
+        "notFoundTitle": "Examen introuvable",
+        "notFoundDescription": "Cet examen a peut-être été supprimé, ou le lien est incorrect.",
+        "backToExams": "Retour aux examens",
+        "preview": "Aperçu",
+        "questionsTitle": "Questions",
+        "noQuestionsTitle": "Aucune question",
+        "noQuestionsDescription": "Ajoutez des questions depuis la banque ou créez-en pour compléter cet examen.",
+        "detailsTitle": "Détails de l'examen",
+        "maxAttempts": "Tentatives maximales",
+        "instructor": "Enseignant",
+        "submissionsTitle": "Soumissions",
+        "noSubmissionsTitle": "Aucune soumission",
+        "noSubmissionsDescription": "Les copies des étudiants apparaîtront ici dès l'ouverture de l'examen."
+      },
+      "examPreview": {
+        "title": "Aperçu",
+        "description": "Voyez l'examen exactement comme vos étudiants, avec les réponses révélées.",
+        "bannerTitle": "Ceci est un aperçu",
+        "bannerDescription": "Les bonnes réponses sont mises en évidence et rien n'est enregistré. Les étudiants ne voient jamais cette vue.",
+        "questionLabel": "Question {number}",
+        "freeTextPlaceholder": "Les étudiants saisissent leur réponse ici.",
+        "explanation": "Explication"
+      },
+      "examEdit": {
+        "title": "Modifier l'examen",
+        "description": "Mettez à jour les détails, la durée et les règles de notation.",
+        "basicsTitle": "Informations",
+        "rulesTitle": "Durée et notation",
+        "shuffleQuestions": "Mélanger l'ordre des questions pour chaque étudiant",
+        "showResults": "Afficher les résultats aux étudiants après soumission",
+        "summaryTitle": "Résumé",
+        "saved": "Examen mis à jour"
+      },
+      "examResults": {
+        "title": "Résultats de l'examen",
+        "distributionTitle": "Répartition des notes",
+        "highestScore": "Meilleure note"
       }
     },
     "admin": {
@@ -649,6 +1230,37 @@
         "smtpUser": "Nom d'utilisateur SMTP",
         "smtpPass": "Mot de passe SMTP",
         "saveChanges": "Enregistrer les modifications"
+      },
+      "profile": {
+        "title": "Profil",
+        "description": "Votre compte administrateur et votre activité récente.",
+        "joined": "Inscrit le",
+        "recentActivity": "Activité récente",
+        "activity": [
+          {
+            "action": "Établissement approuvé — Tech Academy",
+            "date": "il y a 2 jours"
+          },
+          {
+            "action": "Paiement enregistré — 299 $ d'Acme University",
+            "date": "il y a 5 jours"
+          },
+          {
+            "action": "Ticket résolu — révision de note",
+            "date": "il y a 1 semaine"
+          },
+          {
+            "action": "Abonnement mis à niveau — EduTech Solutions",
+            "date": "il y a 2 semaines"
+          }
+        ]
+      },
+      "notificationsPage": {
+        "title": "Notifications",
+        "description": "Activité de la plateforme et alertes à traiter.",
+        "noNotifications": "Aucune notification",
+        "markAllRead": "Tout marquer comme lu",
+        "viewDetails": "Voir les détails"
       }
     }
   },
@@ -660,7 +1272,12 @@
       "duration": "Durée",
       "totalQuestions": "Total des questions",
       "totalPoints": "Total des points",
-      "passingScore": "Score de réussite"
+      "passingScore": "Score de réussite",
+      "loadFailed": "Impossible de charger cet examen.",
+      "retry": "Réessayer",
+      "starting": "Démarrage…",
+      "closed": "Cet examen ne vous est pas ouvert pour le moment, ou vous n'avez plus de tentative.",
+      "startFailed": "L'examen n'a pas pu démarrer. Vérifiez votre connexion et réessayez."
     },
     "taking": {
       "questionOf": "Question {current} sur {total}",
@@ -674,7 +1291,17 @@
       "flagged": "Signalé",
       "essayPlaceholder": "Écrivez votre réponse ici...",
       "shortAnswerPlaceholder": "Tapez votre réponse...",
-      "points": "points"
+      "points": "points",
+      "jumpToQuestion": "Aller à une question",
+      "saving": "Enregistrement…",
+      "saved": "Toutes les réponses sont enregistrées",
+      "saveFailed": "Certaines réponses ne sont pas enregistrées",
+      "retrySave": "Réessayer",
+      "offline": "Vous êtes hors ligne. Vos réponses seront enregistrées au retour de la connexion.",
+      "timeUp": "Le temps est écoulé. Envoi de votre examen…",
+      "flag": "Marquer pour révision",
+      "sessionClosed": "Cette session d'examen est terminée. Vos dernières modifications n'ont peut-être pas été enregistrées.",
+      "timeRemaining": "Temps restant"
     },
     "submission": {
       "title": "Réviser votre examen",
@@ -684,7 +1311,10 @@
       "flaggedWarning": "{count} question(s) signalée(s) pour révision",
       "unansweredWarning": "Vous avez {count} question(s) sans réponse",
       "goBack": "Retour",
-      "submitExam": "Soumettre l'examen"
+      "submitExam": "Soumettre l'examen",
+      "submitting": "Envoi…",
+      "submitFailed": "Votre examen n'a pas été envoyé. Vérifiez votre connexion et réessayez.",
+      "offline": "Vous êtes hors ligne. Reconnectez-vous pour envoyer votre examen."
     },
     "results": {
       "congratulations": "Félicitations !",
@@ -696,13 +1326,49 @@
       "incorrect": "Incorrect",
       "downloadCertificate": "Télécharger le certificat",
       "dashboard": "Tableau de bord",
-      "viewDetails": "Voir les détails"
+      "viewDetails": "Voir les détails",
+      "loading": "Chargement de votre résultat…",
+      "notAvailable": "Il n'y a pas encore de résultat pour cet examen.",
+      "loadFailed": "Impossible de charger votre résultat.",
+      "submitted": "Examen envoyé",
+      "submittedDescription": "Vos réponses ont été enregistrées."
+    },
+    "questionTypes": {
+      "MULTIPLE_CHOICE": "Choix multiple",
+      "SINGLE_CHOICE": "Choix unique",
+      "TRUE_FALSE": "Vrai ou faux",
+      "ESSAY": "Rédaction",
+      "SHORT_ANSWER": "Réponse courte",
+      "MATCHING": "Association",
+      "ORDERING": "Classement",
+      "FILL_IN_BLANK": "Texte à trous",
+      "FILE_UPLOAD": "Dépôt de fichier",
+      "CODING": "Programmation"
     }
   },
   "sidebar": {
     "user": "Utilisateur",
     "collapse": "Réduire la barre latérale",
     "expand": "Développer la barre latérale",
-    "switchLanguage": "Changer de langue"
+    "switchLanguage": "Changer de langue",
+    "mainNavigation": "Navigation principale",
+    "openMenu": "Ouvrir le menu",
+    "toggleSidebar": "Afficher/masquer la barre latérale"
+  },
+  "errors": {
+    "notFound": {
+      "heading": "Cette page est introuvable",
+      "description": "La page recherchée a peut-être été déplacée, renommée, ou n'a jamais existé. Voici quelques points de départ.",
+      "helpfulLinks": "Destinations populaires",
+      "linkHome": "Page d'accueil",
+      "linkFeatures": "Fonctionnalités",
+      "linkDashboard": "Votre tableau de bord",
+      "linkHelp": "Centre d'aide"
+    },
+    "generic": {
+      "heading": "Une erreur est survenue",
+      "description": "Une erreur inattendue a interrompu cette page. Réessayer suffit généralement — si le problème persiste, prévenez notre équipe.",
+      "retry": "Réessayer"
+    }
   }
 }

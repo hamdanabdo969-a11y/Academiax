@@ -36,7 +36,7 @@ function DropdownMenu({ children }: DropdownMenuProps) {
 
   return (
     <DropdownMenuContext.Provider value={{ open, setOpen }}>
-      <div ref={ref} className="relative inline-block text-left">
+      <div ref={ref} className="relative inline-block text-start">
         {children}
       </div>
     </DropdownMenuContext.Provider>
@@ -57,10 +57,12 @@ const DropdownMenuTrigger = React.forwardRef<HTMLButtonElement, DropdownMenuTrig
       <Comp
         ref={ref}
         className={cn("", className)}
-        onClick={(e: React.MouseEvent) => {
+        onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
           onClick?.(e)
           setOpen(!open)
         }}
+        aria-haspopup="menu"
+        aria-expanded={open}
         {...props}
       >
         {children}
@@ -84,8 +86,10 @@ const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenuContent
       <div
         ref={ref}
         className={cn(
-          "absolute z-50 mt-1 min-w-[12rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md",
-          align === "end" ? "right-0" : "left-0",
+          // `max-w-[calc(100vw-1rem)]` keeps the panel inside the viewport on a
+          // narrow phone instead of pushing the page sideways.
+          "absolute z-50 mt-1 min-w-[12rem] max-w-[calc(100vw-1rem)] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md",
+          align === "end" ? "end-0" : "start-0",
           className
         )}
         {...props}
@@ -100,30 +104,49 @@ DropdownMenuContent.displayName = "DropdownMenuContent"
 interface DropdownMenuItemProps {
   children: React.ReactNode
   className?: string
-  onClick?: () => void
+  /** Render the child element directly, so a <Link> can be the whole hit target. */
+  asChild?: boolean
   disabled?: boolean
 }
 
 const DropdownMenuItem = React.forwardRef<HTMLDivElement, DropdownMenuItemProps & React.HTMLAttributes<HTMLDivElement>>(
-  ({ children, className, onClick, ...props }, ref) => {
+  ({ children, className, asChild = false, disabled, onClick, onKeyDown, ...props }, ref) => {
     const { setOpen } = useDropdownMenu()
+    const Comp = asChild ? Slot : "div"
+
+    const close = () => {
+      if (!disabled) setOpen(false)
+    }
+
     return (
-      <div
+      <Comp
         ref={ref}
         className={cn(
-          "relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+          "relative flex cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground",
+          disabled && "pointer-events-none opacity-50",
           className
         )}
         role="menuitem"
-        onClick={(e: React.MouseEvent) => {
+        aria-disabled={disabled || undefined}
+        onClick={(e: React.MouseEvent<HTMLDivElement>) => {
+          if (disabled) return
           onClick?.(e)
-          setOpen(false)
+          close()
         }}
-        tabIndex={0}
+        // Menu items are divs, so Enter/Space have to be wired up by hand to
+        // keep the menu operable from the keyboard.
+        onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
+          onKeyDown?.(e)
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault()
+            ;(e.currentTarget as HTMLElement).click()
+          }
+        }}
+        tabIndex={disabled ? -1 : 0}
         {...props}
       >
         {children}
-      </div>
+      </Comp>
     )
   }
 )

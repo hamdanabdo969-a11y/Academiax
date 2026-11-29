@@ -16,7 +16,11 @@ function Dialog({ open, onOpenChange, children }: DialogProps) {
         className="fixed inset-0 bg-black/50 backdrop-blur-sm"
         onClick={() => onOpenChange(false)}
       />
-      <div className="relative z-50 w-full max-w-lg mx-4">{children}</div>
+      {/* Caps the height so a long dialog scrolls inside itself on a phone in
+          landscape rather than overflowing the viewport. */}
+      <div className="relative z-50 mx-4 max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto">
+        {children}
+      </div>
     </div>
   )
 }
@@ -62,7 +66,11 @@ function DialogDescription({ className, ...props }: React.HTMLAttributes<HTMLPar
 
 function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn("flex items-center justify-end gap-2 p-6 pt-0", className)} {...props} />
+    // Stacked on phones so two actions never squeeze onto one cramped row.
+    <div
+      className={cn("flex flex-col-reverse gap-2 p-6 pt-0 sm:flex-row sm:items-center sm:justify-end", className)}
+      {...props}
+    />
   )
 }
 
@@ -70,7 +78,7 @@ function DialogClose({ className, onClick, ...props }: React.ButtonHTMLAttribute
   return (
     <button
       className={cn(
-        "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+        "absolute end-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
         className
       )}
       onClick={onClick}

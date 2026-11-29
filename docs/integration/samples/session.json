@@ -1,0 +1,17 @@
+{
+  "_endpoint": "POST /auth/login -> 200, GET /auth/me -> 200",
+  "user": {
+    "id": "user-9",
+    "email": "student1@example.com",
+    "name": "James Wilson",
+    "role": "STUDENT",
+    "avatar": "https://cdn.examflow.example/avatars/user-9.png",
+    "organizationId": "org-2",
+    "isActive": true,
+    "lastLogin": "2026-11-10T08:12:44Z",
+    "createdAt": "2024-02-15T00:00:00Z",
+    "updatedAt": "2026-11-10T08:12:44Z"
+  },
+  "csrfToken": "b6f1c0a2-4d55-4a0e-9a3b-0c1e5d7f8a21",
+  "expiresAt": "2026-11-11T20:12:44Z"
+}

@@ -7,12 +7,12 @@ import { Badge } from "@/components/ui/badge"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Plus, Send } from "lucide-react"
-import { userService } from "@/services/mock-service"
+import { userService } from "@/services"
 import { User } from "@/types"
 import { useTranslation } from "@/hooks/use-translation"
 
 export default function InstructorStudentsPage() {
-  const { t } = useTranslation()
+  const { t, format } = useTranslation()
   const [students, setStudents] = useState<User[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
@@ -47,7 +47,7 @@ export default function InstructorStudentsPage() {
           )},
           { id: "email", header: t("dashboard.instructor.studentsList.emailColumn"), accessorKey: "email" },
           { id: "status", header: t("dashboard.instructor.studentsList.statusColumn"), cell: () => <Badge variant="success">{t("dashboard.instructor.studentsList.active")}</Badge> },
-          { id: "lastLogin", header: t("dashboard.instructor.studentsList.lastActiveColumn"), cell: (s: User) => <span className="text-sm">{s.lastLogin?.toLocaleDateString() || t("dashboard.instructor.studentsList.never")}</span> },
+          { id: "lastLogin", header: t("dashboard.instructor.studentsList.lastActiveColumn"), cell: (s: User) => <span className="text-sm">{(s.lastLogin && format.date(s.lastLogin)) || t("dashboard.instructor.studentsList.never")}</span> },
           { id: "actions", header: "", cell: () => (
             <Button variant="ghost" size="icon" className="h-8 w-8"><Send className="h-4 w-4" /></Button>
           )},

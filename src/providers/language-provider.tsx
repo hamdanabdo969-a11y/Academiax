@@ -9,15 +9,12 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const config = getLanguageConfig(language)
+    const root = document.documentElement
 
-    document.documentElement.lang = language
-    document.documentElement.dir = config.dir
-
-    if (isRTL(language)) {
-      document.documentElement.classList.add("rtl")
-    } else {
-      document.documentElement.classList.remove("rtl")
-    }
+    root.lang = language
+    root.dir = config.dir
+    // Kept for any styling that still keys off the class; `dir` is the source of truth.
+    root.classList.toggle("rtl", isRTL(language))
   }, [language])
 
   return <>{children}</>

@@ -6,7 +6,7 @@ import { DataTable } from "@/components/ui/data-table"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Plus, Filter } from "lucide-react"
-import { questionService } from "@/services/mock-service"
+import { questionService } from "@/services"
 import { Question } from "@/types"
 import { useTranslation } from "@/hooks/use-translation"
 

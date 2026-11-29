@@ -1,0 +1,70 @@
+{
+  "_endpoint": "POST /exams/exam-4/attempts -> 201, GET /attempts/att-7f3a -> 200",
+  "_note": "Questions carry no isCorrect, correctAnswer, acceptableAnswers or explanation.",
+  "id": "att-7f3a",
+  "examId": "exam-4",
+  "status": "IN_PROGRESS",
+  "attemptNumber": 1,
+  "startedAt": "2026-11-11T09:30:00Z",
+  "expiresAt": "2026-11-11T10:15:00Z",
+  "serverTime": "2026-11-11T09:30:00Z",
+  "exam": {
+    "id": "exam-4",
+    "title": "HTML/CSS Assessment",
+    "description": "Covers semantic markup, the box model and layout.",
+    "courseId": "course-3",
+    "courseName": "Web Development Bootcamp",
+    "instructorId": "user-3",
+    "instructorName": "Dr. Michael Chen",
+    "status": "ACTIVE",
+    "duration": 45,
+    "passingScore": 60,
+    "maxAttempts": 2,
+    "questionCount": 3,
+    "totalPoints": 20,
+    "startDate": "2026-11-10T00:00:00Z",
+    "endDate": "2026-11-30T23:59:59Z",
+    "submissions": 18,
+    "createdAt": "2026-10-20T14:00:00Z",
+    "updatedAt": "2026-11-01T09:00:00Z"
+  },
+  "questions": [
+    {
+      "id": "q-101",
+      "type": "SINGLE_CHOICE",
+      "title": "Which element is the most appropriate for the main navigation of a page?",
+      "points": 5,
+      "difficulty": "easy",
+      "options": [
+        { "id": "opt-1", "text": "<div>" },
+        { "id": "opt-2", "text": "<nav>" },
+        { "id": "opt-3", "text": "<section>" },
+        { "id": "opt-4", "text": "<menu>" }
+      ]
+    },
+    {
+      "id": "q-102",
+      "type": "MULTIPLE_CHOICE",
+      "title": "Which of these properties are part of the box model?",
+      "points": 5,
+      "difficulty": "medium",
+      "options": [
+        { "id": "opt-5", "text": "padding" },
+        { "id": "opt-6", "text": "margin" },
+        { "id": "opt-7", "text": "color" },
+        { "id": "opt-8", "text": "border" }
+      ]
+    },
+    {
+      "id": "q-103",
+      "type": "CODING",
+      "title": "Write a script tag that logs \"ready\" once the DOM has loaded.",
+      "points": 10,
+      "difficulty": "medium",
+      "codingLanguage": "html",
+      "codingTemplate": "<!-- your answer -->"
+    }
+  ],
+  "answers": {},
+  "flaggedQuestions": []
+}

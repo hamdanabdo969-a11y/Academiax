@@ -7,13 +7,13 @@ import { Badge } from "@/components/ui/badge"
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Eye, Download } from "lucide-react"
-import { submissionService } from "@/services/mock-service"
+import { submissionService } from "@/services"
 import { ExamSubmission, SubmissionStatus } from "@/types"
 import Link from "next/link"
 import { useTranslation } from "@/hooks/use-translation"
 
 export default function ResultsPage() {
-  const { t } = useTranslation()
+  const { t, format } = useTranslation()
   const [submissions, setSubmissions] = useState<ExamSubmission[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -55,7 +55,7 @@ export default function ResultsPage() {
             </Badge>
           )},
           { id: "submitted", header: t("dashboard.instructor.resultsList.submittedColumn"), cell: (s: ExamSubmission) => (
-            <span className="text-sm">{s.submittedAt?.toLocaleDateString() || "-"}</span>
+            <span className="text-sm">{(s.submittedAt && format.date(s.submittedAt)) || "-"}</span>
           )},
           { id: "actions", header: "", cell: (s: ExamSubmission) => (
             <div className="flex gap-1">

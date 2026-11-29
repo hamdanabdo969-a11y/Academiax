@@ -1,0 +1,37 @@
+{
+  "_note": "Content-Type: application/problem+json. The UI translates `code`; `detail` is for logs.",
+  "401 POST /auth/login": {
+    "type": "https://api.examflow.example/problems/invalid-credentials",
+    "title": "Invalid credentials",
+    "status": 401,
+    "code": "INVALID_CREDENTIALS",
+    "traceId": "01JCD3V9M2Q8X7K4T6R1"
+  },
+  "403 GET /users (student)": {
+    "type": "https://api.examflow.example/problems/forbidden",
+    "title": "Forbidden",
+    "status": 403,
+    "code": "FORBIDDEN",
+    "traceId": "01JCD3W2A9B7N5P0H3S8"
+  },
+  "409 PUT /attempts/att-7f3a/answers (after expiry)": {
+    "type": "https://api.examflow.example/problems/attempt-expired",
+    "title": "Attempt expired",
+    "status": 409,
+    "code": "ATTEMPT_EXPIRED",
+    "detail": "The attempt expired at 2026-11-11T10:15:00Z and was submitted automatically.",
+    "traceId": "01JCD3X6F4E2C1D9G7J5"
+  },
+  "422 POST /exams": {
+    "type": "https://api.examflow.example/problems/validation-failed",
+    "title": "Validation failed",
+    "status": 422,
+    "code": "VALIDATION_FAILED",
+    "traceId": "01JCD3Y8K6L3M0Q2V4W9",
+    "errors": [
+      { "field": "title", "code": "REQUIRED" },
+      { "field": "duration", "code": "OUT_OF_RANGE", "message": "Must be between 1 and 600." },
+      { "field": "questions[2].options", "code": "NO_CORRECT_OPTION" }
+    ]
+  }
+}

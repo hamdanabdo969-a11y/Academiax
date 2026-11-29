@@ -5,12 +5,12 @@ import { PageHeader } from "@/components/shared/page-header"
 import { DataTable } from "@/components/ui/data-table"
 import { Badge } from "@/components/ui/badge"
 import { Clock } from "lucide-react"
-import { auditService } from "@/services/mock-service"
+import { auditService } from "@/services"
 import { AuditLog } from "@/types"
 import { useTranslation } from "@/hooks/use-translation"
 
 export default function AuditLogsPage() {
-  const { t } = useTranslation()
+  const { t, format } = useTranslation()
   const [logs, setLogs] = useState<AuditLog[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -43,7 +43,7 @@ export default function AuditLogsPage() {
           { id: "timestamp", header: t("dashboard.admin.auditLogs.timestampColumn"), cell: (l: AuditLog) => (
             <div className="flex items-center gap-1 text-sm">
               <Clock className="h-3 w-3" />
-              {l.createdAt.toLocaleString()}
+              {format.dateTime(l.createdAt)}
             </div>
           )},
         ]}

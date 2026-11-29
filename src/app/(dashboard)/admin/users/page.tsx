@@ -6,7 +6,7 @@ import { DataTable } from "@/components/ui/data-table"
 import { Badge } from "@/components/ui/badge"
 import { Avatar } from "@/components/ui/avatar"
 import { User, UserRole } from "@/types"
-import { userService } from "@/services/mock-service"
+import { userService } from "@/services"
 import { useTranslation } from "@/hooks/use-translation"
 
 const roleVariant: Record<string, "default" | "success" | "warning" | "info" | "secondary" | "destructive"> = {
@@ -18,7 +18,7 @@ const roleVariant: Record<string, "default" | "success" | "warning" | "info" | "
 }
 
 export default function AdminUsersPage() {
-  const { t } = useTranslation()
+  const { t, format } = useTranslation()
   const [users, setUsers] = useState<User[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
@@ -47,8 +47,8 @@ export default function AdminUsersPage() {
           )},
           { id: "role", header: t("dashboard.admin.users.roleColumn"), cell: (u: User) => <Badge variant={roleVariant[u.role]}>{u.role.replace(/_/g, " ")}</Badge> },
           { id: "status", header: t("dashboard.admin.users.statusColumn"), cell: (u: User) => <Badge variant={u.isActive ? "success" : "destructive"}>{u.isActive ? "Active" : "Inactive"}</Badge> },
-          { id: "lastLogin", header: t("dashboard.admin.users.lastActiveColumn"), cell: (u: User) => u.lastLogin?.toLocaleDateString() || "Never" },
-          { id: "created", header: "Joined", cell: (u: User) => u.createdAt.toLocaleDateString() },
+          { id: "lastLogin", header: t("dashboard.admin.users.lastActiveColumn"), cell: (u: User) => (u.lastLogin && format.date(u.lastLogin)) || "Never" },
+          { id: "created", header: "Joined", cell: (u: User) => format.date(u.createdAt) },
         ]}
         data={users}
         isLoading={loading}

@@ -13,7 +13,7 @@ function Tabs({ value, onValueChange, children, className }: TabsProps) {
     <div className={className} data-value={value} onChange={() => {}}>
       {React.Children.map(children, (child) => {
         if (React.isValidElement(child)) {
-          return React.cloneElement(child as React.ReactElement<any>, { value, onValueChange })
+          return React.cloneElement(child as React.ReactElement<Record<string, unknown>>, { value, onValueChange })
         }
         return child
       })}
@@ -46,8 +46,9 @@ interface TabsTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement>
 
 const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
   ({ value, children, className, ...props }, ref) => {
-    const contextValue = (props as any)["data-value"]
-    const onValueChange = (props as any)["onValueChange"]
+    const injected = props as { "data-value"?: string; onValueChange?: (value: string) => void }
+    const contextValue = injected["data-value"]
+    const onValueChange = injected.onValueChange
     const isActive = contextValue === value
 
     return (
@@ -75,7 +76,7 @@ interface TabsContentProps {
 }
 
 function TabsContent({ value, children, className }: TabsContentProps) {
-  const contextValue = (children as any)?.props?.["data-value"]
+  const contextValue = (children as { props?: Record<string, unknown> } | null | undefined)?.props?.["data-value"]
   const isActive = contextValue === value
   if (!isActive) return null
   return <div className={cn("mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2", className)}>{children}</div>
